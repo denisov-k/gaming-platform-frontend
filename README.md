@@ -1,38 +1,143 @@
-# Gaming Platform Frontend
+# React Session Auth Quickstart
 
-## Available Scripts
+A modern full-stack template demonstrating session-based authentication using React, Express, Prisma, and Neon PostgreSQL.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- 🔒 Secure session-based authentication with HTTP-only cookies
+- ⚡️ Fast and modern tech stack
+  - React + TypeScript + Vite for the frontend
+  - Express + TypeScript for the backend
+  - Prisma as the ORM
+  - Neon for serverless PostgreSQL
+- 🎨 Pre-styled with Tailwind CSS and shadcn/ui
+- 🛠️ Development ready with hot reload
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Looking for a Full-Featured Auth Solution?
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+Check out [Clerk](https://clerk.com) - the comprehensive authentication and user management platform:
 
-### `npm test`
+- 🎨 Beautiful drop-in UI components for authentication
+- 🔑 Social sign-on with multiple providers (Google, GitHub, etc.)
+- 🏢 Enterprise-ready B2B configurations
+- 📊 Simple user management dashboard
+- 📱 Multi-factor authentication
+- 🔒 Built-in security best practices
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+While this template demonstrates session-based auth fundamentals, Clerk provides a production-ready solution that scales with your application.
 
-### `npm run build`
+## Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js 18+
+- A Neon account (for PostgreSQL database)
+- Git
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Getting Started
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository:
+```bash
+git clone https://github.com/bmorrisondev/react-session-auth-quickstart.git
+cd react-session-auth-quickstart
+```
 
-### `npm run eject`
+2. Install dependencies:
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+3. Set up your Neon database:
+   - Sign up for a free account at [Neon](https://neon.tech)
+   - Create a new project
+   - In the connection details, find your database URL (it should start with `postgres://`)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Create your environment variables:
+```bash
+cp .env.example .env
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+5. Update your `.env` file with the following:
+```env
+# Your Neon database URL
+DATABASE_URL="postgres://..."
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+# Development settings (can leave as is)
+VITE_API_URL="http://localhost:3000"
+NODE_ENV="development"
+```
+
+6. Initialize the database:
+```bash
+npx prisma db push
+```
+
+7. Start the development server:
+```bash
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`
+
+## Project Structure
+
+```
+├── prisma/               # Database schema and migrations
+├── server/              # Express backend
+│   ├── routes/          # API routes
+│   ├── middleware/      # Express middleware
+│   └── index.ts         # Server entry point
+├── src/                 # React frontend
+│   ├── components/      # UI components
+│   ├── hooks/          # Custom React hooks
+│   ├── views/          # Page components
+│   └── types/          # TypeScript types
+└── package.json
+```
+
+## Authentication Flow
+
+1. User signs up/logs in through the frontend
+2. Backend validates credentials and creates a session
+3. Session ID is stored in an HTTP-only cookie
+4. Frontend can check auth status via the `/api/auth/me` endpoint
+5. Protected routes/resources check for valid session
+
+## Building for Production
+
+1. Build the project:
+```bash
+npm run build:all
+```
+
+This command will:
+- Build the React frontend
+- Compile the TypeScript backend
+- Move all assets to the correct locations (/dist)
+
+2. Start the production server:
+```bash
+npm start
+```
+
+The production build will be available at the port specified in your environment variables (default: 3000).
+
+### Deployment Options
+
+You can deploy this application to any platform that supports Node.js applications. General steps:
+
+1. Build the project using `npm run build:all`
+2. Set up your environment variables
+3. Run `npm start` to start the production server
+
+Remember to:
+- Use HTTPS in production
+- Set up proper security headers
+- Configure your database connection string
+- Set `NODE_ENV` to "production"
+
+## Contributing
+
+Feel free to submit issues and pull requests!
+
+## License
+
+MIT
