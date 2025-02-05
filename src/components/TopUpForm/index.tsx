@@ -6,27 +6,29 @@ import {THEME, TonConnectUI } from "@tonconnect/ui";
 async function onConnectWalletClick(tonConnect: TonConnectUI) {
 
   tonConnect.onStatusChange((status: any) => {
-    console.log(status)
+    console.log(status);
+
+
   });
 
   await tonConnect.openModal();
 }
 
-async function onSendTransactionClick(tonConnect: TonConnectUI) {
+async function onSendTransactionClick(depositValue: number, tonConnect: TonConnectUI) {
+
   const transaction = {
     validUntil: Math.floor(Date.now() / 1000) + 60, // 60 sec
     messages: [
       {
-        address: "EQBBJBB3HagsujBqVfqeDUPJ0kXjgTPLWPFFffuNXNiJL0aA",
-        amount: "20000000",
-        // stateInit: "base64bocblahblahblah==" // just for instance. Replace with your transaction initState or remove
+        address: Config.data.api.ton.wallet,
+        amount: `${1000000000 * depositValue}`
       }
     ]
   }
 
   try {
     const result = await tonConnect.sendTransaction(transaction);
-    console.log(result)
+    console.log(result);
   } catch (e) {
     console.error(e);
   }
@@ -36,6 +38,7 @@ async function onSendTransactionClick(tonConnect: TonConnectUI) {
 export function TopUpForm() {
   let [tonConnect, setTonConnect] = useState<any>();
   let [wallet, setWallet] = useState<any>();
+  let [depositValue, setDepositValue] = useState(0.01);
 
   useEffect(() => {
     let connect = new TonConnectUI({
@@ -58,15 +61,33 @@ export function TopUpForm() {
 
 
   return (
-    <div className="send-tx-form">
-      <h3>Configure and send transaction</h3>
+    <div>
       {wallet ? (
-        <button onClick={() => onSendTransactionClick(tonConnect)}>
-          Send transaction
-        </button>
+        <div>
+          <input
+            className="w-48 px-4 py-2 border-2 m-2 r-1"
+            type="number" min="0.001" max="1000000"
+            placeholder="Number of coins"
+            defaultValue={depositValue}
+            onChange={(e) => setDepositValue(Number(e.target.value))}
+          />
+          <button
+            onClick={() => onSendTransactionClick(depositValue, tonConnect)}
+            className="w-fit px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors"
+          >
+            Deposit
+          </button>
+        </div>
       ) : (
-        <button onClick={() => onConnectWalletClick(tonConnect)}>Connect wallet to send the transaction</button>
-      )}
-    </div>
-  );
+        <button
+          onClick={() => onConnectWalletClick(tonConnect)}
+          className="w-fit px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors"
+        >
+          Connect wallet
+        </button>
+  )
+}
+</div>
+)
+  ;
 }

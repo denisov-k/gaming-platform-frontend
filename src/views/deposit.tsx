@@ -1,8 +1,9 @@
 import { useAuth } from "@/hooks/use-auth"
 import { TopUpForm } from "@/components/TopUpForm/";
+//import {useEffect} from "react";
 
 export default function App() {
-  const { user } = useAuth()
+  const { user } = useAuth();
 
   return (
     <div className="h-screen w-full bg-purple-50/30 p-8">

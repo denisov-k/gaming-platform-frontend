@@ -8,6 +8,7 @@ interface AuthContextType {
   signIn: (email: string, password: string) => Promise<void>
   signUp: (email: string, password: string, name?: string) => Promise<void>
   signOut: () => Promise<void>
+  checkAuth: () => Promise<void>
   isLoading: boolean
 }
 
@@ -41,7 +42,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const response = await transport.request('/auth/sign_in', { email, password }, () => {}, 'post')
 
     if (response.status !== 200) {
-      const error = await response.json()
+      const error = await response.error
       throw new Error(error.error || 'Failed to sign in')
     }
 
@@ -53,8 +54,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const response = await transport.request('/auth/sign_up',
         { email, password, name }, () => {}, 'post');
 
-    if (!response.ok) {
-      const error = await response.json()
+    if (response.status !== 200) {
+      const error = await response.error
       throw new Error(error.error || 'Failed to sign up')
     }
 
@@ -68,7 +69,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, signIn, signUp, signOut, isLoading }}>
+    <AuthContext.Provider value={{ user, signIn, signUp, signOut, checkAuth, isLoading }}>
       {children}
     </AuthContext.Provider>
   )
