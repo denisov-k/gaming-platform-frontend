@@ -1,16 +1,11 @@
-import { useAuth } from "@/hooks/use-auth"
 import { TopUpForm } from "@/components/TopUpForm/";
+import Layout from '@/layout';
 //import {useEffect} from "react";
 
-export default function App() {
-  const { user } = useAuth();
-
+export default function Deposit() {
   return (
-    <div className="h-screen w-full bg-purple-50/30 p-8">
-      <div className="flex flex-col gap-4">
-        <div>You're logged in as {JSON.stringify(user, null, 2)}</div>
-        <TopUpForm></TopUpForm>
-      </div>
-    </div>
+    <Layout>
+      <TopUpForm></TopUpForm>
+    </Layout>
   )
 }

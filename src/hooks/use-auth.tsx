@@ -9,6 +9,7 @@ interface AuthContextType {
   signUp: (email: string, password: string, name?: string) => Promise<void>
   signOut: () => Promise<void>
   checkAuth: () => Promise<void>
+  telegramAuth: (data: string) => Promise<void>
   isLoading: boolean
 }
 
@@ -39,7 +40,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // Used to create a session and store the user data in the context
   const signIn = async (email: string, password: string) => {
-    const response = await transport.request('/auth/sign_in', { email, password }, () => {}, 'post')
+    const response = await transport.request('/auth/sign_in', { email, password },  'post')
 
     if (response.status !== 200) {
       const error = await response.error
@@ -52,7 +53,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Used to sign up a new user, create a session, and store the user data in the context
   const signUp = async (email: string, password: string, name?: string) => {
     const response = await transport.request('/auth/sign_up',
-        { email, password, name }, () => {}, 'post');
+        { email, password, name }, 'post');
 
     if (response.status !== 200) {
       const error = await response.error
@@ -62,14 +63,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(response.data)
   }
 
+  // Used to create a session and store the user data in the context
+  const telegramAuth = async (data: string) => {
+    const response = await transport.request('/auth/telegram', { tgData: data }, 'post')
+
+    if (response.status !== 200) {
+      const error = await response.error
+      throw new Error(error.error || 'Failed to sign in')
+    }
+
+    setUser(response.data)
+  }
+
   // Used to sign out a user and clear the user data from the context
   const signOut = async () => {
-    await transport.request('/auth/sign_out',{}, () => {}, 'post')
+    await transport.request('/auth/sign_out',{}, 'post')
     setUser(null)
+    localStorage.clear();
   }
 
   return (
-    <AuthContext.Provider value={{ user, signIn, signUp, signOut, checkAuth, isLoading }}>
+    <AuthContext.Provider value={{ user, signIn, signUp, signOut, telegramAuth, checkAuth, isLoading }}>
       {children}
     </AuthContext.Provider>
   )

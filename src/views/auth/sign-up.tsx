@@ -44,7 +44,7 @@ export default function SignUp() {
       
       // Attempt sign up
       await signUp(validatedData.email, validatedData.password, validatedData.name)
-      navigate('/app')
+      navigate('/')
     } catch (error) {
       if (error instanceof ZodError) {
         const formattedErrors: Record<string, string> = {}

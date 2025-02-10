@@ -23,12 +23,14 @@ export default function SignIn() {
   }>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const navigate = useNavigate()
-  const { user, signIn } = useAuth()
+  const { user, signIn, telegramAuth } = useAuth()
+  // @ts-ignore
+  const isTelegramClient = !!window.Telegram;
 
   useEffect(() => {
     console.log('[sign-in] user:', user)
     if (user) {
-      navigate('/app')
+      navigate('/')
     }
   }, [navigate, user])
 
@@ -69,8 +71,15 @@ export default function SignIn() {
     }
   }
 
+  const handleTelegramAuth = () => {
+    // @ts-ignore
+    const data = window.Telegram.WebApp.initData;
+
+    return telegramAuth(data);
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-purple-50/30 p-4">
+    <div className="min-h-screen flex items-center justify-center p-4 w-full">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle className="text-2xl text-center">Sign In</CardTitle>
@@ -126,6 +135,14 @@ export default function SignIn() {
             >
               {isSubmitting ? 'Signing In...' : 'Sign In'}
             </Button>
+            { isTelegramClient ? (<div
+              className="w-full text-center bg-blue-500 text-white text-sm
+                rounded h-9 content-center font-medium hover:bg-blue-400 cursor-pointer"
+              onClick={handleTelegramAuth}
+            >
+              Login via Telegram
+            </div>) : null
+            }
             <div className="text-center text-sm">
               Don't have an account?{' '}
               <a

@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { useAuth } from '@/hooks/use-auth'
 import { ProtectedRoute } from '@/components/protected-route'
 
@@ -6,6 +6,9 @@ import SignIn from '@/views/auth/sign-in'
 import SignUp from '@/views/auth/sign-up'
 import HomeView from '@/views/home'
 import DepositView from '@/views/deposit'
+import TransferView from '@/views/transfer'
+import WithdrawView from '@/views/withdraw'
+import HistoryView from '@/views/history'
 import {useEffect} from "react";
 
 function AppRoot() {
@@ -36,7 +39,31 @@ function AppRoot() {
             </ProtectedRoute>
           }
         />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route
+          path="/transfer"
+          element={
+            <ProtectedRoute>
+              <TransferView />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/withdraw"
+          element={
+            <ProtectedRoute>
+              <WithdrawView />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/history"
+          element={
+            <ProtectedRoute>
+              <HistoryView />
+            </ProtectedRoute>
+          }
+        />
+
       </Routes>
     </Router>
   )

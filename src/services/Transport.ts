@@ -6,7 +6,7 @@ import Config from './Config'
  * @param {object} options дефолтные настройки @default {} @see https://www.npmjs.com/package/axios
  */
 export default class ServiceTransport {
-    constructor(options) {
+    constructor(options?: any) {
         this._requests = [];
         this.options = options;
         this.axios = axios.create(this.options);
@@ -21,7 +21,7 @@ export default class ServiceTransport {
      * @param {object} options              request options @default {} @see https://www.npmjs.com/package/axios
      * @return {Promise}                    promise, имеет параметр 'id' для отмены request @see this.cancelRequest()
      */
-    request(url, params = {}, responseHandler = null, method = 'get', options = {}) {
+    request(url: string, params = {}, method = 'get', options = {}) {
         let request = {
             method,
             baseURL: Config.data.api.http.baseURL,

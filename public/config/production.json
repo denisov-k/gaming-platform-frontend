@@ -4,7 +4,8 @@
             "baseURL": "https://platform.dev.cookies.games/"
         },
         "ton": {
-            "manifestURL": "https://platform.dev.cookies.games/tonconnect-manifest.json"
+            "manifestURL": "https://platform.dev.cookies.games/tonconnect-manifest.json",
+            "wallet": "0QBQAC00J8B_CbVSA0OcYUeU0sDWoDL2i6n45ct8rWIZAZoE"
         }
     }
 }
