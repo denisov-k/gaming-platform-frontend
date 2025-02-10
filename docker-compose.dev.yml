@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  frontend:
+    image: gitlab.cookies.games:5050/cookiesglobal/outsource-projects/pokerapp/gaming-platform-frontend:development
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    environment:
+      NODE_ENV: production
+    ports:
+      - 3003:3000
