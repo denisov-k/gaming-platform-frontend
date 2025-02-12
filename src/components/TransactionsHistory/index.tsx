@@ -1,9 +1,19 @@
-// @ts-ignore
-import Config from "@/services/Config";
 import {useEffect, useState} from 'react';
 import './index.css';
 
 import ServiceTransport from '@/services/Transport'
+
+interface Transaction {
+  type: string
+  amount: number
+  reason: string
+  createdAt: string
+  executed_at: string
+}
+
+interface History {
+  data: []
+}
 
 async function getHistory() {
 
@@ -19,10 +29,10 @@ async function getHistory() {
 
 export function TransactionsHistory() {
 
-  let [transactions, setTransactions] = useState([]);
+  const [transactions, setTransactions] = useState([]);
 
   useEffect(() => {
-    getHistory().then((history: any[]) => {
+    getHistory().then((history: History) => {
       setTransactions(history.data.reverse());
     })
   }, []);
@@ -32,15 +42,13 @@ export function TransactionsHistory() {
       <div className="row header">
         <div>Date</div>
         <div>Amount</div>
-        <div>Type</div>
         <div>Reason</div>
         <div>Executed</div>
       </div>
-      {transactions.map((transaction, index) => (
+      {transactions.map((transaction: Transaction, index) => (
         <div key={index} className="row">
           <div>{transaction.createdAt}</div>
-          <div>{transaction.amount}</div>
-          <div>{transaction.type}</div>
+          <div>{transaction.type === 'increase' ? '+' : '-'}{transaction.amount}</div>
           <div>{transaction.reason}</div>
           <div>{transaction.executed_at ? 1 : 0 }</div>
         </div>

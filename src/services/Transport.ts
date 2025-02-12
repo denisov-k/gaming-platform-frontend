@@ -1,4 +1,4 @@
-import axios from 'axios';
+import axios, {AxiosInstance} from 'axios';
 import Config from './Config'
 
 /**
@@ -6,10 +6,10 @@ import Config from './Config'
  * @param {object} options дефолтные настройки @default {} @see https://www.npmjs.com/package/axios
  */
 export default class ServiceTransport {
-    constructor(options?: any) {
-        this._requests = [];
-        this.options = options;
-        this.axios = axios.create(this.options);
+    private axios: AxiosInstance;
+
+    constructor(options?: never) {
+        this.axios = axios.create(options);
     }
 
     /**
@@ -21,24 +21,18 @@ export default class ServiceTransport {
      * @param {object} options              request options @default {} @see https://www.npmjs.com/package/axios
      * @return {Promise}                    promise, имеет параметр 'id' для отмены request @see this.cancelRequest()
      */
-    request(url: string, params = {}, method = 'get', options = {}) {
-        let request = {
+    request(url: string, params: object = {}, method: string = 'get', options: object = {}): Promise<any> {
+        const request = {
             method,
-            baseURL: Config.data.api.http.baseURL,
+            baseURL: Config["data"]["api"]["http"]["baseURL"],
             url: url, withCredentials: true,
+            params: {},
+            data: {},
             ...options
         };
 
         request[method === 'get' ? 'params' : 'data'] = params;
 
         return this.axios.request(request)
-    }
-
-
-    /**
-     * Проверка Response
-     */
-    isResponseCorrect(response) {
-        return typeof response.data === 'object' || response.data === 'OK'
     }
 }

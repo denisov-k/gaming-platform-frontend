@@ -1,5 +1,3 @@
-// @ts-ignore
-import Config from "@/services/Config";
 import { useState } from 'react';
 import { useAuth } from "@/hooks/use-auth"
 import './index.css';
@@ -19,8 +17,8 @@ async function onTransferClick(transferValue: number, target: number) {
 
 export function TransferForm() {
   const { user } = useAuth();
-  let [transferValue, setTransferValue] = useState(0.01);
-  let [target, setTarget] = useState(1);
+  const [transferValue, setTransferValue] = useState(0.01);
+  const [target, setTarget] = useState(1);
 
   return (
     <div>
@@ -32,7 +30,7 @@ export function TransferForm() {
       />
       <input
         className="w-40 px-4 py-2 border-2 m-2 r-1"
-        type="number" min="0.01" max={user.balance} step="0.01"
+        type="number" min="0.01" max={user?.balance} step="0.01"
         placeholder="Number of coins"
         defaultValue={transferValue}
         onChange={(e) => setTransferValue(Number(e.target.value))}

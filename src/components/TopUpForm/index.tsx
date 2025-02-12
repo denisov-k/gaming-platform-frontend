@@ -1,16 +1,20 @@
-// @ts-ignore
 import Config from "@/services/Config";
 import { useState, useEffect } from 'react';
 import './index.css';
-import {THEME, TonConnectUI } from "@tonconnect/ui";
+import {THEME, TonConnectUI, ConnectedWallet } from "@tonconnect/ui";
 import { useAuth } from "@/hooks/use-auth";
 
 import ServiceTransport from '@/services/Transport'
 
-async function onConnectWalletClick(tonConnect: TonConnectUI) {
+async function onConnectWalletClick(tonConnect: TonConnectUI | undefined) {
+  if (!tonConnect)
+    return;
 
-  tonConnect.onStatusChange(async (status: any) => {
+  tonConnect.onStatusChange(async (status: ConnectedWallet | null) => {
     console.log(status);
+    
+    if (!status?.account)
+      return;
 
     const transport = new ServiceTransport();
 
@@ -25,7 +29,10 @@ async function onConnectWalletClick(tonConnect: TonConnectUI) {
   await tonConnect.openModal();
 }
 
-async function onSendTransactionClick(depositValue: number, tonConnect: TonConnectUI) {
+async function onSendTransactionClick(depositValue: number, tonConnect: TonConnectUI | undefined) {
+  if (!tonConnect)
+    return;
+
 
   const transaction = {
     validUntil: Math.floor(Date.now() / 1000) + 60, // 60 sec
@@ -57,9 +64,9 @@ function tcRootFix() {
 }
 
 export function TopUpForm() {
-  let [tonConnect, setTonConnect] = useState<any>();
-  let [wallet, setWallet] = useState<any>();
-  let [depositValue, setDepositValue] = useState(0.01);
+  const [tonConnect, setTonConnect] = useState<TonConnectUI>();
+  const [wallet, setWallet] = useState<unknown>();
+  const [depositValue, setDepositValue] = useState(0.01);
   const { user } = useAuth();
 
   useEffect(() => {
@@ -73,8 +80,8 @@ export function TopUpForm() {
   }, []);
 
   useEffect(() => {
-    let connect = new TonConnectUI({
-      manifestUrl: Config.data.api.ton.manifestURL,
+    const connect = new TonConnectUI({
+      manifestUrl: Config.data?.api.ton.manifestURL,
       uiPreferences: {
         theme: THEME.DARK
       },

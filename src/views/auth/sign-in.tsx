@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -22,15 +22,20 @@ export default function SignIn() {
     submit?: string;
   }>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate()
   const { user, signIn, telegramAuth } = useAuth()
   // @ts-ignore
   const isTelegramClient = !!window.Telegram;
+  const redirect = searchParams.get('redirect');
 
   useEffect(() => {
     console.log('[sign-in] user:', user)
     if (user) {
-      navigate('/')
+      if (redirect)
+        window.location.replace(redirect)
+      else
+        navigate('/')
     }
   }, [navigate, user])
 
