@@ -1,7 +1,7 @@
 {
     "api": {
         "http": {
-            "baseURL": "https://platform.dev.cookies.games/"
+            "baseURL": "https://poker.backend-platform.dev.cookies.games/"
         },
         "ton": {
             "manifestURL": "https://platform.dev.cookies.games/tonconnect-manifest.json",
