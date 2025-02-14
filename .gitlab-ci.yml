@@ -59,19 +59,22 @@ deploy:
         HOST="$SSH_HOST_DEV"
         TAG=":dev"
         PORT="3003"
+        SUFFIX=""
       elif [[ "$CI_COMMIT_BRANCH" == "prod" ]]; then
         HOST="$SSH_HOST_PROD"
         TAG=":prod"
         PORT="3003"
+        SUFFIX=""
       elif [[ "$CI_COMMIT_BRANCH" == "stage" ]]; then
         HOST="$SSH_HOST_DEV"
         TAG=":stage"
         PORT="3013"
+        SUFFIX="-stage"
       fi
       echo "Deploying $CI_REGISTRY_IMAGE$TAG to $HOST"
     - ssh -o StrictHostKeyChecking=no deploy@"$HOST" "docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY"
     - ssh -o StrictHostKeyChecking=no deploy@"$HOST" "docker pull $CI_REGISTRY_IMAGE$TAG"
     - ssh -o StrictHostKeyChecking=no deploy@"$HOST" "
-      docker ps -q -f name=$CI_PROJECT_NAME && docker stop $CI_PROJECT_NAME && docker rm $CI_PROJECT_NAME || true;
-      docker run -p $PORT:3000 -d --restart unless-stopped --name $CI_PROJECT_NAME $CI_REGISTRY_IMAGE$TAG
+      docker ps -q -f name=$CI_PROJECT_NAME$SUFFIX && docker stop $CI_PROJECT_NAME$SUFFIX && docker rm $CI_PROJECT_NAME$SUFFIX || true;
+      docker run -p $PORT:3000 -d --restart unless-stopped --name $CI_PROJECT_NAME$SUFFIX $CI_REGISTRY_IMAGE$TAG
       "

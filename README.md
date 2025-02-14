@@ -1,6 +1,7 @@
 # Gaming Platform Frontend
 
-https://poker.frontend-platform.dev.cookies.games
+dev - https://poker.frontend-platform.dev.cookies.games
+stage - https://poker.frontend-platform.stage.cookies.games
 
 ## Available Scripts
 
