@@ -1,5 +1,8 @@
 # Gaming Platform Frontend
 
+dev - https://poker.frontend-platform.dev.cookies.games
+stage - https://poker.frontend-platform.stage.cookies.games
+
 ## Available Scripts
 
 In the project directory, you can run:
