@@ -8,11 +8,11 @@ export default function Index() {
 
   return (
     <Layout>
-      <button
-        onClick={signOut}
-      >
-        Sign Out
-      </button>
+      <div id="profile">
+        <div className='button' onClick={signOut}>
+          Sign Out
+        </div>
+      </div>
     </Layout>
   )
 }
