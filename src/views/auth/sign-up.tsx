@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { useAuth } from '@/hooks/use-auth'
 import { z, ZodError } from 'zod'
+import './index.css';
 
 const signUpSchema = z.object({
   email: z.string().email('Invalid email address'),

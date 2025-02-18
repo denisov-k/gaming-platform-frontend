@@ -1,0 +1,26 @@
+#navigation {
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    height: 36px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(231, 163, 67, 1);
+    margin: 5px 0;
+
+    div {
+        cursor: pointer;
+        flex: auto;
+        height: 100%;
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        background: linear-gradient(180deg, rgba(34, 49, 58, 1), rgba(16, 14, 21, 1));
+        border-radius: 8px;
+        margin: 0 4px;
+        border: 2px solid rgba(231, 163, 67, 1);
+    }
+    div:hover {
+        background-color: #9fc0ff;
+    }
+}

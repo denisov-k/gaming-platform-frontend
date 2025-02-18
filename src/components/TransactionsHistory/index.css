@@ -2,6 +2,8 @@
     display: flex;
     flex-direction: column;
     font-size: 14px;
+    color: rgb(228 197 153);
+    margin: 10px;
 
     .header > div {
         font-weight: 500;

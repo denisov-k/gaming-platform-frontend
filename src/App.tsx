@@ -9,6 +9,7 @@ import DepositView from '@/views/deposit'
 import TransferView from '@/views/transfer'
 import WithdrawView from '@/views/withdraw'
 import HistoryView from '@/views/history'
+import ProfileView from '@/views/profile/'
 import {useEffect} from "react";
 
 function AppRoot() {
@@ -63,7 +64,14 @@ function AppRoot() {
             </ProtectedRoute>
           }
         />
-
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <ProfileView />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </Router>
   )

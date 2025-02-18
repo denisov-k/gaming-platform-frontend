@@ -1,4 +1,21 @@
 .profile {
-    white-space: pre-wrap;
-    overflow: auto;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    margin: 4px;
+
+    > div {
+        display: flex;
+        align-items: center;
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(231, 163, 67, 1);
+            border-radius: 20px;
+        }
+        .name {
+            padding: 0 10px;
+        }
+    }
 }

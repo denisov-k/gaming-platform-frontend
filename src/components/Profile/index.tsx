@@ -1,10 +1,30 @@
 import { useAuth } from "@/hooks/use-auth"
 import './index.css';
+import {useNavigate} from "react-router-dom";
 
 export function Profile() {
   const { user } = useAuth();
+  const navigate = useNavigate()
+
+  const onClick = () => {
+    navigate('/profile');
+  }
 
   return (
-    <div className="profile">You're logged in as {JSON.stringify(user, null, 2)}</div>
+    <div className="profile">
+      <div onClick={onClick}>
+        <div className="avatar">
+          <img src="/avatar.png"  alt="Avatar" />
+        </div>
+        <div className="name">
+          {user?.name}
+        </div>
+      </div>
+      <div>
+        <div className="balance">
+          ${user?.balance.toFixed(2)}
+        </div>
+      </div>
+    </div>
   );
 }

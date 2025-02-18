@@ -38,7 +38,7 @@ export function TransactionsHistory() {
   }, []);
 
   return (
-    <div className="transactions-list m-2">
+    <div className="transactions-list">
       <div className="row header">
         <div>Date</div>
         <div>Amount</div>

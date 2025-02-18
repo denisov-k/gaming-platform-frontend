@@ -113,7 +113,7 @@ export function DepositForm() {
       {user?.wallet && wallet ? (
         <div>
           <input
-            className="w-48 px-4 m-2 py-2 border-2 r-1"
+            className="w-48 px-4 py-2 border-2 r-1"
             type="number" min="0.01" max="1000000"
             placeholder="Number of coins"
             defaultValue={depositValue}
@@ -121,7 +121,6 @@ export function DepositForm() {
           />
           <button
             onClick={() => onSendTransactionClick(depositValue, depositWallet, tonConnect)}
-            className="w-fit px-4 m-2 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors"
           >
             Deposit
           </button>
@@ -129,7 +128,6 @@ export function DepositForm() {
       ) : (
         <button
           onClick={() => onConnectWalletClick(tonConnect)}
-          className="w-fit m-2 px-4 py-2 bg-purple-600 text-white rounded-md hover:bg-purple-700 transition-colors"
         >
           Connect wallet
         </button>

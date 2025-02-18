@@ -1,0 +1,17 @@
+#transfer-form {
+    margin: 0 5px;
+
+    > button {
+        border: 2px solid rgba(231, 163, 67, 1);
+        background: linear-gradient(180deg, rgba(34, 49, 58, 1), rgba(16, 14, 21, 1));
+        color: rgba(231, 163, 67, 1);
+        border-radius: 8px;
+        height: 36px;
+        padding: 0 8px;
+        margin: 0 5px;
+    }
+
+    > input {
+        margin: 0 5px;
+    }
+}
