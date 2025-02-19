@@ -46,6 +46,11 @@ button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
 }
 
+@font-face {
+  font-family: 'Montserrat';
+  src: url('@/assets/fonts/Montserrat-VariableFont_wght.ttf');
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;
@@ -119,6 +124,7 @@ button:focus-visible {
   flex: 1;
   flex-direction: column;
   justify-content: space-between;
-  background-color: #2b2a32;
+  background-color: #1f1d26;
   font-size: 14px;
+  font-family: Montserrat, serif;
 }

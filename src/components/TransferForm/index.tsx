@@ -23,23 +23,22 @@ export function TransferForm() {
   return (
     <div id="transfer-form">
       <input
-        className="w-40 px-4 py-2 border-2 r-1"
         type="number"
         placeholder="User id"
         onChange={(e) => setTarget(Number(e.target.value))}
       />
       <input
-        className="w-40 px-4 py-2 border-2 r-1"
+        className="dollar"
         type="number" min="0.01" max={user?.balance} step="0.01"
         placeholder="Number of coins"
         defaultValue={transferValue}
         onChange={(e) => setTransferValue(Number(e.target.value))}
       />
-      <button
+      <div className="button"
         onClick={() => onTransferClick(transferValue, target)}
       >
         Transfer
-      </button>
+      </div>
     </div>
   );
 }

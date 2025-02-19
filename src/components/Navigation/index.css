@@ -2,13 +2,14 @@
     display: flex;
     width: 100%;
     justify-content: space-around;
-    height: 36px;
-    font-size: 14px;
-    font-weight: 500;
+    height: 45px;
+    font-size: 8px;
+    font-weight: 800;
     color: rgba(231, 163, 67, 1);
     margin: 8px 0;
+    text-transform: uppercase;
 
-    div {
+    > div {
         cursor: pointer;
         flex: auto;
         height: 100%;
@@ -19,9 +20,23 @@
         border-radius: 8px;
         margin: 0 4px;
         border: 2px solid rgba(231, 163, 67, 1);
-        box-shadow: 0 4px 5px 0px black;
+        box-shadow: 0 3px 3px 0 black;
+        flex-direction: column;
+
+        > svg {
+            height: 17px;
+            margin: 1px;
+        }
     }
-    div:hover {
+    > div.selected {
+        color: rgba(34, 49, 58, 1);
+        background: rgba(231, 163, 67, 1);
+
+        path, g {
+            fill: rgba(34, 49, 58, 1);
+        }
+    }
+    /*div:hover {
         background-color: #9fc0ff;
-    }
+    }*/
 }

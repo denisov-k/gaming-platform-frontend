@@ -3,6 +3,7 @@
     display: flex;
     justify-content: space-between;
     margin: 8px 4px;
+    font-weight: 500;
 
     > div {
         display: flex;
@@ -13,10 +14,14 @@
             height: 40px;
             border: 2px solid rgba(231, 163, 67, 1);
             border-radius: 20px;
-            box-shadow: 0 4px 3px 0px black;
+            box-shadow: 0 3px 3px 0 black;
         }
         .name {
+            font-size: 13px;
             padding: 0 10px;
+        }
+        .balance {
+            font-size: 13px;
         }
     }
 }

@@ -5,6 +5,9 @@ import {THEME, TonConnectUI, ConnectedWallet } from "@tonconnect/ui";
 import { useAuth } from "@/hooks/use-auth";
 
 import ServiceTransport from '@/services/Transport'
+import {ReactSVG} from "react-svg";
+
+import TonIcon from "@/assets/images/ton.svg";
 
 async function onConnectWalletClick(tonConnect: TonConnectUI | undefined) {
   if (!tonConnect)
@@ -110,27 +113,33 @@ export function DepositForm() {
 
   return (
     <div id="deposit-form">
+      <div className="method">
+        <ReactSVG src={TonIcon} />
+        <span>TON</span>
+      </div>
       {user?.wallet && wallet ? (
-        <div>
+        <div className="inputs">
           <input
-            className="w-48 px-4 py-2 border-2 r-1"
+            className="dollar"
             type="number" min="0.01" max="1000000"
             placeholder="Number of coins"
             defaultValue={depositValue}
             onChange={(e) => setDepositValue(Number(e.target.value))}
           />
-          <button
+          <div className="button"
             onClick={() => onSendTransactionClick(depositValue, depositWallet, tonConnect)}
           >
             Deposit
-          </button>
+          </div>
         </div>
       ) : (
-        <button
-          onClick={() => onConnectWalletClick(tonConnect)}
-        >
-          Connect wallet
-        </button>
+        <div className="inputs">
+          <div className="button"
+            onClick={() => onConnectWalletClick(tonConnect)}
+          >
+            Connect wallet
+          </div>
+        </div>
       )}
     </div>
 );
