@@ -22,7 +22,7 @@ export function Profile() {
       </div>
       <div>
         <div className="balance">
-          ${user?.balance.toFixed(2)}
+          ${user?.balance?.toFixed(2)}
         </div>
       </div>
     </div>
