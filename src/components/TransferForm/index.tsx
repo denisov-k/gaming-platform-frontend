@@ -35,7 +35,7 @@ export function TransferForm() {
         onChange={(e) => setTransferValue(Number(e.target.value))}
       />
       <div className="button"
-        onClick={() => onTransferClick(transferValue, target)}
+           onClick={() => onTransferClick(transferValue, target)}
       >
         Transfer
       </div>

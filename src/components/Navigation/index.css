@@ -23,8 +23,11 @@
         box-shadow: 0 3px 3px 0 black;
         flex-direction: column;
 
-        > svg {
+        > div {
             height: 17px;
+        }
+
+        > * {
             margin: 1px;
         }
     }

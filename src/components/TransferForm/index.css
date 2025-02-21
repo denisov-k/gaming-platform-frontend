@@ -37,6 +37,6 @@
 
     > input.dollar {
         padding-left: 25px;
-        background: white url(/src/assets/images/dollar.png) no-repeat scroll 5px;
-    }
+        background: white url(/src/assets/images/dollar.svg) no-repeat scroll 2px;
+        background-size: 24px;    }
 }

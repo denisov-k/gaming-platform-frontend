@@ -8,7 +8,6 @@
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
   color: rgba(255, 255, 255, 0.87);
   background-color: #242424;
 
@@ -124,7 +123,7 @@ button:focus-visible {
   flex: 1;
   flex-direction: column;
   justify-content: space-between;
-  background-color: #1f1d26;
+  background: radial-gradient(rgba(48, 47, 54, 1), rgba(23, 21, 31, 1));
   font-size: 14px;
   font-family: Montserrat, serif;
 }
