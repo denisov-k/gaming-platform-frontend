@@ -29,7 +29,7 @@ export default function SignIn() {
   const navigate = useNavigate()
   const { user, signIn, telegramAuth } = useAuth()
   // @ts-ignore
-  const isTelegramClient = !!window.Telegram;
+  const isTelegramClient = !!window.Telegram.WebApp.initData;
   const redirect = searchParams.get('redirect');
 
   useEffect(() => {
@@ -137,20 +137,21 @@ export default function SignIn() {
         >
           {isSubmitting ? 'Entering...' : 'Enter'}
         </button>
-        {isTelegramClient ? (<div
-          className="w-full text-center bg-blue-500 text-white text-sm
-            rounded h-9 content-center font-medium hover:bg-blue-400 cursor-pointer"
-          onClick={handleTelegramAuth}
-        >
-          Login via Telegram
-        </div>) : null
-        }
-        <a
-          href="/signup"
-          className="link"
-        >
-          Registration
-        </a>
+        <div className="form-footer">
+          {isTelegramClient ? (<div
+            className="telegram-entry-button"
+            onClick={handleTelegramAuth}
+          >
+            Login via Telegram
+          </div>) : null
+          }
+          <a
+            href="/signup"
+            className="link"
+          >
+            Registration
+          </a>
+        </div>
       </form>
     </div>
   )

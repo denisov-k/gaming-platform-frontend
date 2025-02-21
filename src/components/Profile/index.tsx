@@ -12,7 +12,7 @@ export function Profile() {
 
   return (
     <div className="profile">
-      <div onClick={onClick}>
+      <div onClick={onClick} className="cursor-pointer">
         <div className="avatar">
           <img src="/avatar.png"  alt="Avatar" />
         </div>

@@ -57,6 +57,8 @@
             text-transform: uppercase;
         }
 
+
+
         input {
             width: 260px;
             margin: 5px;
@@ -64,12 +66,36 @@
             padding: 6px 10px;
             font-size: 13px;
         }
-        a {
-            color: rgba(231, 163, 67, 1);
-            margin-left: auto;
-            margin-right: 5px;
-            margin-top: 10px;
-            text-decoration: underline;
+
+        .form-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            width: 100%;
+            padding: 0 15px;
+            margin-top: 15px;
+
+            .telegram-entry-button {
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+                background: #0088cb;
+                color: #ffffff;
+                border-radius: 8px;
+                width: 140px;
+                height: 26px;
+                padding: 0 8px !important;
+                margin: 5px;
+                cursor: pointer;
+                font-size: 10px;
+                font-weight: 700;
+                text-transform: uppercase;
+            }
+
+            a {
+                color: rgba(231, 163, 67, 1);
+                text-decoration: underline;
+            }
         }
     }
 }
