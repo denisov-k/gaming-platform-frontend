@@ -138,12 +138,14 @@ export default function SignUp() {
         >
           {isSubmitting ? 'Creating...' : 'Create'}
         </button>
-        <a
-          href="/signin"
-          className="link"
-        >
-          Login
-        </a>
+        <div className="form-footer">
+          <a
+            href="/signin"
+            className="link"
+          >
+            Login
+          </a>
+        </div>
       </form>
     </div>
   )
