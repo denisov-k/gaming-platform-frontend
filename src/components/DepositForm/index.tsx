@@ -13,22 +13,6 @@ async function onConnectWalletClick(tonConnect: TonConnectUI | undefined) {
   if (!tonConnect)
     return;
 
-  tonConnect.onStatusChange(async (status: ConnectedWallet | null) => {
-    console.log(status);
-    
-    if (!status?.account)
-      return;
-
-    const transport = new ServiceTransport();
-
-    try {
-      const response = await transport.request('/transactions/connect_wallet', status.account, "post")
-      console.log(response.data)
-    } catch (error) {
-      console.error('Failed to connect wallet:', error)
-    }
-  });
-
   await tonConnect.openModal();
 }
 
@@ -72,6 +56,19 @@ export function DepositForm() {
   const [depositValue, setDepositValue] = useState(0.01);
   const { user } = useAuth();
 
+  const tonConnectConfig = {
+    manifestUrl: Config.data?.api.ton.manifestURL,
+    twaReturnUrl: Config.data?.api.telegram.twaURL,
+    /*actionsConfiguration: {
+      returnStrategy: 'none'
+    },*/
+    uiPreferences: {
+      theme: THEME.DARK
+    },
+    widgetRootId: 'deposit-form'
+    // buttonRootId: 'button'
+  };
+
   useEffect(() => {
     tcRootFix();
   }, []);
@@ -94,13 +91,26 @@ export function DepositForm() {
   }, []);
 
   useEffect(() => {
-    const connect = new TonConnectUI({
-      manifestUrl: Config.data?.api.ton.manifestURL,
-      uiPreferences: {
-        theme: THEME.DARK
-      },
-      widgetRootId: 'deposit-form'
-      // buttonRootId: 'button'
+    const connect = new TonConnectUI(tonConnectConfig);
+
+    if (!user?.wallet)
+      console.log(connect.connector.connected);
+
+    connect.onStatusChange(async (status: ConnectedWallet | null) => {
+      console.log(status);
+
+      if (!status?.account)
+        return;
+
+      const transport = new ServiceTransport();
+
+      try {
+        const response = await transport.request('/transactions/connect_wallet', status.account, "post")
+        console.log(response.data)
+      } catch (error) {
+        console.error('Failed to connect wallet:', error);
+        await connect.connector.disconnect();
+      }
     });
 
     connect.onSingleWalletModalStateChange(() => {

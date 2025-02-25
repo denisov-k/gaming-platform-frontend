@@ -1,6 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import { User } from '@/types'
-// @ts-ignore
 import ServiceTransport from '@/services/Transport'
 
 interface AuthContextType {

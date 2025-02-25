@@ -5,6 +5,9 @@
         },
         "ton": {
             "manifestURL": "https://poker.frontend-platform.dev.cookies.games/tonconnect-manifest.json"
+        },
+        "telegram": {
+            "twaURL": "https://t.me/PokerApp_Cookies_dev_bot"
         }
     }
 }

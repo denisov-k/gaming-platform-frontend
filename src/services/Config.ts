@@ -15,6 +15,9 @@ interface ConfigInterface {
             ton: {
                 manifestURL: string,
                 wallet: string
+            },
+            telegram: {
+                twaURL: string
             }
         }
     };
@@ -32,6 +35,9 @@ const Config: ConfigInterface = {
             ton: {
                 manifestURL: "",
                 wallet: ""
+            },
+            telegram: {
+                twaURL: ""
             }
         }
     },
