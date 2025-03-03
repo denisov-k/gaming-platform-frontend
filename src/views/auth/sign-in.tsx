@@ -137,20 +137,26 @@ export default function SignIn() {
         >
           {isSubmitting ? 'Entering...' : 'Enter'}
         </button>
-        <div className="form-footer">
-          {isTelegramClient ? (<div
+		{isTelegramClient ? (<div
             className="telegram-entry-button"
             onClick={handleTelegramAuth}
           >
             Login via Telegram
           </div>) : null
           }
+        <div className="form-footer">
           <a
             href="/signup"
             className="link"
           >
             Registration
           </a>
+		  <a
+			  href="/reset"
+			  className="link"
+			>
+			  Forget password?
+			</a>
         </div>
       </form>
     </div>

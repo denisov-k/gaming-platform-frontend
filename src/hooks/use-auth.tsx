@@ -7,6 +7,7 @@ interface AuthContextType {
   signIn: (email: string, password: string) => Promise<void>
   signUp: (email: string, password: string, name?: string) => Promise<void>
   signOut: () => Promise<void>
+  passwordReset: (email: string) => Promise<void>
   checkAuth: () => Promise<void>
   telegramAuth: (data: string) => Promise<void>
   isLoading: boolean

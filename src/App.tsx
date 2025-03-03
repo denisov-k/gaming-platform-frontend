@@ -2,8 +2,9 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { useAuth } from '@/hooks/use-auth'
 import { ProtectedRoute } from '@/components/protected-route'
 
-import SignIn from '@/views/auth/sign-in'
-import SignUp from '@/views/auth/sign-up'
+import SignInView from '@/views/auth/sign-in'
+import SignUpView from '@/views/auth/sign-up'
+import ResetPasswordView from '@/views/auth/reset'
 import HomeView from '@/views/home'
 import DepositView from '@/views/deposit'
 import TransferView from '@/views/transfer'
@@ -22,8 +23,9 @@ function AppRoot() {
   return (
     <Router>
       <Routes>
-        <Route path="/signin" element={<SignIn />} />
-        <Route path="/signup" element={<SignUp />} />
+        <Route path="/signin" element={<SignInView />} />
+        <Route path="/signup" element={<SignUpView />} />
+        <Route path="/reset" element={<ResetPasswordView />} />
         <Route
           path="/"
           element={

@@ -31,6 +31,7 @@
         padding: 20px;
         border-radius: 8px;
         width: 360px;
+		z-index: 1;
 
         span {
             display: flex;
@@ -66,31 +67,31 @@
             padding: 6px 10px;
             font-size: 13px;
         }
+		
+		.telegram-entry-button {
+			display: inline-flex;
+			justify-content: center;
+			align-items: center;
+			background: #0088cb;
+			color: #ffffff;
+			border-radius: 8px;
+			width: 140px;
+			height: 26px;
+			padding: 0 8px !important;
+			margin: 5px;
+			cursor: pointer;
+			font-size: 10px;
+			font-weight: 700;
+			text-transform: uppercase;
+		}
 
         .form-footer {
-            display: flex;
+          display: flex;
             align-items: center;
-            justify-content: space-around;
+            justify-content: space-between;
             width: 100%;
-            padding: 0 15px;
+            padding: 0 30px;
             margin-top: 15px;
-
-            .telegram-entry-button {
-                display: inline-flex;
-                justify-content: center;
-                align-items: center;
-                background: #0088cb;
-                color: #ffffff;
-                border-radius: 8px;
-                width: 140px;
-                height: 26px;
-                padding: 0 8px !important;
-                margin: 5px;
-                cursor: pointer;
-                font-size: 10px;
-                font-weight: 700;
-                text-transform: uppercase;
-            }
 
             a {
                 color: rgba(231, 163, 67, 1);
