@@ -81,9 +81,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null)
     localStorage.clear();
   }
+  
+  const passwordReset = async (email: string) => {
+    await transport.request('/auth/reset', { email }, 'post')
+  }
 
   return (
-    <AuthContext.Provider value={{ user, signIn, signUp, signOut, telegramAuth, checkAuth, isLoading }}>
+    <AuthContext.Provider value={{ user, signIn, signUp, signOut, passwordReset, telegramAuth, checkAuth, isLoading }}>
       {children}
     </AuthContext.Provider>
   )
