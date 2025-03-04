@@ -1,11 +1,16 @@
 #profile {
-   margin: 0 5px;
+	margin: 0 5px;
     display: flex;
     align-items: center;
+	flex-direction: column;
 	
 	label {
 		color: white;
 		margin: 0 5px;
+	}
+	
+	.user-info {
+		margin: 5px 0;
 	}
 
 
@@ -18,14 +23,14 @@
         justify-content: center;
         background: linear-gradient(180deg, rgba(34, 49, 58, 1), rgba(16, 14, 21, 1));
         border-radius: 8px;
-        margin: 0 4px;
+        margin: 5px 4px;
         border: 2px solid rgba(231, 163, 67, 1);
         box-shadow: 0 3px 3px 0 black;
         flex-direction: column;
         color: rgba(231, 163, 67, 1);
         font-size: 9px;
         font-weight: 800;
-        padding: 5px;
+        padding: 5px 20px;
 	}
 	
 	input {

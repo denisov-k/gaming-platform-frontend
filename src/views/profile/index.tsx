@@ -9,8 +9,10 @@ export default function Index() {
   return (
     <Layout>
       <div id="profile">
-		<label>User ID:</label>
-		<input defaultValue={user?.id} readOnly />
+		<div className="user-info">
+			<label>User ID:</label>
+			<input defaultValue={user?.id} readOnly />
+		</div>
         <div className='button' onClick={signOut}>
           Sign Out
         </div>
