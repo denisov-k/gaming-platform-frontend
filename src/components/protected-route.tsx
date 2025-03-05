@@ -6,8 +6,8 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-purple-50/30">
-        <div className="text-purple-600">Loading...</div>
+      <div className="min-h-screen flex items-center justify-center">
+        <div style={{ color: '#e7a343' }}>Loading...</div>
       </div>
     )
   }
