@@ -43,14 +43,14 @@ export function TransactionsHistory() {
         <div>Date</div>
         <div>Amount</div>
         <div>Reason</div>
-        <div>Executed</div>
+        <div>Status</div>
       </div>
       {transactions.map((transaction: Transaction, index) => (
         <div key={index} className="row">
-          <div>{transaction.createdAt}</div>
+          <div>{(new Date(transaction.createdAt)).toLocaleString()}</div>
           <div>{transaction.type === 'increase' ? '+' : '-'}{transaction.amount}</div>
           <div>{transaction.reason}</div>
-          <div>{transaction.executed_at ? 1 : 0 }</div>
+          <div>{transaction.executed_at ? "Completed" : "In processing" }</div>
         </div>
       ))}
     </div>
