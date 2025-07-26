@@ -127,3 +127,36 @@ button:focus-visible {
   font-size: 14px;
   font-family: Montserrat, serif;
 }
+
+.text-gradient {
+  background: linear-gradient(180deg, #FFDE97, #E7A343);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-green {
+  background: linear-gradient(180deg, #68BD33, #D1E757);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-dark {
+  background: linear-gradient(180deg, #22313A, #100E15);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.button-golden {
+  @apply bg-golden-gradient rounded-[6px] text-sm font-medium flex-1 px-4 py-2;
+}
+
+@layer base {
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}

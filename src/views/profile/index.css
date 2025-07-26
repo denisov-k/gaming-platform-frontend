@@ -1,21 +1,21 @@
 #profile {
-	margin: 0 5px;
+    margin: 0 5px;
     display: flex;
     align-items: center;
-	flex-direction: column;
-	
-	label {
-		color: white;
-		margin: 0 5px;
-	}
-	
-	.user-info {
-		margin: 5px 0;
-	}
+    flex-direction: column;
+    
+    label {
+        color: white;
+        margin: 0 5px;
+    }
+    
+    .user-info {
+        margin: 5px 0;
+    }
 
 
     .button {
-	   cursor: pointer;
+       cursor: pointer;
         flex: auto;
         height: 100%;
         align-items: center;
@@ -31,13 +31,41 @@
         font-size: 9px;
         font-weight: 800;
         padding: 5px 20px;
-	}
-	
-	input {
-		width: 175px;
-		margin: 5px;
-		border-radius: 6px;
-		padding: 6px 10px;
-		font-size: 13px;
-	}
+    }
+    
+    .button-wide {
+        width: 285px;
+        height: 30px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+        gap: 10px;
+        font-size: 12px;
+        font-weight: 800;
+        opacity: 1;
+        color: rgba(231, 163, 67, 1);
+        border: 1px solid rgba(156, 150, 138, 0.4);;
+        border-radius: 8px;
+        background: rgba(156, 150, 138, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+
+.button-wide span {
+    background-image: linear-gradient(180deg, #FFDE97 0%, #E7A343 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+    font-size: 12px;
+    display: inline-block;
+}
+    
+    input {
+        width: 175px;
+        margin: 5px;
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 13px;
+    }
 }
