@@ -1,8 +1,15 @@
 import * as React from 'react';
 import { ReactSVG } from 'react-svg';
 import copyIcon from '@/assets/images/copy-gold.svg';
-type AgentLinkObject = { rk?: string; reusable?: boolean; agentComission?: number };
-type PlayerLinkObject = { rk?: string; reusable?: boolean };
+import Config from '@/services/Config';
+interface BaseLinkObject {
+  id?: number;
+  rk?: string;
+  reusable?: boolean;
+  agentComission?: number; // only for agent links
+}
+type AgentLinkObject = BaseLinkObject;
+type PlayerLinkObject = BaseLinkObject;
 
 interface InvitedPlayersProps {
   linkObjects: Array<AgentLinkObject> | Array<PlayerLinkObject>;
@@ -10,6 +17,7 @@ interface InvitedPlayersProps {
 }
 
 export const InvitedPlayers: React.FC<InvitedPlayersProps> = ({ linkObjects, isAgent }) => {
+  const baseUrl = Config?.data?.api?.http?.baseURL || (typeof window !== 'undefined' ? window.location.origin : '');
   const memoizedLinks = React.useMemo(() => linkObjects, [linkObjects]);
 
   const handleCopy = (text: string) => {
@@ -28,7 +36,14 @@ export const InvitedPlayers: React.FC<InvitedPlayersProps> = ({ linkObjects, isA
             ) : (
               <span>{`${link.rk ?? ''} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`}</span>
             )}
-            <ReactSVG src={copyIcon} className='cursor-pointer' onClick={() => handleCopy(`${link.rk ?? ''} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`)} />
+            <ReactSVG
+              src={copyIcon}
+              className='cursor-pointer'
+              onClick={() => {
+                console.log('ling ikd', link.id);
+                handleCopy(link.id != null ? `${baseUrl}?referrerLinkId=${encodeURIComponent(link.id)}` : `${link.rk ?? ''} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`);
+              }}
+            />
           </div>
         ))}
       </div>

@@ -26,6 +26,7 @@ interface ReferralItem {
   date?: string;
 }
 interface LinkCard {
+  id?: number;
   rk: string;
   reusable: boolean;
   agentComission?: number;
@@ -57,7 +58,7 @@ export const InviteAgents: React.FC = () => {
     load();
   }, [load]);
 
-  const cardLinks: LinkCard[] = React.useMemo(() => links.map((l) => ({ rk: `${l.rakeback}%`, reusable: l.reusable, agentComission: l.commission })), [links]);
+  const cardLinks: LinkCard[] = React.useMemo(() => links.map((l) => ({ id: l.id, rk: `${l.rakeback}%`, reusable: l.reusable, agentComission: l.commission })), [links]);
 
   const tableData = React.useMemo(
     () =>

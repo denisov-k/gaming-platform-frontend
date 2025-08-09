@@ -17,7 +17,7 @@ interface ReferralItem {
 
 export const InvitePlayers: React.FC = () => {
   const { getReferrals, getLinks, LinkType } = useReferals();
-  const [links, setLinks] = React.useState<Array<{ rakeback?: number; reusable?: boolean }>>([]);
+  const [links, setLinks] = React.useState<Array<{ id?: number; rakeback?: number; reusable?: boolean }>>([]);
   const [, /* referrals */ setReferrals] = React.useState<ReferralItem[]>([]);
   const [, /* loading */ setLoading] = React.useState(false);
 
@@ -68,7 +68,7 @@ export const InvitePlayers: React.FC = () => {
       <InviteRakeback onCreated={load} />
       {links.length > 0 && (
         <div className='mt-6'>
-          <InvitedPlayers linkObjects={links.map(l => ({ rk: l.rakeback !== undefined ? `${l.rakeback}%` : '', reusable: !!l.reusable }))} />
+          <InvitedPlayers linkObjects={links.map(l => ({ id: l.id, rk: l.rakeback !== undefined ? `${l.rakeback}%` : '', reusable: !!l.reusable }))} />
         </div>
       )}
       {/* <CustomAccordion title='Your Friends' className='my-8'>
