@@ -1,10 +1,10 @@
 import { Tabs, TabItem } from '@/components/ui/tabs';
-import { InviteClipboard } from '@/components/InviteClipboard';
-import { InviteStats } from '@/components/InviteStats';
-import { InvitePlayers } from '@/components/InvitePlayers';
-import InviteCollect from '@/components/InviteCollect';
-import InviteAgents from '@/components/InviteAgents';
-import InviteAgentsCollect from '@/components/InviteAgentsCollect';
+import { InviteClipboard } from '../InviteClipboard';
+import { InviteStats } from '../InviteStats';
+import { InvitePlayers } from '../InvitePlayers';
+import InviteCollect from '../InviteCollect';
+import InviteAgents from '../InviteAgents';
+import InviteAgentsCollect from '../InviteAgentsCollect';
 // import InviteRake from '@/components/InviteRake';
 
 export default function InviteSwitcher({ role }: { role: 'user' | 'agent' | 'super' }) {

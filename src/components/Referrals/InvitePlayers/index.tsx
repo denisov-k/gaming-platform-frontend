@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { InviteRakeback } from '@/components/InviteRakeback';
-import { InvitedPlayers } from '@/components/InvitedPlayers';
+import { InviteRakeback } from '../InviteRakeback';
+import { InvitedPlayers } from '../InvitedPlayers';
 import { useRakeback } from '@/hooks/use-rakeback';
 import DynamicTable from '@/components/ui/table';
 import { CustomAccordion } from '@/components/ui/custom-accordion';

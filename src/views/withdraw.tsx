@@ -1,4 +1,4 @@
-import {WithdrawForm} from "@/components/WithdrawForm/";
+import {WithdrawForm} from "@/components/Transactions/WithdrawForm/";
 import Layout from '@/layout';
 //import {useEffect} from "react";
 

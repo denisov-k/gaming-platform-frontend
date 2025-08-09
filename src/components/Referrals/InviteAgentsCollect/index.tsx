@@ -1,8 +1,8 @@
 import * as React from 'react';
 import DynamicTable from '@/components/ui/table';
-import { Input } from '../ui/input';
-import { Tabs } from '../ui/tabs';
-import { GreenButton } from '../ui/green-button';
+import { Input } from '@/components/ui/input';
+import { Tabs } from '@/components/ui/tabs';
+import { GreenButton } from '@/components/ui/green-button';
 
 // import './index.css';
 

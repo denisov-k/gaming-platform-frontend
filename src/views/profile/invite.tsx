@@ -1,4 +1,4 @@
-import InviteFriend from '@/components/InviteSwitcher';
+import InviteFriend from '@/components/Referrals/InviteSwitcher';
 
 interface InviteViewProps {
   role: 'user' | 'agent' | 'super';

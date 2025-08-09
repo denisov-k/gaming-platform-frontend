@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { ReactSVG } from 'react-svg';
 import copyIcon from '@/assets/images/copy.svg';
 import { Badge } from '@/components/ui/badge';
-import { GreenButton } from '../ui/green-button';
+import { GreenButton } from '@/components/ui/green-button';
 import telegramIcon from '@/assets/images/telegram-green.svg';
 
 interface InviteClipboardProps {

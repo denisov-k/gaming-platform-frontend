@@ -1,9 +1,9 @@
 import * as React from 'react';
 import DynamicTable from '@/components/ui/table';
-import { Input } from '../ui/input';
+import { Input } from '@/components/ui/input';
 
 import './index.css';
-import { GreenButton } from '../ui/green-button';
+import { GreenButton } from '@/components/ui/green-button';
 
 const inputFields = [
   { label: 'From:', placeholder: '01.04.2025', type: 'date', value: '2025-07-22' },

@@ -1,4 +1,4 @@
-import {TransferForm} from "@/components/TransferForm/";
+import {TransferForm} from "@/components/Transactions/TransferForm/";
 import Layout from '@/layout';
 //import {useEffect} from "react";
 

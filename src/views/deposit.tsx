@@ -1,4 +1,4 @@
-import { DepositForm } from "@/components/DepositForm/";
+import { DepositForm } from "@/components/Transactions/DepositForm/";
 import Layout from '@/layout';
 //import {useEffect} from "react";
 

@@ -1,4 +1,4 @@
-import {TransactionsHistory} from "@/components/TransactionsHistory/";
+import {TransactionsHistory} from "@/components/Transactions/TransactionsHistory/";
 import Layout from '@/layout';
 //import {useEffect} from "react";
 
