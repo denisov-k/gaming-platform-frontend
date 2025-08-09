@@ -46,7 +46,7 @@ export default function SignUp() {
       const validatedData = signUpSchema.parse(data)
       
       // Attempt sign up
-      await signUp(validatedData.email, validatedData.password, validatedData.name)
+      await signUp(validatedData.email, validatedData.password, validatedData.name, validatedData.referralId, validatedData.referralHash)
       navigate('/')
     } catch (error) {
       if (error instanceof ZodError) {

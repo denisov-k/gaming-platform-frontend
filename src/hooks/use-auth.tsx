@@ -5,7 +5,7 @@ import ServiceTransport from '@/services/Transport'
 interface AuthContextType {
   user: User | null
   signIn: (email: string, password: string) => Promise<void>
-  signUp: (email: string, password: string, name?: string) => Promise<void>
+  signUp: (email: string, password: string, name: string | undefined, referralId: number | undefined, referralHash: string | undefined) => Promise<void>
   signOut: () => Promise<void>
   passwordReset: (email: string) => Promise<void>
   checkAuth: () => Promise<void>
@@ -51,9 +51,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   // Used to sign up a new user, create a session, and store the user data in the context
-  const signUp = async (email: string, password: string, name?: string) => {
+  const signUp = async (email: string, password: string, name?: string, referralId?: string, referralHash?: string) => {
     const response = await transport.request('/auth/sign_up',
-        { email, password, name }, 'post');
+        { email, password, name, referralId, referralHash }, 'post');
 
     if (response.status !== 200) {
       const error = await response.error
