@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { ReactSVG } from 'react-svg';
 import copyIcon from '@/assets/images/copy-gold.svg';
-type AgentLinkObject = { rk: string; reusable: boolean; agentComission: number };
-type PlayerLinkObject = { rk: string; reusable: boolean };
+type AgentLinkObject = { rk?: string; reusable?: boolean; agentComission?: number };
+type PlayerLinkObject = { rk?: string; reusable?: boolean };
 
 interface InvitedPlayersProps {
   linkObjects: Array<AgentLinkObject> | Array<PlayerLinkObject>;
@@ -23,12 +23,12 @@ export const InvitedPlayers: React.FC<InvitedPlayersProps> = ({ linkObjects, isA
       <div className='flex flex-col gap-2'>
         {memoizedLinks.map((link, index) => (
           <div key={index} className='flex text-[12px] font-bold items-center max-w-[255px] gap-6 justify-between bg-[#0F090B] border border-[#645E56] rounded-[6px] px-4 py-2'>
-            {isAgent && 'agentComission' in link ? (
-              `${link.agentComission} Agent comission, ${link.rk} RB limit, ${link.reusable ? 'Reusable' : 'Onetime'}`
+            {isAgent && 'agentComission' in link && link.agentComission !== undefined ? (
+              `${link.agentComission} Agent comission, ${link.rk ?? ''} RB limit, ${link.reusable ? 'Reusable' : 'Onetime'}`
             ) : (
-              <span>{`${link.rk} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`}</span>
+              <span>{`${link.rk ?? ''} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`}</span>
             )}
-            <ReactSVG src={copyIcon} className='cursor-pointer' onClick={() => handleCopy(`${link.rk} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`)} />
+            <ReactSVG src={copyIcon} className='cursor-pointer' onClick={() => handleCopy(`${link.rk ?? ''} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`)} />
           </div>
         ))}
       </div>

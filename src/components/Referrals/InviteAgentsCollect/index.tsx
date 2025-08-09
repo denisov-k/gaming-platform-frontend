@@ -3,6 +3,7 @@ import DynamicTable from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
 import { Tabs } from '@/components/ui/tabs';
 import { GreenButton } from '@/components/ui/green-button';
+import useCollectProfit from '@/hooks/use-collect-profit';
 
 // import './index.css';
 
@@ -75,6 +76,7 @@ const mockUserData = [
 
 export const InviteAgentsCollect: React.FC = () => {
   const [currentTab, setCurrentTab] = React.useState(0);
+  const { handleCollect, loading } = useCollectProfit();
 
   const getDataForTab = () => {
     if (currentTab === 0) return mockUserData;
@@ -108,7 +110,7 @@ export const InviteAgentsCollect: React.FC = () => {
         {inputFields.map((field, index) => (
           <React.Fragment key={index}>
             <span className='text-white'>{field.label}</span>
-            <Input type={field.type} placeholder={field.placeholder} value={field.value} className='bg-white font-semibold text-[13px] w-[95px] h-[25px]' />
+            <Input type={field.type} placeholder={field.placeholder} defaultValue={field.value} readOnly className='bg-white font-semibold text-[13px] w-[95px] h-[25px] px-1' />
           </React.Fragment>
         ))}
       </div>
@@ -123,7 +125,9 @@ export const InviteAgentsCollect: React.FC = () => {
         <p>Updated: 00:00:00 25.03.2025</p>
         <p className='text-gradient font-bold'>Total: ${(parseFloat(totalPlayers) + parseFloat(totalAgents)).toFixed(2)}</p>
       </div>
-      <GreenButton className='text-gradient-green font-bold mt-4'>COLLECT PROFIT</GreenButton>
+      <GreenButton className='mt-4' onClick={handleCollect} disabled={loading}>
+        <span className='text-gradient-green font-bold'>{loading ? 'COLLECTING...' : 'COLLECT PROFIT'}</span>
+      </GreenButton>
     </div>
   );
 };

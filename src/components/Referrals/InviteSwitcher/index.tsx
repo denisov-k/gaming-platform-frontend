@@ -5,13 +5,17 @@ import { InvitePlayers } from '../InvitePlayers';
 import InviteCollect from '../InviteCollect';
 import InviteAgents from '../InviteAgents';
 import InviteAgentsCollect from '../InviteAgentsCollect';
+import { useAuth } from '@/hooks/use-auth';
 // import InviteRake from '@/components/InviteRake';
 
 export default function InviteSwitcher({ role }: { role: 'user' | 'agent' | 'super' }) {
+  const { user } = useAuth();
+  const userId = user?.id ? String(user.id) : '';
+  const referralId = userId; // alias for clarity
   const allTabs: TabItem[] = [
     {
       title: 'Invite Friend',
-      content: <InviteClipboard id={'1233323423'} />,
+  content: <InviteClipboard id={referralId} />,
     },
     {
       title: 'Collect',
