@@ -12,6 +12,7 @@ export interface CreateLinkPayload {
   reusable: boolean;
   rakeback: number;
   commission: number;
+  type: LinkType;
 }
 export type CreateLinkResponse = Record<string, unknown>;
 const transport = new ServiceTransport();
@@ -27,6 +28,7 @@ async function callApi<T>(label: string, fn: () => Promise<AxiosResponse<T> | T>
 }
 export const collect = () => callApi<CollectResponse>('POST /refs/collect', () => transport.request('/refs/collect', {}, 'post'));
 export const getReferrals = () => callApi<ReferralsResponse>('GET /refs/refferals', () => transport.request('/refs/referrals'));
+export const getReferralsInfo = () => callApi<ReferralsResponse>('GET /refs/info', () => transport.request('/refs/info'));
 export const getLinks = (type?: LinkType) =>
   callApi<LinksResponse>(`GET /refs/links${type ? `?type=${type}` : ''}`, () => transport.request(`/refs/links${type ? `?type=${type}` : ''}`));
 export const createLink = (payload: CreateLinkPayload) => callApi<CreateLinkResponse>('POST /refs/create', () => transport.request('/refs/create', payload, 'post'));

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import useReferals from '@/hooks/use-refs';
 
 /**
@@ -14,14 +14,34 @@ export interface UseCollectProfitOptions {
 }
 
 export const useCollectProfit = (options?: UseCollectProfitOptions) => {
-  const { collect } = useReferals();
+  const { collect, getReferralsInfo } = useReferals();
   const [loading, setLoading] = useState(false);
+  const [info, setInfo] = useState<unknown>(null);
+  const [infoLoading, setInfoLoading] = useState(false);
+
+  const refreshInfo = useCallback(async () => {
+    setInfoLoading(true);
+    try {
+      const res = await getReferralsInfo();
+      const data = (res as any)?.data ?? res; // eslint-disable-line @typescript-eslint/no-explicit-any
+      setInfo(data);
+    } catch (err) {
+      if (!options?.silent) console.error('referrals info error', err);
+    } finally {
+      setInfoLoading(false);
+    }
+  }, [getReferralsInfo, options]);
+
+  useEffect(() => {
+    refreshInfo();
+  }, [refreshInfo]);
 
   const handleCollect = useCallback(async () => {
     if (loading) return;
     setLoading(true);
     try {
       await collect();
+      await refreshInfo();
       options?.onSuccess?.();
     } catch (err) {
       if (!options?.silent) console.error('collect error', err);
@@ -29,9 +49,9 @@ export const useCollectProfit = (options?: UseCollectProfitOptions) => {
     } finally {
       setLoading(false);
     }
-  }, [collect, loading, options]);
+  }, [collect, refreshInfo, loading, options]);
 
-  return { handleCollect, loading } as const;
+  return { handleCollect, loading, info, infoLoading, refreshInfo } as const;
 };
 
 export default useCollectProfit;
