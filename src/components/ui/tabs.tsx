@@ -34,7 +34,7 @@ const Tabs: React.FC<TabsProps> = ({ items, defaultIndex = 0, className, onClick
               onClick={() => handleTabClick(index)}
               className={cn(
                 'flex-1 px-4 py-0.5 text-sm font-medium border-2 border-[#9C968A] cursor-pointer transition-colors duration-300',
-                isActive ? 'bg-gradient-to-b from-[#FFDE97] to-[#E7A343]' : 'bg-gradient-to-b from-[#22313A] to-[#101415]',
+                isActive ? 'bg-gradient-to-b from-[#FFDE97] to-[#E7A343] border-none' : 'bg-gradient-to-b from-[#22313A] to-[#101415]',
                 index === 0 && 'rounded-tl-md rounded-bl-md border-r-0',
                 index === items.length - 1 && 'rounded-tr-md rounded-br-md border-l-0',
                 'focus:outline-none focus:border-none'

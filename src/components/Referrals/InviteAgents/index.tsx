@@ -53,7 +53,6 @@ export const InviteAgents: React.FC = () => {
       setLoading(false);
     }
   }, [getLinks, getReferrals, LinkType]);
-  console.log('links?', links);
   React.useEffect(() => {
     load();
   }, [load]);

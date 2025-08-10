@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 
 import './index.css';
 import { GreenButton } from '@/components/ui/green-button';
-import useCollectProfit from '@/hooks/use-collect-profit';
+import useCollectProfit, { ReferralsInfo } from '@/hooks/use-collect-profit';
 
 const inputFields = [
   { label: 'From:', placeholder: '01.04.2025', type: 'date', value: '2025-07-22' },
@@ -13,8 +13,11 @@ const inputFields = [
 
 export const InviteCollect: React.FC = () => {
   const totalPlayers = mockTableData.reduce((acc, player) => acc + parseFloat(player.Earnings.replace('$', '')), 0).toFixed(2);
-  const { handleCollect, loading } = useCollectProfit();
-
+  const { handleCollect, loading, info } = useCollectProfit();
+  const typedInfo = info as ReferralsInfo | null;
+  const uncollectedTotal = typedInfo?.uncollectedTotal ?? 0;
+  const lastCollection = typedInfo?.lastCollection || '-';
+  const date = React.useMemo(() => new Date().toLocaleTimeString(), []);
   return (
     <div className='flex flex-col items-center gap-4'>
       <div className='flex items-center gap-2'>
@@ -29,9 +32,9 @@ export const InviteCollect: React.FC = () => {
       <div className='text-white text-center mt-4 text-[13px]'>
         <p className='font-bold'>Total players: ${totalPlayers}</p>
         <p className='mt-[26px]'>Income from players: $450.50</p>
-        <p>Last collection: 15.03.2025</p>
-        <p>Updated: 00:00:00 25.03.2025</p>
-        <p className='text-gradient font-bold'>Total: $982.94</p>
+        <p>Last collection: {lastCollection ?? '...'}</p>
+        <p>Updated: {date}</p>
+        <p className='text-gradient font-bold'>Total: ${uncollectedTotal.toFixed(2)}</p>
       </div>
       <GreenButton className='font-bold py-2 px-4 rounded mt-[26px] disabled:opacity-50' disabled={loading} onClick={handleCollect}>
         <span className='text-gradient-green'>{loading ? 'COLLECTING...' : 'COLLECT PROFIT'}</span>

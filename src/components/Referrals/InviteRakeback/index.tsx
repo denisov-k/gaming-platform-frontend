@@ -13,7 +13,7 @@ interface IInviteRakeback {
 
 export const InviteRakeback: React.FC<IInviteRakeback> = ({ isAgent = false, onCreated }) => {
   const { rakeback, isReusable, setRakeback, toggleReusable, agentCommission, setAgentCommission } = useRakeback();
-  const { createLink } = useReferals();
+  const { createLink, LinkType } = useReferals();
   const MAX_VALUE = 25;
 
   // Local string state to allow empty input while editing
@@ -42,7 +42,6 @@ export const InviteRakeback: React.FC<IInviteRakeback> = ({ isAgent = false, onC
     if (digits === '') {
       return;
     }
-    // Do not immediately coerce leading zeros; keep as typed but limit length to 2
     const limited = digits.slice(0, 2);
     setRakebackInput(limited);
   };
@@ -85,7 +84,7 @@ export const InviteRakeback: React.FC<IInviteRakeback> = ({ isAgent = false, onC
   };
   const handleCreate = async () => {
     try {
-      await createLink({ reusable: isReusable, rakeback, commission: isAgent ? agentCommission : 0 });
+      await createLink({ reusable: isReusable, rakeback, commission: isAgent ? agentCommission : 0, type: isAgent ? LinkType.Agent : LinkType.Player });
       onCreated?.();
     } catch (e) {
       console.error('create link error', e);

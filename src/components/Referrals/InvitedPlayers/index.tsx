@@ -40,7 +40,6 @@ export const InvitedPlayers: React.FC<InvitedPlayersProps> = ({ linkObjects, isA
               src={copyIcon}
               className='cursor-pointer'
               onClick={() => {
-                console.log('ling ikd', link.id);
                 handleCopy(link.id != null ? `${baseUrl}?referrerLinkId=${encodeURIComponent(link.id)}` : `${link.rk ?? ''} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`);
               }}
             />
