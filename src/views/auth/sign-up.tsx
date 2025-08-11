@@ -47,8 +47,8 @@ export default function SignUp() {
       // Validate the form data
       const validatedData = signUpSchema.parse(data);
 
-      const referralId = searchParams.get('referralId');
-      const referralLinkId = searchParams.get('referralLinkId');
+      const referralId = searchParams.get('referralId') as string;
+      const referralLinkId = searchParams.get('referralLinkId') as string;
 
       // Attempt sign up
       await signUp(validatedData.email, validatedData.password, validatedData.name, referralId, referralLinkId)
