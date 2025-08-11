@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 
 import './index.css';
 import { GreenButton } from '@/components/ui/green-button';
+import useCollectProfit from '@/hooks/use-collect-profit';
 
 const inputFields = [
   { label: 'From:', placeholder: '01.04.2025', type: 'date', value: '2025-07-22' },
@@ -12,6 +13,7 @@ const inputFields = [
 
 export const InviteCollect: React.FC = () => {
   const totalPlayers = mockTableData.reduce((acc, player) => acc + parseFloat(player.Earnings.replace('$', '')), 0).toFixed(2);
+  const { handleCollect, loading } = useCollectProfit();
 
   return (
     <div className='flex flex-col items-center gap-4'>
@@ -19,7 +21,7 @@ export const InviteCollect: React.FC = () => {
         {inputFields.map((field, index) => (
           <React.Fragment key={index}>
             <span className='text-white'>{field.label}</span>
-            <Input type={field.type} placeholder={field.placeholder} value={field.value} className='bg-white font-semibold text-[13px] w-[95px] h-[25px]' />
+            <Input type={field.type} placeholder={field.placeholder} defaultValue={field.value} readOnly className='bg-white font-semibold px-1 text-[13px] w-[95px] h-[25px]' />
           </React.Fragment>
         ))}
       </div>
@@ -31,8 +33,8 @@ export const InviteCollect: React.FC = () => {
         <p>Updated: 00:00:00 25.03.2025</p>
         <p className='text-gradient font-bold'>Total: $982.94</p>
       </div>
-      <GreenButton className='font-bold py-2 px-4 rounded mt-[26px]'>
-        <span className='text-gradient-green'>COLLECT PROFIT</span>
+      <GreenButton className='font-bold py-2 px-4 rounded mt-[26px] disabled:opacity-50' disabled={loading} onClick={handleCollect}>
+        <span className='text-gradient-green'>{loading ? 'COLLECTING...' : 'COLLECT PROFIT'}</span>
       </GreenButton>
     </div>
   );

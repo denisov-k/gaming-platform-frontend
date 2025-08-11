@@ -73,7 +73,7 @@ export function DynamicTable<T>({ data, columns, hasHeader = false }: DynamicTab
     <Table>
       {hasHeader && (
         <TableHeader>
-          <TableRow>
+          <TableRow className='hover:bg-transparent'>
             {columns.map((column, index) => (
               <TableHead key={index}>{String(column)}</TableHead>
             ))}
@@ -81,21 +81,29 @@ export function DynamicTable<T>({ data, columns, hasHeader = false }: DynamicTab
         </TableHeader>
       )}
       <TableBody>
-        {data.map((row, rowIndex) => (
-          <TableRow key={rowIndex} className='py-3'>
-            {columns.map((column, colIndex) => (
-              <TableCell key={colIndex}>
-                {String(column) === 'Status' ? (
-                  <GreenButton className='rounded-full- w-[72px] h-[16px] text-[12px] font-bold'>
-                    <span className='text-gradient-green'>ACTIVATED</span>
-                  </GreenButton>
-                ) : (
-                  String(row[column])
-                )}
-              </TableCell>
-            ))}
+        {data.length === 0 ? (
+          <TableRow className='hover:bg-transparent'>
+            <TableCell colSpan={columns.length} className='py-4 text-center text-white/60'>
+              No data
+            </TableCell>
           </TableRow>
-        ))}
+        ) : (
+          data.map((row, rowIndex) => (
+            <TableRow key={rowIndex} className='py-3'>
+              {columns.map((column, colIndex) => (
+                <TableCell key={colIndex}>
+                  {String(column).toLowerCase() === 'status' ? (
+                    <GreenButton className='rounded-full- w-[72px] h-[16px] text-[12px] font-bold'>
+                      <span className='text-gradient-green'>ACTIVATED</span>
+                    </GreenButton>
+                  ) : (
+                    String(row[column])
+                  )}
+                </TableCell>
+              ))}
+            </TableRow>
+          ))
+        )}
       </TableBody>
     </Table>
   );

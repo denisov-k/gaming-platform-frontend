@@ -21,10 +21,25 @@ export const CustomAccordion: React.FC<CustomAccordionProps> = ({ title, childre
   };
 
   useEffect(() => {
-    if (contentRef.current) {
-      setHeight(isOpen ? contentRef.current.scrollHeight : 0);
+    const el = contentRef.current;
+    if (!el) return;
+
+    const applyHeight = () => {
+      if (!el) return;
+      setHeight(isOpen ? el.scrollHeight : 0);
+    };
+
+    applyHeight();
+
+    let ro: ResizeObserver | null = null;
+    if (isOpen) {
+      ro = new ResizeObserver(() => applyHeight());
+      ro.observe(el);
     }
-  }, [isOpen]);
+    return () => {
+      if (ro) ro.disconnect();
+    };
+  }, [isOpen, children]);
 
   return (
     <div className={`w-full ${className}`}>

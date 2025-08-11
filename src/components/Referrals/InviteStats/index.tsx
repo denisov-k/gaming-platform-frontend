@@ -3,6 +3,7 @@ import { GreenButton } from '@/components/ui/green-button';
 import { CustomAccordion } from '@/components/ui/custom-accordion';
 import DynamicTable from '@/components/ui/table';
 import { formatDate } from '@/utils/formatDate';
+import useCollectProfit from '@/hooks/use-collect-profit';
 
 const mockData = [
   { id: '0041', name: 'Петр', earnings: '$1.504' },
@@ -16,6 +17,7 @@ const mockData = [
 ];
 
 export const InviteStats: React.FC = () => {
+  const { handleCollect, loading } = useCollectProfit();
   const totalEarnings = mockData
     .reduce((total, item) => {
       const earnings = parseFloat(item.earnings.replace('$', '').replace(',', ''));
@@ -38,8 +40,8 @@ export const InviteStats: React.FC = () => {
           <span className='text-gradient font-bold'>Total: ${totalEarnings}</span>
         </p>
       </div>
-      <GreenButton className=' px-6 py-3 m-auto'>
-        <span className='text-gradient-green'>COLLECT PROFIT</span>
+      <GreenButton className='mx-auto mt-4' onClick={handleCollect} disabled={loading}>
+        <span className='text-gradient-green font-bold'>{loading ? 'COLLECTING...' : 'COLLECT PROFIT'}</span>
       </GreenButton>
     </>
   );

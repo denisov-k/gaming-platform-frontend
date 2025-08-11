@@ -5,6 +5,7 @@ import { ReactSVG } from 'react-svg';
 import copyIcon from '@/assets/images/copy.svg';
 import { Badge } from '@/components/ui/badge';
 import { GreenButton } from '@/components/ui/green-button';
+import Config from '@/services/Config';
 import telegramIcon from '@/assets/images/telegram-green.svg';
 
 interface InviteClipboardProps {
@@ -13,9 +14,11 @@ interface InviteClipboardProps {
 
 export const InviteClipboard: React.FC<InviteClipboardProps> = ({ id }) => {
   const [copied, setCopied] = useState(false);
+  const baseUrl = Config?.data?.api?.http?.baseURL || window.location.origin;
+  const referralUrl = React.useMemo(() => `${baseUrl}?referredId=${encodeURIComponent(id)}`, [baseUrl, id]);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(id);
+    navigator.clipboard.writeText(referralUrl);
     setCopied(true);
     setTimeout(() => setCopied(false), 4000);
   };
@@ -29,7 +32,7 @@ export const InviteClipboard: React.FC<InviteClipboardProps> = ({ id }) => {
         </p>
         <p className='text-gradient font-bold text-sm'>Your ID {id}</p>
         <div className='relative w-full' onClick={handleCopy}>
-          <Input className='bg-white w-full mt-2.5' readOnly value={'http://33324132.sfara.ff'} />
+          <Input className='bg-white w-full mt-2.5 cursor-pointer' readOnly value={referralUrl} />
           <ReactSVG src={copyIcon} className='absolute right-2 top-1/2 -translate-y-1/4' />
         </div>
         {copied && (

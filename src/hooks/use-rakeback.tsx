@@ -4,7 +4,7 @@ interface RakebackContextProps {
   rakeback: number;
   isReusable: boolean;
   setRakeback: (value: number) => void;
-  toggleReusable: (value: boolean) => void;
+  toggleReusable: (value?: boolean) => void;
   generateLinkObject: () => void;
   linkObjects: Array<{ rk: string; reusable: boolean }>;
   agentCommission: number;
@@ -40,8 +40,12 @@ export const RakebackProvider: React.FC<{ children: ReactNode }> = ({ children }
     setAgentCommissionState(value);
   };
 
-  const toggleReusable = () => {
-    setIsReusable((prev) => !prev);
+  const toggleReusable = (value?: boolean) => {
+    if (typeof value === 'boolean') {
+      setIsReusable(value);
+    } else {
+      setIsReusable((prev) => !prev);
+    }
   };
 
   const generateLinkObject = () => {
