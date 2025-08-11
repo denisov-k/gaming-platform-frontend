@@ -41,7 +41,8 @@ export const InvitedPlayers: React.FC<InvitedPlayersProps> = ({ linkObjects, isA
               className='cursor-pointer'
               onClick={() => {
                 console.log('ling ikd', link.id);
-                handleCopy(link.id != null ? `${baseUrl}?referrerLinkId=${encodeURIComponent(link.id)}` : `${link.rk ?? ''} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`);
+                const baseUrl = window.location.href.split('/').slice(0, 3).join('/');
+                handleCopy(link.id != null ? `${baseUrl}/signin?referrerLinkId=${encodeURIComponent(link.id)}` : `${link.rk ?? ''} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`);
               }}
             />
           </div>
