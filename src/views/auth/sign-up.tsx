@@ -47,11 +47,13 @@ export default function SignUp() {
       // Validate the form data
       const validatedData = signUpSchema.parse(data);
 
-      const referralId = searchParams.get('referralId') as string;
-      const referralLinkId = searchParams.get('referralLinkId') as string;
+      const referrerId = searchParams.get('referrerId') as string;
+      const referrerLinkId = searchParams.get('referrerLinkId') as string;
+
+      console.log(referrerLinkId);
 
       // Attempt sign up
-      await signUp(validatedData.email, validatedData.password, validatedData.name, referralId, referralLinkId)
+      await signUp(validatedData.email, validatedData.password, validatedData.name, referrerId, referrerLinkId)
       navigate('/')
     } catch (error) {
       if (error instanceof ZodError) {
