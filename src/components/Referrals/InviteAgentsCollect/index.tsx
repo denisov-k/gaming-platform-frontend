@@ -4,122 +4,100 @@ import { Input } from '@/components/ui/input';
 import { Tabs } from '@/components/ui/tabs';
 import { GreenButton } from '@/components/ui/green-button';
 import useCollectProfit, { ReferralsInfo } from '@/hooks/use-collect-profit';
+import useReferals from '@/hooks/use-refs';
 
-// import './index.css';
-
-const inputFields = [
-  { label: 'From:', placeholder: '01.04.2025', type: 'date', value: '2025-07-22' },
-  { label: 'To:', placeholder: '22.01.2026', type: 'date', value: '2026-03-13' },
-];
-
-const mockTableData = [
-  {
-    ID: '000438',
-    Name: 'Sam',
-    Commision: '15%',
-    Earnings: '$55.45',
-    Role: 'Agent',
-  },
-  {
-    ID: '000438',
-    Name: 'Sam',
-    Commision: '15%',
-    Earnings: '$55.45',
-    Role: 'Agent',
-  },
-  {
-    ID: '000438',
-    Name: 'Sam',
-    Commision: '15%',
-    Earnings: '$55.45',
-    Role: 'Agent',
-  },
-  {
-    ID: '000438',
-    Name: 'Sam',
-    Commision: '15%',
-    Earnings: '$55.45',
-    Role: 'Agent',
-  },
-];
-
-const mockUserData = [
-  {
-    ID: '000432',
-    Name: 'John',
-    Role: 'Agent',
-    Commision: '15%',
-    Earnings: '$455.45',
-  },
-  {
-    ID: '000435',
-    Name: 'Pit',
-    Role: 'Player',
-    Commision: '15%',
-    Earnings: '$55.45',
-  },
-  {
-    ID: '000436',
-    Name: 'Sanya',
-    Role: 'Player',
-    Commision: '15%',
-    Earnings: '$55.45',
-  },
-  {
-    ID: '000438',
-    Name: 'Sam',
-    Role: 'Player',
-    Commision: '15%',
-    Earnings: '$55.45',
-  },
-];
+// Filters initial values
+const DEFAULT_FROM = '2025-07-22';
+const DEFAULT_TO = '2026-03-13';
 
 export const InviteAgentsCollect: React.FC = () => {
-  const [currentTab, setCurrentTab] = React.useState(0);
+  const [currentTab, setCurrentTab] = React.useState(0); // 0 player, 1 agent, 2 all
   const { handleCollect, loading, info } = useCollectProfit();
+  const { getReferrals } = useReferals();
   const typedInfo = info as ReferralsInfo | null;
   const uncollectedTotal = typedInfo?.uncollectedTotal ?? 0;
   const lastCollection = typedInfo?.lastCollection || '-';
   const date = React.useMemo(() => new Date().toLocaleTimeString(), []);
 
-  const getDataForTab = () => {
-    if (currentTab === 0) return mockUserData;
-    if (currentTab === 1) return mockTableData;
-    return [...mockUserData, ...mockTableData];
-  };
+  const [from, setFrom] = React.useState(DEFAULT_FROM);
+  const [to, setTo] = React.useState(DEFAULT_TO);
+  interface Row {
+    id: string | number;
+    name: string;
+    role: string;
+    commission?: string;
+    earnings?: string;
+  }
+  const [rows, setRows] = React.useState<Row[]>([]);
 
-  const totalPlayers = getDataForTab()
-    .filter((player) => player.Role === 'Player')
-    .reduce((acc, player) => acc + parseFloat(player.Earnings.replace('$', '')), 0)
-    .toFixed(2);
+  const currentType = React.useMemo(() => (currentTab === 0 ? 'player' : currentTab === 1 ? 'agent' : undefined), [currentTab]);
 
-  const totalAgents = getDataForTab()
-    .filter((agent) => agent.Role === 'Agent')
-    .reduce((acc, agent) => acc + parseFloat(agent.Earnings.replace('$', '')), 0)
-    .toFixed(2);
+  const load = React.useCallback(async () => {
+    try {
+      const res = await getReferrals({ from, to, type: currentType });
+      const hasData = (val: unknown): val is { data: unknown } => typeof val === 'object' && val !== null && 'data' in val;
+      const raw = hasData(res) ? (res as { data: unknown }).data : res;
+      if (Array.isArray(raw)) {
+        setRows(
+          raw.map((r: Record<string, unknown>) => {
+            const role = String(r.role || r.Role || '').toLowerCase();
+            const earningsNum =
+              typeof r.earnings === 'number'
+                ? r.earnings
+                : parseFloat(
+                    String(r.Earnings || r.earnings || '0')
+                      .toString()
+                      .replace(/[$,]/g, '')
+                  );
+            return {
+              id: (r.id as string | number) ?? (r.ID as string | number) ?? '',
+              name: (r.name as string) ?? (r.Name as string) ?? '',
+              role: role === 'agent' ? 'Agent' : role === 'player' ? 'Player' : role,
+              commission: (() => {
+                const c = r.commission ?? r.rakeback ?? r.Commision;
+                if (c === undefined || c === null || c === '') return '';
+                return `${c}%`.replace('%%', '%');
+              })(),
+              earnings: isNaN(earningsNum) ? '' : `$${earningsNum.toFixed(2)}`,
+            };
+          })
+        );
+      } else setRows([]);
+    } catch (e) {
+      console.error('load referrals error', e);
+      setRows([]);
+    }
+  }, [getReferrals, from, to, currentType]);
 
-  const incomeFromAgents = mockTableData
-    .filter((agent) => agent.Role === 'Agent')
-    .reduce((acc, agent) => acc + parseFloat(agent.Earnings.replace('$', '')), 0)
-    .toFixed(2);
+  React.useEffect(() => {
+    load();
+  }, [load]);
 
-  const incomeFromPlayers = mockUserData
-    .filter((player) => player.Role === 'Player')
-    .reduce((acc, player) => acc + parseFloat(player.Earnings.replace('$', '')), 0)
+  const totalPlayers = rows
+    .filter((r) => r.role === 'Player')
+    .reduce((acc, r) => acc + (parseFloat(String(r.earnings).replace('$', '')) || 0), 0)
     .toFixed(2);
+  const totalAgents = rows
+    .filter((r) => r.role === 'Agent')
+    .reduce((acc, r) => acc + (parseFloat(String(r.earnings).replace('$', '')) || 0), 0)
+    .toFixed(2);
+  const incomeFromAgents = totalAgents; // could differentiate if needed
+  const incomeFromPlayers = totalPlayers;
 
   return (
     <div className='flex flex-col items-center gap-4'>
       <div className='flex items-center gap-2 mb-2'>
-        {inputFields.map((field, index) => (
-          <React.Fragment key={index}>
-            <span className='text-white'>{field.label}</span>
-            <Input type={field.type} placeholder={field.placeholder} defaultValue={field.value} readOnly className='bg-white font-semibold text-[13px] w-[95px] h-[25px] px-1' />
-          </React.Fragment>
-        ))}
+        <span className='text-white'>From:</span>
+        <Input type='date' value={from} onChange={(e) => setFrom(e.target.value)} className='bg-white font-semibold text-[13px] w-[120px] h-[25px] px-1' />
+        <span className='text-white'>To:</span>
+        <Input type='date' value={to} onChange={(e) => setTo(e.target.value)} className='bg-white font-semibold text-[13px] w-[120px] h-[25px] px-1' />
       </div>
       <Tabs items={items} onClick={setCurrentTab} />
-      <DynamicTable data={getDataForTab()} hasHeader columns={['ID', 'Name', 'Role', 'Commision', 'Earnings']} />
+      <DynamicTable
+        data={rows.map((r) => ({ ID: r.id, Name: r.name, Role: r.role, Commision: r.commission, Earnings: r.earnings }))}
+        hasHeader
+        columns={['ID', 'Name', 'Role', 'Commision', 'Earnings']}
+      />
       <div className='text-white text-center mt-4 text-[14px]'>
         <p className='font-bold'>Total players: ${totalPlayers}</p>
         <p className='mt-3 font-bold'>Total agents: ${totalAgents}</p>
