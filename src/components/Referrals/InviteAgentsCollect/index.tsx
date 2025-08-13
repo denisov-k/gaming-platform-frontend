@@ -3,7 +3,7 @@ import DynamicTable from '@/components/ui/table';
 import { Input } from '@/components/ui/input';
 import { Tabs } from '@/components/ui/tabs';
 import { GreenButton } from '@/components/ui/green-button';
-import useCollectProfit from '@/hooks/use-collect-profit';
+import useCollectProfit, { ReferralsInfo } from '@/hooks/use-collect-profit';
 
 // import './index.css';
 
@@ -76,7 +76,11 @@ const mockUserData = [
 
 export const InviteAgentsCollect: React.FC = () => {
   const [currentTab, setCurrentTab] = React.useState(0);
-  const { handleCollect, loading } = useCollectProfit();
+  const { handleCollect, loading, info } = useCollectProfit();
+  const typedInfo = info as ReferralsInfo | null;
+  const uncollectedTotal = typedInfo?.uncollectedTotal ?? 0;
+  const lastCollection = typedInfo?.lastCollection || '-';
+  const date = React.useMemo(() => new Date().toLocaleTimeString(), []);
 
   const getDataForTab = () => {
     if (currentTab === 0) return mockUserData;
@@ -121,9 +125,9 @@ export const InviteAgentsCollect: React.FC = () => {
         <p className='mt-3 font-bold'>Total agents: ${totalAgents}</p>
         <p className='mt-6'>Income from agents: ${incomeFromAgents}</p>
         <p>Income from players: ${incomeFromPlayers}</p>
-        <p>Last collection: 15.03.2025</p>
-        <p>Updated: 00:00:00 25.03.2025</p>
-        <p className='text-gradient font-bold'>Total: ${(parseFloat(totalPlayers) + parseFloat(totalAgents)).toFixed(2)}</p>
+        <p>Last collection: {lastCollection ?? '...'}</p>
+        <p>Updated: {date}</p>
+        <p className='text-gradient font-bold'>Total: ${uncollectedTotal.toFixed(2)}</p>
       </div>
       <GreenButton className='mt-4' onClick={handleCollect} disabled={loading}>
         <span className='text-gradient-green font-bold'>{loading ? 'COLLECTING...' : 'COLLECT PROFIT'}</span>

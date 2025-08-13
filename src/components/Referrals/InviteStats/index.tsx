@@ -2,8 +2,7 @@ import React from 'react';
 import { GreenButton } from '@/components/ui/green-button';
 import { CustomAccordion } from '@/components/ui/custom-accordion';
 import DynamicTable from '@/components/ui/table';
-import { formatDate } from '@/utils/formatDate';
-import useCollectProfit from '@/hooks/use-collect-profit';
+import useCollectProfit, { ReferralsInfo } from '@/hooks/use-collect-profit';
 
 const mockData = [
   { id: '0041', name: 'Петр', earnings: '$1.504' },
@@ -17,16 +16,11 @@ const mockData = [
 ];
 
 export const InviteStats: React.FC = () => {
-  const { handleCollect, loading } = useCollectProfit();
-  const totalEarnings = mockData
-    .reduce((total, item) => {
-      const earnings = parseFloat(item.earnings.replace('$', '').replace(',', ''));
-      return total + earnings;
-    }, 0)
-    .toFixed(2);
-
-  const updatedDate = formatDate(new Date());
-  const lastCollectionDate = formatDate(new Date(Date.now() - 2 * 24 * 60 * 60 * 1000));
+  const { handleCollect, loading, info } = useCollectProfit();
+  const typedInfo = info as ReferralsInfo | null;
+  const uncollectedTotal = typedInfo?.uncollectedTotal ?? 0;
+  const lastCollection = typedInfo?.lastCollection || '-';
+  const date = React.useMemo(() => new Date().toLocaleTimeString(), []);
 
   return (
     <>
@@ -34,10 +28,10 @@ export const InviteStats: React.FC = () => {
         <DynamicTable data={mockData} columns={['id', 'name', 'earnings']} />
       </CustomAccordion>
       <div className='my-6 text-xs text-white flex flex-col items-center justify-center'>
-        <p className='text-center'>Updated {updatedDate}</p>
-        <p className='text-center'>Last collection: {lastCollectionDate}</p>
+        <p className='text-center'>Updated: {date}</p>
+        <p>Last collection: {lastCollection ?? '...'}</p>
         <p className='text-center'>
-          <span className='text-gradient font-bold'>Total: ${totalEarnings}</span>
+          <span className='text-gradient font-bold'>Total: ${uncollectedTotal.toFixed(2)}</span>
         </p>
       </div>
       <GreenButton className='mx-auto mt-4' onClick={handleCollect} disabled={loading}>

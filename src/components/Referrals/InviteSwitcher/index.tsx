@@ -6,16 +6,17 @@ import InviteCollect from '../InviteCollect';
 import InviteAgents from '../InviteAgents';
 import InviteAgentsCollect from '../InviteAgentsCollect';
 import { useAuth } from '@/hooks/use-auth';
+import { UserRole } from '@/types';
 // import InviteRake from '@/components/InviteRake';
 
-export default function InviteSwitcher({ role }: { role: 'user' | 'agent' | 'super' }) {
+export default function InviteSwitcher() {
   const { user } = useAuth();
   const userId = user?.id ? String(user.id) : '';
-  const referralId = userId; // alias for clarity
+  const referralId = userId;
   const allTabs: TabItem[] = [
     {
       title: 'Invite Friend',
-  content: <InviteClipboard id={referralId} />,
+      content: <InviteClipboard id={referralId} />,
     },
     {
       title: 'Collect',
@@ -44,12 +45,12 @@ export default function InviteSwitcher({ role }: { role: 'user' | 'agent' | 'sup
   ];
 
   const tabs = (() => {
-    switch (role) {
-      case 'user':
+    switch (user?.role) {
+      case UserRole.User:
         return allTabs.slice(0, 2);
-      case 'agent':
+      case UserRole.Agent:
         return allTabs.slice(2, 4);
-      case 'super':
+      case UserRole.SuperAgent:
         return allTabs.slice(4, 7);
       default:
         return [];

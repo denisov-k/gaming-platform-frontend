@@ -4,36 +4,19 @@ import { useDrawer } from '@/hooks/use-drawer';
 import { Drawer } from '@/components/ui/drawer';
 
 import './index.css';
-import InviteView from './invite';
+import InviteFriend from '@/components/Referrals/InviteSwitcher';
 
 export default function Index() {
   const { signOut, user } = useAuth();
   const { isOpen, content, openDrawer, closeDrawer } = useDrawer();
 
-  const options = [
-    {
-      title: 'Invite a friend (user)',
-      role: 'user',
-    },
-    {
-      title: 'Invite a friend (Agent)',
-      role: 'agent',
-    },
-    {
-      title: 'Invite a friend (Custom)',
-      role: 'super',
-    },
-  ];
-
   return (
     <Layout>
       <div id='profile'>
         <div className='flex flex-col items-center justify-center gap-4 my-5'>
-          {options.map(({ role, title }) => (
-            <button key={title} className='button-wide' onClick={() => openDrawer(<InviteView role={role as 'user' | 'agent' | 'super'} />)}>
-              <span>{title}</span>
-            </button>
-          ))}
+          <button className='button-wide' onClick={() => openDrawer(<InviteFriend />)}>
+            <span>{'Invite a friend'}</span>
+          </button>
         </div>
         <div className='user-info'>
           <div>

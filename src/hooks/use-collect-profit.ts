@@ -13,18 +13,34 @@ export interface UseCollectProfitOptions {
   silent?: boolean;
 }
 
+export interface ReferralsInfo {
+  uncollectedTotal: number;
+  lastCollection: string; // ISO or formatted date string from backend
+  [key: string]: unknown; // allow forward compatibility
+}
+
 export const useCollectProfit = (options?: UseCollectProfitOptions) => {
   const { collect, getReferralsInfo } = useReferals();
   const [loading, setLoading] = useState(false);
-  const [info, setInfo] = useState<unknown>(null);
+  const [info, setInfo] = useState<ReferralsInfo | null>(null);
   const [infoLoading, setInfoLoading] = useState(false);
 
   const refreshInfo = useCallback(async () => {
     setInfoLoading(true);
     try {
       const res = await getReferralsInfo();
-      const data = (res as any)?.data ?? res; // eslint-disable-line @typescript-eslint/no-explicit-any
-      setInfo(data);
+      // Accept AxiosResponse-like or plain object without using any
+      type WithData = { data?: unknown };
+      const raw: unknown = typeof res === 'object' && res !== null && 'data' in (res as WithData) ? (res as WithData).data : res;
+      if (raw && typeof raw === 'object') {
+        const maybe = raw as Record<string, unknown>;
+        const shaped: ReferralsInfo = {
+          uncollectedTotal: typeof maybe.uncollectedTotal === 'number' ? maybe.uncollectedTotal : Number(maybe.uncollectedTotal ?? 0),
+          lastCollection: typeof maybe.lastCollection === 'string' ? maybe.lastCollection : String(maybe.lastCollection ?? ''),
+          ...maybe,
+        };
+        setInfo(shaped);
+      } else setInfo(null);
     } catch (err) {
       if (!options?.silent) console.error('referrals info error', err);
     } finally {
