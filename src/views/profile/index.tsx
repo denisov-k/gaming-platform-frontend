@@ -19,8 +19,22 @@ export default function Index() {
           </button>
         </div>
         <div className='user-info'>
-          <label>User ID:</label>
-          <input defaultValue={user?.id} readOnly />
+          <div>
+            <label>User ID:</label>
+            <input defaultValue={user?.id} readOnly/>
+          </div>
+          <div>
+            <label>User role:</label>
+            <input defaultValue={user?.role} readOnly/>
+          </div>
+          <div>
+            <label>User rakeback:</label>
+            <input defaultValue={user?.rakeback} readOnly/>
+          </div>
+          <div>
+            <label>User agency:</label>
+            <input defaultValue={user?.agency} readOnly/>
+          </div>
         </div>
         <div className='button' onClick={signOut}>
           Sign Out

@@ -9,6 +9,9 @@ export interface User {
   name: string | null;
   email: string;
   token: string;
+  rakeback: number;
+  agency: number;
+  role: string;
   balance: number;
   unclaimed_balance: number;
   role: UserRole;
