@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 
 import { useAuth } from '@/hooks/use-auth'
+
 import { z, ZodError } from 'zod'
 import './index.css';
 import {ReactSVG} from "react-svg";
@@ -34,6 +35,7 @@ export default function SignUp() {
     submit?: string;
   }>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate()
   const { signUp } = useAuth()
 
@@ -43,10 +45,15 @@ export default function SignUp() {
       setErrors({})
       
       // Validate the form data
-      const validatedData = signUpSchema.parse(data)
-      
+      const validatedData = signUpSchema.parse(data);
+
+      const referrerId = searchParams.get('referrerId') as string;
+      const referrerLinkId = searchParams.get('referrerLinkId') as string;
+
+      console.log(referrerLinkId);
+
       // Attempt sign up
-      await signUp(validatedData.email, validatedData.password, validatedData.name)
+      await signUp(validatedData.email, validatedData.password, validatedData.name, referrerId, referrerLinkId)
       navigate('/')
     } catch (error) {
       if (error instanceof ZodError) {
