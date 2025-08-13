@@ -16,7 +16,7 @@ const mockData = [
 ];
 
 export const InviteStats: React.FC = () => {
-  const { handleCollect, loading, info, infoLoading } = useCollectProfit();
+  const { handleCollect, loading, info } = useCollectProfit();
   const typedInfo = info as ReferralsInfo | null;
   const uncollectedTotal = typedInfo?.uncollectedTotal ?? 0;
   const lastCollection = typedInfo?.lastCollection || '-';

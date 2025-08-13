@@ -76,7 +76,7 @@ const mockUserData = [
 
 export const InviteAgentsCollect: React.FC = () => {
   const [currentTab, setCurrentTab] = React.useState(0);
-  const { handleCollect, loading, info, infoLoading } = useCollectProfit();
+  const { handleCollect, loading, info } = useCollectProfit();
   const typedInfo = info as ReferralsInfo | null;
   const uncollectedTotal = typedInfo?.uncollectedTotal ?? 0;
   const lastCollection = typedInfo?.lastCollection || '-';
