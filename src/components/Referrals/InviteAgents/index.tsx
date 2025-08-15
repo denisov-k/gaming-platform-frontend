@@ -36,10 +36,8 @@ export const InviteAgents: React.FC = () => {
   const { getLinks, getReferrals, LinkType } = useReferals();
   const [links, setLinks] = React.useState<ApiLink[]>([]);
   const [referrals, setReferrals] = React.useState<ReferralItem[]>([]);
-  const [loading, setLoading] = React.useState(false);
 
   const load = React.useCallback(async () => {
-    setLoading(true);
     try {
       const linksRes = await getLinks(LinkType.Agent);
       const rawLinks = (linksRes as any)?.data ?? linksRes; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -49,8 +47,6 @@ export const InviteAgents: React.FC = () => {
       if (Array.isArray(rawRefs)) setReferrals(rawRefs.filter((r: any) => r?.type === 'agent')); // eslint-disable-line @typescript-eslint/no-explicit-any
     } catch (e) {
       console.error('load agent links error', e);
-    } finally {
-      setLoading(false);
     }
   }, [getLinks, getReferrals, LinkType]);
   React.useEffect(() => {
@@ -80,7 +76,6 @@ export const InviteAgents: React.FC = () => {
       {cardLinks.length > 0 && <InvitedPlayers key={cardLinks.length} linkObjects={cardLinks} isAgent />}
       <CustomAccordion title='Activated one-time links' className='my-8'>
         <DynamicTable data={tableData} hasHeader columns={['AC', 'RB', 'Status', 'ID', 'Date']} />
-        {loading && <div className='text-xs text-white mt-2'>Loading...</div>}
       </CustomAccordion>
     </div>
   );

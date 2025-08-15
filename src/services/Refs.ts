@@ -27,7 +27,21 @@ async function callApi<T>(label: string, fn: () => Promise<AxiosResponse<T> | T>
   }
 }
 export const collect = () => callApi<CollectResponse>('POST /refs/collect', () => transport.request('/refs/collect', {}, 'post'));
-export const getReferrals = () => callApi<ReferralsResponse>('GET /refs/refferals', () => transport.request('/refs/referrals'));
+export interface GetReferralsParams {
+  from?: string;
+  to?: string;
+  type?: string;
+}
+export const getReferrals = (params?: GetReferralsParams) => {
+  const qs = params
+    ? Object.entries(params)
+        .filter(([, v]) => v !== undefined && v !== null && v !== '')
+        .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(String(v))}`)
+        .join('&')
+    : '';
+  const url = `/refs/referrals${qs ? `?${qs}` : ''}`;
+  return callApi<ReferralsResponse>('GET /refs/referrals', () => transport.request(url));
+};
 export const getReferralsInfo = () => callApi<ReferralsResponse>('GET /refs/info', () => transport.request('/refs/stats'));
 export const getLinks = (type?: LinkType) =>
   callApi<LinksResponse>(`GET /refs/links${type ? `?type=${type}` : ''}`, () => transport.request(`/refs/links${type ? `?type=${type}` : ''}`));
