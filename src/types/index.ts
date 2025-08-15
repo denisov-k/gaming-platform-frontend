@@ -1,6 +1,7 @@
 export enum UserRole {
   User = 'user',
   Agent = 'agent',
+  // Admin = 'admin',
   SuperAgent = 'superagent',
 }
 
@@ -11,7 +12,6 @@ export interface User {
   token: string;
   rakeback: number;
   agency: number;
-  role: string;
   balance: number;
   unclaimed_balance: number;
   role: UserRole;
