@@ -5,7 +5,6 @@ import { ReactSVG } from 'react-svg';
 import copyIcon from '@/assets/images/copy.svg';
 import { Badge } from '@/components/ui/badge';
 import { GreenButton } from '@/components/ui/green-button';
-import Config from '@/services/Config';
 import telegramIcon from '@/assets/images/telegram-green.svg';
 
 interface InviteClipboardProps {
@@ -14,8 +13,8 @@ interface InviteClipboardProps {
 
 export const InviteClipboard: React.FC<InviteClipboardProps> = ({ id }) => {
   const [copied, setCopied] = useState(false);
-  const baseUrl = Config?.data?.api?.http?.baseURL || window.location.origin;
-  const referralUrl = React.useMemo(() => `${baseUrl}?referredId=${encodeURIComponent(id)}`, [baseUrl, id]);
+  const baseUrl = window.location.href.split('/').slice(0, 3).join('/');
+  const referralUrl = React.useMemo(() => `${baseUrl}/signup?referredId=${encodeURIComponent(id)}`, [baseUrl, id]);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(referralUrl);
