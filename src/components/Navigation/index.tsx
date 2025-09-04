@@ -15,10 +15,10 @@ const Navigation = () => {
 
   const routes = [
     { path: '/', title: 'Play', icon: null },
-    { path: '/deposit', title: 'Deposit', icon: depositIcon },
-    { path: '/transfer', title: 'Transfer', icon: transferIcon },
-    { path: '/withdraw', title: 'Withdraw', icon: withdrawIcon },
-    { path: '/history', title: 'History',icon: historyIcon },
+    { path: '/wallet', title: 'Wallet', icon: depositIcon },
+    { path: '/frens', title: 'Frens', icon: transferIcon },
+    { path: '/profile', title: 'Profile', icon: withdrawIcon },
+    { path: '/promo', title: 'Promo', icon: historyIcon, disabled: true },
   ]
 
   const onClick = (path: string) => {
@@ -28,7 +28,9 @@ const Navigation = () => {
   return (
     <div id="navigation">
       {routes.map(route => (
-        <div key={route.path} onClick={() => onClick(route.path)} className={pathname === route.path ? 'selected' : ''}>
+        <div key={route.path}
+             onClick={() => onClick(route.path)}
+             className={pathname === route.path ? 'selected' : ''}>
           { route.icon &&
             <ReactSVG src={route.icon} />
           }

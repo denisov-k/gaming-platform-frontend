@@ -6,10 +6,9 @@ import SignInView from '@/views/auth/sign-in'
 import SignUpView from '@/views/auth/sign-up'
 import ResetPasswordView from '@/views/auth/reset'
 import HomeView from '@/views/home'
-import DepositView from '@/views/deposit'
-import TransferView from '@/views/transfer'
-import WithdrawView from '@/views/withdraw'
-import HistoryView from '@/views/history'
+import WalletView from '@/views/wallet'
+import FrensView from '@/views/frens'
+import PromoView from '@/views/promo'
 import ProfileView from '@/views/profile/'
 import {useEffect} from "react";
 
@@ -35,34 +34,26 @@ function AppRoot() {
           }
         />
         <Route
-          path="/deposit"
+          path="/wallet"
           element={
             <ProtectedRoute>
-              <DepositView />
+              <WalletView />
             </ProtectedRoute>
           }
         />
         <Route
-          path="/transfer"
+          path="/frens"
           element={
             <ProtectedRoute>
-              <TransferView />
+              <FrensView />
             </ProtectedRoute>
           }
         />
         <Route
-          path="/withdraw"
+          path="/promo"
           element={
             <ProtectedRoute>
-              <WithdrawView />
-            </ProtectedRoute>
-          }
-        />
-        <Route
-          path="/history"
-          element={
-            <ProtectedRoute>
-              <HistoryView />
+              <PromoView />
             </ProtectedRoute>
           }
         />

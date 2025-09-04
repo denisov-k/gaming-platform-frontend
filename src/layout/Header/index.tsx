@@ -1,6 +1,5 @@
 import './index.css';
 import {Profile} from "@/components/Profile";
-import Navigation from "@/components/Navigation";
 import {ReactSVG} from "react-svg";
 import { useState } from 'react';
 
@@ -18,10 +17,9 @@ const Index = () => {
     <div id="header" className={isCollapsed ? "collapsed" : ""}>
 		<div className="header-inner">
 		  <Profile></Profile>
-		  <Navigation></Navigation>
 		</div>
 	  <div className="toggle" onClick={toggle}>
-		<ReactSVG src={Arrow}></ReactSVG>
+			<ReactSVG src={Arrow}></ReactSVG>
 	  </div>
     </div>
   );

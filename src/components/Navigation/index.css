@@ -20,7 +20,7 @@
         border-radius: 8px;
         margin: 0 4px;
         border: 2px solid rgba(231, 163, 67, 1);
-        box-shadow: 0 3px 3px 0 black;
+        /*box-shadow: 0 3px 3px 0 black;*/
         flex-direction: column;
 
         > div {

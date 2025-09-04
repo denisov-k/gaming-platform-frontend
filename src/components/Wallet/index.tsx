@@ -1,0 +1,46 @@
+import { ReactSVG } from 'react-svg';
+import './index.css';
+
+import depositIcon from '@/assets/images/deposit.svg';
+import transferIcon from '@/assets/images/send.svg';
+import withdrawIcon from '@/assets/images/withdraw.svg';
+import historyIcon from '@/assets/images/history.svg';
+
+import {TransactionsHistory} from "@/components/Wallet/TransactionsHistory/";
+import {DepositForm} from "@/components/Wallet/DepositForm/";
+import {WithdrawForm} from "@/components/Wallet/WithdrawForm/";
+import {TransferForm} from "@/components/Wallet/TransferForm/";
+
+
+const Wallet = () => {
+
+  let selectedRouteIndex = 0;
+
+  const routes = [
+    { title: 'Deposit', icon: depositIcon, component: DepositForm },
+    { title: 'Withdraw', icon: transferIcon, component: WithdrawForm },
+    { title: 'Transfer', icon: withdrawIcon, component: TransferForm },
+    { title: 'History', icon: historyIcon, component: TransactionsHistory, disabled: true },
+  ]
+
+  const onClick = (index: number) => {
+    selectedRouteIndex = index
+  }
+
+  return (
+    <div id="navigation">
+      {routes.map((route, index) => (
+        <div key={index}
+             onClick={() => onClick(index)}
+             className={selectedRouteIndex === index ? 'selected' : ''}>
+          { route.icon &&
+            <ReactSVG src={route.icon} />
+          }
+          <span>{route.title}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default Wallet;
