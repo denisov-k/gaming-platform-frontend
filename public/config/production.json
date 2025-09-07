@@ -1,13 +1,13 @@
 {
     "api": {
         "http": {
-            "baseURL": "https://poker.backend-platform.dev.cookies.games/"
+            "baseURL": "https://x.testtty.ru/"
         },
         "ton": {
-            "manifestURL": "https://poker.frontend-platform.dev.cookies.games/tonconnect-manifest.json"
+            "manifestURL": "https://testtty.ru/tonconnect-manifest.json"
         },
         "telegram": {
-            "twaURL": "https://t.me/PokerApp_Cookies_dev_bot/PokerApp"
+            "twaURL": "https://t.me/gg_platform_bot/start"
         }
     }
 }

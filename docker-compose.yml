@@ -1,0 +1,12 @@
+version: '3'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: platform-frontend
+    working_dir: /app
+    ports:
+      - "8080:8080"
+    restart: always
