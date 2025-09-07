@@ -9,7 +9,7 @@ export default function Index() {
 
   return (
     <Layout>
-      <div id='wallet'>
+      <div id='wallet-view'>
         <Wallet></Wallet>
       </div>
     </Layout>

@@ -10,11 +10,12 @@ import {TransactionsHistory} from "@/components/Wallet/TransactionsHistory/";
 import {DepositForm} from "@/components/Wallet/DepositForm/";
 import {WithdrawForm} from "@/components/Wallet/WithdrawForm/";
 import {TransferForm} from "@/components/Wallet/TransferForm/";
+import React, { useState } from 'react';
 
 
 const Wallet = () => {
 
-  let selectedRouteIndex = 0;
+  const [selectedRouteIndex, setSelectedRouteIndex] = useState(0);
 
   const routes = [
     { title: 'Deposit', icon: depositIcon, component: DepositForm },
@@ -24,21 +25,24 @@ const Wallet = () => {
   ]
 
   const onClick = (index: number) => {
-    selectedRouteIndex = index
+    setSelectedRouteIndex(index)
   }
 
   return (
-    <div id="navigation">
-      {routes.map((route, index) => (
-        <div key={index}
-             onClick={() => onClick(index)}
-             className={selectedRouteIndex === index ? 'selected' : ''}>
-          { route.icon &&
-            <ReactSVG src={route.icon} />
-          }
-          <span>{route.title}</span>
-        </div>
-      ))}
+    <div id="wallet">
+      <div id="navigation">
+        {routes.map((route, index) => (
+          <div key={index}
+               onClick={() => onClick(index)}
+               className={selectedRouteIndex === index ? 'selected' : ''}>
+            { route.icon &&
+              <ReactSVG src={route.icon} />
+            }
+            <span>{route.title}</span>
+          </div>
+        ))}
+      </div>
+      { React.createElement(routes[selectedRouteIndex].component) }
     </div>
   );
 }

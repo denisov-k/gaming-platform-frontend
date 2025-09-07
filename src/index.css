@@ -35,6 +35,11 @@ body {
   background-color: rgb(250 245 255 / 0.3);
 }
 
+input {
+  color: black;
+  font-weight: 500;
+}
+
 h1 {
   font-size: 3.2em;
   line-height: 1.1;

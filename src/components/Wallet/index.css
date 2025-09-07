@@ -4,12 +4,11 @@
     justify-content: space-around;
     height: 45px;
     font-size: 8px;
-    font-weight: 800;
     color: rgba(231, 163, 67, 1);
     margin: 8px 0;
-    text-transform: uppercase;
+    flex-direction: column;
 
-    > div {
+    .navigation > div {
         cursor: pointer;
         flex: auto;
         height: 100%;

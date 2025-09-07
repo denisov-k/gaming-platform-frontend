@@ -1,7 +1,7 @@
 #deposit-form {
     display: flex;
     justify-content: center;
-    margin: 0 9px;
+    margin: 0 4px;
     align-items: center;
     background-color: #0f090b;
     border: 1px solid rgba(156, 150, 138, 0.4);
@@ -20,6 +20,7 @@
 
         > span {
             color: white;
+            font-size: 14px;
             font-weight: 500;
         }
     }

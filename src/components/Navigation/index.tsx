@@ -2,10 +2,10 @@ import {useNavigate, useLocation} from "react-router-dom";
 import { ReactSVG } from 'react-svg';
 import './index.css';
 
-import depositIcon from '@/assets/images/deposit.svg';
-import transferIcon from '@/assets/images/send.svg';
-import withdrawIcon from '@/assets/images/withdraw.svg';
-import historyIcon from '@/assets/images/history.svg';
+import walletIcon from '@/assets/images/wallet.svg';
+import frensIcon from '@/assets/images/frens.svg';
+import profileIcon from '@/assets/images/profile.svg';
+import promoIcon from '@/assets/images/promo.svg';
 
 const Navigation = () => {
 
@@ -15,10 +15,10 @@ const Navigation = () => {
 
   const routes = [
     { path: '/', title: 'Play', icon: null },
-    { path: '/wallet', title: 'Wallet', icon: depositIcon },
-    { path: '/frens', title: 'Frens', icon: transferIcon },
-    { path: '/profile', title: 'Profile', icon: withdrawIcon },
-    { path: '/promo', title: 'Promo', icon: historyIcon, disabled: true },
+    { path: '/wallet', title: 'Wallet', icon: walletIcon },
+    { path: '/frens', title: 'Frens', icon: frensIcon },
+    { path: '/profile', title: 'Profile', icon: profileIcon },
+    { path: '/promo', title: 'Promo', icon: promoIcon, disabled: true },
   ]
 
   const onClick = (path: string) => {
