@@ -1,10 +1,6 @@
 #wallet {
     display: flex;
     width: 100%;
-    justify-content: space-around;
-    height: 45px;
-    font-size: 8px;
-    color: rgba(231, 163, 67, 1);
     flex-direction: column;
 
     .navigation > div {
