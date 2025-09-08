@@ -4,7 +4,10 @@
             "baseURL": "http://localhost:3000/"
         },
         "ton": {
-            "manifestURL": "http://127.0.0.1:5173/tonconnect-manifest.json"
+            "manifestURL": "https://localhost:8080/tonconnect-manifest.json"
+        },
+        "telegram": {
+            "twaURL": "https://t.me/gaming_platform_test_bot/app"
         }
     }
 }

@@ -5,7 +5,7 @@
     height: 45px;
     font-size: 8px;
     font-weight: 800;
-    color: rgba(231, 163, 67, 1);
+    color: #3b92bb;
     margin: 8px 0;
     text-transform: uppercase;
 
@@ -19,13 +19,13 @@
         background: linear-gradient(180deg, rgba(34, 49, 58, 1), rgba(16, 14, 21, 1));
         border-radius: 8px;
         margin: 0 4px;
-        border: 2px solid rgba(231, 163, 67, 1);
+        border: 2px solid #3b92bb;
         /*box-shadow: 0 3px 3px 0 black;*/
         flex-direction: column;
 
         > div {
             height: 17px;
-            fill: #e7a343;
+            fill: #3b92bb;
         }
 
         > * {
@@ -34,7 +34,7 @@
     }
     > div.selected {
         color: rgba(34, 49, 58, 1);
-        background: rgba(231, 163, 67, 1);
+        background: #3b92bb;
 
         path, g {
             fill: rgba(34, 49, 58, 1);

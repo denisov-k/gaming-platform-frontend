@@ -17,7 +17,7 @@ const Navigation = () => {
     { path: '/', title: 'Play', icon: null },
     { path: '/wallet', title: 'Wallet', icon: walletIcon },
     { path: '/frens', title: 'Frens', icon: frensIcon },
-    { path: '/profile', title: 'Profile', icon: profileIcon },
+    { path: '/profile', title: 'Me', icon: profileIcon },
     { path: '/promo', title: 'Promo', icon: promoIcon, disabled: true },
   ]
 

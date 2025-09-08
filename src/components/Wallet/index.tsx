@@ -30,7 +30,7 @@ const Wallet = () => {
 
   return (
     <div id="wallet">
-      <div id="navigation">
+      <div id="wallet-tabs">
         {routes.map((route, index) => (
           <div key={index}
                onClick={() => onClick(index)}
