@@ -31,8 +31,6 @@ const TasksList = ({ afterComplete }) => {
   const [tasksList, setTasksList] = useState<TaskType[]>([]);
   const { t, i18n } = useTranslation();
 
-console.log(i18n )
-
   useEffect( () => {
     const fetchData = async () => {
       const tasks = await Service.getTasks();

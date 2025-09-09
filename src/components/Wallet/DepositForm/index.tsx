@@ -7,7 +7,7 @@ import { useAuth } from "@/hooks/use-auth";
 import ServiceTransport from '@/services/Transport'
 import {ReactSVG} from "react-svg";
 
-import TonIcon from "@/assets/images/ton.svg";
+import TonIcon from "@/assets/images/wallet/ton.svg";
 
 async function onConnectWalletClick(tonConnect: TonConnectUI | undefined) {
   if (!tonConnect)

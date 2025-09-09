@@ -35,6 +35,8 @@
                 height: 16px;
                 fill: #3b92bb;
                 width: 16px;
+                align-content: center;
+                place-items: center;
             }
 
             > * {

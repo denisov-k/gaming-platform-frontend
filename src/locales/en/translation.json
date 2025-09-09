@@ -20,7 +20,8 @@
       "deposit": "Deposit",
       "withdraw": "Withdraw",
       "transfer": "Transfer",
-      "history": "History"
+      "history": "History",
+      "items": "Items"
     }
   }
 }

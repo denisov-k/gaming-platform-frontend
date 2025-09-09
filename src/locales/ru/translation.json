@@ -20,7 +20,8 @@
       "deposit": "Депозит",
       "withdraw": "Вывод",
       "transfer": "Перевод",
-      "history": "История"
+      "history": "История",
+      "items": "Предметы"
     }
   }
 }

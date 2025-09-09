@@ -54,7 +54,8 @@
         align-items: center;
         border-radius: 6px;
         -webkit-tap-highlight-color: transparent;
-        font-weight: 500;
+        font-weight: 600;
+        font-size: 13px;
     }
     .start {
         background-color: #3b92bb;
@@ -63,7 +64,7 @@
     }
     .claim {
         background-color: #19FFFF;
-        color: #000;
+        color: #223244;
         box-shadow: 0 0 10px 0 #19FFFF;
         cursor: pointer;
     }
