@@ -1,0 +1,26 @@
+{
+  "tasks": {
+    "complete": "Complete",
+    "start": "Start"
+  },
+  "wallet": {
+    "deposit": {
+      "deposit": "Deposit"
+    },
+    "withdraw": {
+      "withdraw": "Withdraw"
+    },
+    "transfer": {
+      "transfer": "Transfer"
+    },
+    "history": {
+
+    },
+    "navigation": {
+      "deposit": "Deposit",
+      "withdraw": "Withdraw",
+      "transfer": "Transfer",
+      "history": "History"
+    }
+  }
+}

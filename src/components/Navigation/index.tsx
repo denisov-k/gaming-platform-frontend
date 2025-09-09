@@ -2,10 +2,10 @@ import {useNavigate, useLocation} from "react-router-dom";
 import { ReactSVG } from 'react-svg';
 import './index.css';
 
-import walletIcon from '@/assets/images/wallet.svg';
-import frensIcon from '@/assets/images/frens.svg';
-import profileIcon from '@/assets/images/profile.svg';
-import promoIcon from '@/assets/images/promo.svg';
+import walletIcon from '@/assets/images/navigation/wallet.svg';
+import frensIcon from '@/assets/images/navigation/frens.svg';
+import profileIcon from '@/assets/images/navigation/profile.svg';
+import promoIcon from '@/assets/images/navigation/promo.svg';
 
 const Navigation = () => {
 

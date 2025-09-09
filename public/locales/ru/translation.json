@@ -1,0 +1,26 @@
+{
+  "tasks": {
+    "complete": "Награда",
+    "start": "Начать"
+  },
+  "wallet": {
+    "deposit": {
+      "deposit": "Депозит"
+    },
+    "withdraw": {
+      "withdraw": "Вывод"
+    },
+    "transfer": {
+      "transfer": "Перевод"
+    },
+    "history": {
+
+    },
+    "navigation": {
+      "deposit": "Депозит",
+      "withdraw": "Вывод",
+      "transfer": "Перевод",
+      "history": "История"
+    }
+  }
+}

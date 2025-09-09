@@ -1,10 +1,10 @@
 import { ReactSVG } from 'react-svg';
 import './index.css';
 
-import depositIcon from '@/assets/images/deposit.svg';
-import transferIcon from '@/assets/images/send.svg';
-import withdrawIcon from '@/assets/images/withdraw.svg';
-import historyIcon from '@/assets/images/history.svg';
+import depositIcon from '@/assets/images/wallet/deposit.svg';
+import transferIcon from '@/assets/images/wallet/send.svg';
+import withdrawIcon from '@/assets/images/wallet/withdraw.svg';
+import historyIcon from '@/assets/images/wallet/history.svg';
 
 import {TransactionsHistory} from "@/components/Wallet/TransactionsHistory/";
 import {DepositForm} from "@/components/Wallet/DepositForm/";
