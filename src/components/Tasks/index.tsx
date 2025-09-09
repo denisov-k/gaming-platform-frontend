@@ -11,25 +11,33 @@ import instagramIcon from '@/assets/images/tasks/instagram.svg';
 import doneIcon from '@/assets/images/tasks/done.svg';
 import coinIcon from '@/assets/images/tasks/coin.svg';
 
-const icons = {
+interface IconListType {
+  [key: string]: string; // Allows any string as a key, with values of type 'any'
+}
+
+const icons: IconListType = {
   x: xIcon,
   telegram: telegramIcon,
   instagram: instagramIcon,
 };
 
 interface TaskType {
-  id: number | null
-  link: string | null
+  id: number
+  link: string
   completed: boolean
   type: string
   reward: number
   name: string
 }
 
-const TasksList = ({ afterComplete }) => {
+interface MyComponentProps {
+  afterComplete: (id: number) => void;
+}
+
+const TasksList = ({ afterComplete }: MyComponentProps) => {
   const [tasksInProgress, setTasksInProgress] = useState<number[]>([]);
   const [tasksList, setTasksList] = useState<TaskType[]>([]);
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
 
   useEffect( () => {
     const fetchData = async () => {
@@ -45,6 +53,7 @@ const TasksList = ({ afterComplete }) => {
       setTasksInProgress([...tasksInProgress, index]);
     }, 1000);
 
+    // @ts-ignore
     Telegram.WebApp.openLink(tasksList[index].link);
   };
 
@@ -56,8 +65,10 @@ const TasksList = ({ afterComplete }) => {
       updatedTasks[index].completed = true;
       setTasksList(updatedTasks);
 
+
+      // @ts-ignore
       Telegram.WebApp.HapticFeedback.notificationOccurred("success");
-      afterComplete(updatedTasks[index]);
+      afterComplete(index);
     });
   };
 

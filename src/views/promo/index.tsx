@@ -6,8 +6,8 @@ import TasksList from "@/components/Tasks";
 
 export default function Index() {
 
-  const afterComplete = () => {
-    console.log('test')
+  const afterComplete = (id: number) => {
+    console.log(id)
   }
 
   return (
