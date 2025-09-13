@@ -1,4 +1,4 @@
-import { Tabs, TabItem } from '@/components/ui/tabs';
+import { Tabs, TabItem } from '@//ui/tabs/';
 import { InviteClipboard } from '../InviteClipboard';
 import { InviteStats } from '../InviteStats';
 import { InvitePlayers } from '../InvitePlayers';
@@ -11,12 +11,12 @@ import { UserRole } from '@/types';
 
 export default function InviteSwitcher() {
   const { user } = useAuth();
-  const userId = user?.id ? String(user.id) : '';
-  const referralId = userId;
+
   const allTabs: TabItem[] = [
     {
       title: 'Invite Friend',
-      content: <InviteClipboard id={referralId} />,
+      content: <InviteClipboard id={user?.id || null} />,
+      icon: ''
     },
     {
       title: 'Collect',
@@ -52,14 +52,14 @@ export default function InviteSwitcher() {
         return allTabs.slice(2, 4);
       case UserRole.SuperAgent:
         return allTabs.slice(4, 7);
+      case UserRole.Admin:
+        return allTabs.slice(4, 7);
       default:
         return [];
     }
   })();
 
   return (
-    <div id='invite' className='w-full'>
-      <Tabs items={tabs} defaultIndex={0} className='w-full' />
-    </div>
+    <Tabs items={tabs} defaultIndex={0} />
   );
 }

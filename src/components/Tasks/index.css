@@ -4,7 +4,7 @@
     .task-item {
         display: flex;
         justify-content: center;
-        margin: 8px 4px;
+        margin: 8px 0;
         align-items: center;
         background: #00000061;
         padding: 20px;

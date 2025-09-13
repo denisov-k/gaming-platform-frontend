@@ -1,72 +1,7 @@
 #profile-view {
-    margin: 0 5px;
+    padding: 0 4px;
     display: flex;
     align-items: center;
     flex-direction: column;
-
-    .user-info {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-    }
-    
-    label {
-        color: white;
-        margin: 0 5px;
-    }
-
-
-    .button {
-       cursor: pointer;
-        flex: auto;
-        height: 100%;
-        align-items: center;
-        display: flex;
-        justify-content: center;
-        background: linear-gradient(180deg, rgba(34, 49, 58, 1), rgba(16, 14, 21, 1));
-        border-radius: 8px;
-        margin: 5px 4px;
-        border: 2px solid #3b92bb;
-        flex-direction: column;
-        color: #3b92bb;
-        font-size: 9px;
-        font-weight: 800;
-        padding: 5px 20px;
-    }
-    
-    .button-wide {
-        width: 285px;
-        height: 30px;
-        padding-top: 4px;
-        padding-bottom: 4px;
-        gap: 10px;
-        font-size: 12px;
-        font-weight: 800;
-        opacity: 1;
-        color: #3b92bb;
-        border: 1px solid rgba(156, 150, 138, 0.4);;
-        border-radius: 8px;
-        background: rgba(156, 150, 138, 0.3);
-        position: relative;
-        overflow: hidden;
-    }
-
-.button-wide span {
-    background-image: linear-gradient(180deg, #FFDE97 0%, #E7A343 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    color: transparent;
-    font-weight: 800;
-    font-size: 12px;
-    display: inline-block;
-}
-    
-    input {
-        width: 175px;
-        margin: 5px;
-        border-radius: 6px;
-        padding: 6px 10px;
-        font-size: 13px;
-    }
+    margin: 0 4px;
 }

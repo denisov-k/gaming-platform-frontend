@@ -20,7 +20,7 @@ async function getItems() {
   const transport = new ServiceTransport();
 
   try {
-    return await transport.request('/transactions/items', {}, "get");
+    return await transport.request('/items/list', {}, "get");
   } catch (error) {
     console.error('Failed to get history:', error)
     return [];

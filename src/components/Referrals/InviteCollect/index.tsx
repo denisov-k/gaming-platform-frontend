@@ -1,9 +1,9 @@
 import * as React from 'react';
-import DynamicTable from '@/components/ui/table';
-import { Input } from '@/components/ui/input';
+import DynamicTable from '@//ui/table';
+import { Input } from '@//ui/input';
 
 import './index.css';
-import { GreenButton } from '@/components/ui/green-button';
+import { GreenButton } from '@//ui/green-button';
 import useCollectProfit, { ReferralsInfo } from '@/hooks/use-collect-profit';
 import useReferals from '@/hooks/use-refs';
 

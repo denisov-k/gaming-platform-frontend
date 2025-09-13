@@ -21,7 +21,7 @@ export function TransferForm() {
   const [target, setTarget] = useState(1);
 
   return (
-    <div id="transfer-form">
+    <div id="transfer-form" className="form">
       <input
         type="number"
         placeholder="User id"

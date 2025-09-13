@@ -1,7 +1,7 @@
 import React from 'react';
-import { GreenButton } from '@/components/ui/green-button';
-import { CustomAccordion } from '@/components/ui/custom-accordion';
-import DynamicTable from '@/components/ui/table';
+import { GreenButton } from '@//ui/green-button';
+import { CustomAccordion } from '@//ui/custom-accordion';
+import DynamicTable from '@//ui/table';
 import useCollectProfit, { ReferralsInfo } from '@/hooks/use-collect-profit';
 import useReferals from '@/hooks/use-refs';
 

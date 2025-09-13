@@ -20,7 +20,7 @@ export function WithdrawForm() {
   const [withdrawValue, setWithdrawValue] = useState(0.01);
 
   return (
-    <div id="withdraw-form">
+    <div id="withdraw-form" className="form">
       <input
         className="dollar"
         type="number" min="0.01" max={user?.balance} step="0.01"

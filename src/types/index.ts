@@ -1,7 +1,7 @@
 export enum UserRole {
   User = 'user',
   Agent = 'agent',
-  // Admin = 'admin',
+  Admin = 'admin',
   SuperAgent = 'superagent',
 }
 

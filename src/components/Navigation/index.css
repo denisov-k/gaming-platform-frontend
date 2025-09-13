@@ -26,10 +26,8 @@
         > div {
             height: 17px;
             fill: #3b92bb;
-        }
-
-        > * {
-            margin: 1px;
+            display: flex;
+            align-items: center;
         }
     }
     > div.selected {

@@ -1,5 +1,5 @@
 import './index.css';
-import {Profile} from "@/components/Profile";
+import Profile from "@/components/Avatar";
 import {ReactSVG} from "react-svg";
 import { useState } from 'react';
 

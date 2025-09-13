@@ -1,5 +1,5 @@
 import React from 'react';
-import { GreenButton } from '@/components/ui/green-button';
+import { GreenButton } from '@//ui/green-button';
 import { formatDate } from '@/utils/formatDate';
 import useCollectProfit, { ReferralsInfo } from '@/hooks/use-collect-profit';
 

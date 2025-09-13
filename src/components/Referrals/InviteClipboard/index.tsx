@@ -1,20 +1,20 @@
 import * as React from 'react';
 import { useState } from 'react';
-import { Input } from '@/components/ui/input';
+import { Input } from '@//ui/input';
 import { ReactSVG } from 'react-svg';
 import copyIcon from '@/assets/images/referrals/copy.svg';
-import { Badge } from '@/components/ui/badge';
-import { GreenButton } from '@/components/ui/green-button';
+import { Badge } from '@//ui/badge';
+import { GreenButton } from '@//ui/green-button';
 import telegramIcon from '@/assets/images/referrals/telegram-green.svg';
 
 interface InviteClipboardProps {
-  id: string;
+  id: number | null;
 }
 
 export const InviteClipboard: React.FC<InviteClipboardProps> = ({ id }) => {
   const [copied, setCopied] = useState(false);
   const baseUrl = window.location.href.split('/').slice(0, 3).join('/');
-  const referralUrl = React.useMemo(() => `${baseUrl}/signup?referredId=${encodeURIComponent(id)}`, [baseUrl, id]);
+  const referralUrl = React.useMemo(() => `${baseUrl}/signup?referredId=${id}`, [baseUrl, id]);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(referralUrl);

@@ -1,8 +1,8 @@
 import * as React from 'react';
-import { ContainerDark } from '@/components/ui/container-dark';
-import { GreenButton } from '@/components/ui/green-button';
-import { RadioButton } from '@/components/ui/radiobutton';
-import { Input } from '@/components/ui/input';
+import { ContainerDark } from '@//ui/container-dark';
+import { GreenButton } from '@//ui/green-button';
+import { RadioButton } from '@//ui/radiobutton';
+import { Input } from '@//ui/input';
 import { useRakeback } from '@/hooks/use-rakeback';
 import useReferals from '@/hooks/use-refs';
 

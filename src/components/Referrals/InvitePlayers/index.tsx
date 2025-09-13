@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { InviteRakeback } from '../InviteRakeback';
 import { InvitedPlayers } from '../InvitedPlayers';
-// import DynamicTable from '@/components/ui/table';
-// import { CustomAccordion } from '@/components/ui/custom-accordion';
+// import DynamicTable from '@//ui/table';
+// import { CustomAccordion } from '@//ui/custom-accordion';
 import useReferals from '@/hooks/use-refs';
 
 interface ReferralItem {

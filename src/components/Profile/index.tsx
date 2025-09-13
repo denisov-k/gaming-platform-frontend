@@ -1,29 +1,32 @@
-import { useAuth } from "@/hooks/use-auth"
+import { useAuth } from '@/hooks/use-auth';
+
 import './index.css';
-import {useNavigate} from "react-router-dom";
 
-export function Profile() {
-  const { user } = useAuth();
-  const navigate = useNavigate()
-
-  const onClick = () => {
-    navigate('/profile');
-  }
+export default function Profile() {
+  const { signOut, user } = useAuth();
 
   return (
-    <div className="profile">
-      <div onClick={onClick} className="cursor-pointer">
-        <div className="avatar">
-          <img src="/avatar.png"  alt="Avatar" />
+    <div id='profile'>
+      <div className='user-info'>
+        <div>
+          <label>ID:</label>
+          <input defaultValue={user?.id} readOnly/>
         </div>
-        <div className="name">
-          {user?.name}
+        <div>
+          <label>Role:</label>
+          <input defaultValue={user?.role} readOnly/>
+        </div>
+        <div>
+          <label>Rakeback:</label>
+          <input defaultValue={user?.rakeback} readOnly/>
+        </div>
+        <div>
+          <label>User agency:</label>
+          <input defaultValue={user?.agency} readOnly/>
         </div>
       </div>
-      <div>
-        <div className="balance">
-          ${user?.balance?.toFixed(2)}
-        </div>
+      <div className='button' onClick={signOut}>
+        Sign Out
       </div>
     </div>
   );

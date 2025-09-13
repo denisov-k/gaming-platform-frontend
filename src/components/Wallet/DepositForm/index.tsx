@@ -122,10 +122,10 @@ export function DepositForm() {
   }, [])
 
   return (
-    <div id="deposit-form">
+    <div id="deposit-form" className="form">
       <div className="method">
-        <ReactSVG src={TonIcon} />
-        <span>TON</span>
+        <ReactSVG src={TonIcon} className="icon" />
+        <span className="title">TON</span>
       </div>
       {user?.wallet && wallet ? (
         <div className="inputs">

@@ -10,6 +10,7 @@ import WalletView from '@/views/wallet'
 import FrensView from '@/views/frens'
 import PromoView from '@/views/promo'
 import ProfileView from '@/views/profile/'
+import ItemsView from '@/views/items/'
 import {useEffect} from "react";
 
 function AppRoot() {
@@ -62,6 +63,14 @@ function AppRoot() {
           element={
             <ProtectedRoute>
               <ProfileView />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/items"
+          element={
+            <ProtectedRoute>
+              <ItemsView />
             </ProtectedRoute>
           }
         />
