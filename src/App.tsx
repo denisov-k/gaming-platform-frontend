@@ -5,12 +5,13 @@ import { ProtectedRoute } from '@/components/protected-route'
 import SignInView from '@/views/auth/sign-in'
 import SignUpView from '@/views/auth/sign-up'
 import ResetPasswordView from '@/views/auth/reset'
-import HomeView from '@/views/home'
+import HomeView from '@/views/home/'
 import WalletView from '@/views/wallet'
 import FrensView from '@/views/frens'
 import PromoView from '@/views/promo'
 import ProfileView from '@/views/profile/'
 import ItemsView from '@/views/items/'
+import GameView from '@/views/game/'
 import {useEffect} from "react";
 
 function AppRoot() {
@@ -31,6 +32,14 @@ function AppRoot() {
           element={
             <ProtectedRoute>
               <HomeView />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/game"
+          element={
+            <ProtectedRoute>
+              <GameView />
             </ProtectedRoute>
           }
         />

@@ -41,7 +41,7 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
 
   useEffect( () => {
     const fetchData = async () => {
-      const tasks = await Service.getTasks();
+      const tasks = await Service.getList();
       setTasksList(tasks);
     };
 
@@ -60,7 +60,7 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
   const claimTask = (index: number) => {
     const taskId = tasksList[index].id;
 
-    Service.completeTask(taskId).then(() => {
+    Service.complete(taskId).then(() => {
       const updatedTasks = [...tasksList];
       updatedTasks[index].completed = true;
       setTasksList(updatedTasks);
