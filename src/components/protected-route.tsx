@@ -7,7 +7,7 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div style={{ color: '#e7a343' }}>Loading...</div>
+        <div style={{ color: '#3b92bb' }}>Loading...</div>
       </div>
     )
   }
