@@ -24,7 +24,7 @@ const Navigation = () => {
 
   const onClick = (path: string) => {
     // @ts-ignore
-    Telegram.WebApp.HapticFeedback.notificationOccurred("success");
+    Telegram.WebApp.hapticFeedback.impactOccurred('medium');
     navigate(path);
   }
 

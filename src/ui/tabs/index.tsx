@@ -21,7 +21,7 @@ const Tabs: React.FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
 
   const handleTabClick = (index: number) => {
     // @ts-ignore
-    Telegram.WebApp.HapticFeedback.notificationOccurred("success");
+    Telegram.WebApp.hapticFeedback.impactOccurred('light');
 
     setActiveIndex(index);
     if (onClick) {
