@@ -23,7 +23,6 @@ const GamesList = () => {
   const navigate = useNavigate();
 
   const [gamesList, setGamesList] = useState<any>([]);
-  const { t } = useTranslation();
 
   useEffect( () => {
     const fetchData = async () => {

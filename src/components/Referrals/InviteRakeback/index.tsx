@@ -11,7 +11,7 @@ interface IInviteRakeback {
 }
 
 export const InviteRakeback: FC<IInviteRakeback> = ({ isAgent = false, onCreated }) => {
-  const { rakeback, isReusable, setRakeback, toggleReusable, agentCommission, setAgentCommission } = useRakeback();
+  const { rakeback, isReusable, toggleReusable, agentCommission } = useRakeback();
   const { createLink, LinkType } = useReferals();
 
   // Local string state to allow empty input while editing
