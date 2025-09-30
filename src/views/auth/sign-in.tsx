@@ -87,6 +87,11 @@ export default function SignIn() {
     return telegramAuth(data);
   }
 
+  useEffect(() => {
+    if (isTelegramClient)
+      handleTelegramAuth();
+  }, []);
+
   return (
     <div id="sign-in">
       <div className="logo">

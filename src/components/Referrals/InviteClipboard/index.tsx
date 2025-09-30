@@ -6,6 +6,7 @@ import copyIcon from '@/assets/images/referrals/copy.svg';
 import { Badge } from '@//ui/badge';
 import { GreenButton } from '@//ui/green-button';
 import telegramIcon from '@/assets/images/referrals/telegram-green.svg';
+import Config from "@/services/Config.ts";
 
 interface InviteClipboardProps {
   id: number | null;
@@ -13,8 +14,8 @@ interface InviteClipboardProps {
 
 export const InviteClipboard: React.FC<InviteClipboardProps> = ({ id }) => {
   const [copied, setCopied] = useState(false);
-  const baseUrl = window.location.href.split('/').slice(0, 3).join('/');
-  const referralUrl = React.useMemo(() => `${baseUrl}/signup?referredId=${id}`, [baseUrl, id]);
+  const baseUrl = Config.data?.api.telegram.twaURL;
+  const referralUrl = React.useMemo(() => `${baseUrl}?startapp=${id}`, [baseUrl, id]);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(referralUrl);

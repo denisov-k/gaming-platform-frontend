@@ -1,9 +1,13 @@
-import * as React from 'react';
+import { useEffect, useState, useCallback, FC } from "react";
+
 import { InviteRakeback } from '../InviteRakeback';
 import { InvitedPlayers } from '../InvitedPlayers';
 // import DynamicTable from '@//ui/table';
 // import { CustomAccordion } from '@//ui/custom-accordion';
 import useReferals from '@/hooks/use-refs';
+
+import './index.css';
+
 
 interface ReferralItem {
   id: number;
@@ -15,13 +19,13 @@ interface ReferralItem {
   date?: string;
 }
 
-export const InvitePlayers: React.FC = () => {
+export const InvitePlayers: FC = () => {
   const { getReferrals, getLinks, LinkType } = useReferals();
-  const [links, setLinks] = React.useState<Array<{ id?: number; rakeback?: number; reusable?: boolean }>>([]);
-  const [, /* referrals */ setReferrals] = React.useState<ReferralItem[]>([]);
-  const [, /* loading */ setLoading] = React.useState(false);
+  const [links, setLinks] = useState<Array<{ id?: number; rakeback?: number; reusable?: boolean }>>([]);
+  const [, /* referrals */ setReferrals] = useState<ReferralItem[]>([]);
+  const [, /* loading */ setLoading] = useState(false);
 
-  const load = React.useCallback(async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     try {
       // fetch player links
@@ -42,39 +46,18 @@ export const InvitePlayers: React.FC = () => {
     }
   }, [getReferrals, getLinks, LinkType]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     load();
   }, [load]);
 
-  // If later need player links: await getLinks('player')
-  // const tableData = React.useMemo(
-  //   () =>
-  //     referrals
-  //       .filter((r) => r.type === 'player')
-  //       .map((r) => ({
-  //         RB: `${r.rakeback}%`,
-  //         Status: r.status || (r.activations > 0 ? 'Activated' : 'Pending'),
-  //         ID: r.id,
-  //         Date: r.date || '',
-  //       })),
-  //   [referrals]
-  // );
 
   return (
-    <div className='flex flex-col items-center justify-center'>
-      <div className='flex flex-col items-center gap-1 w-[255px] p-1.5 mt-2'>
-        <p className='text-white w-[215px] text-xs align-center text-center'>You have 60% of the commission Create a referral link for a player:</p>
-      </div>
+    <div id="invite-players">
+      <p>Create a referral link for a player:</p>
       <InviteRakeback onCreated={load} />
       {links.length > 0 && (
-        <div className='mt-6'>
-          <InvitedPlayers linkObjects={links.map(l => ({ id: l.id, rk: l.rakeback !== undefined ? `${l.rakeback}%` : '', reusable: !!l.reusable }))} />
-        </div>
+        <InvitedPlayers linkObjects={links.map(l => ({ id: l.id, rk: l.rakeback !== undefined ? `${l.rakeback}%` : '', reusable: !!l.reusable }))} />
       )}
-      {/* <CustomAccordion title='Your Friends' className='my-8'>
-        <DynamicTable data={tableData} hasHeader columns={['RB', 'Status', 'ID', 'Date']} />
-        {loading && <div className='text-xs text-white mt-2'>Loading...</div>}
-      </CustomAccordion> */}
     </div>
   );
 };

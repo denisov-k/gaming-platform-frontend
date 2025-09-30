@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { ReactSVG } from 'react-svg';
 import copyIcon from '@/assets/images/referrals/copy-gold.svg';
+import Config from "@/services/Config.ts";
 
 interface BaseLinkObject {
   id?: number;
@@ -17,7 +18,7 @@ interface InvitedPlayersProps {
 }
 
 export const InvitedPlayers: React.FC<InvitedPlayersProps> = ({ linkObjects, isAgent }) => {
-  const baseUrl = window.location.href.split('/').slice(0, 3).join('/');
+  const baseUrl = Config.data?.api.telegram.twaURL;
   const memoizedLinks = React.useMemo(() => linkObjects, [linkObjects]);
 
   const handleCopy = (text: string) => {
@@ -40,7 +41,7 @@ export const InvitedPlayers: React.FC<InvitedPlayersProps> = ({ linkObjects, isA
               src={copyIcon}
               className='cursor-pointer'
               onClick={() => {
-                handleCopy(link.id != null ? `${baseUrl}/signup?referrerLinkId=${encodeURIComponent(link.id)}` : `${link.rk ?? ''} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`);
+                handleCopy(link.id != null ? `${baseUrl}?startapp=x${encodeURIComponent(link.id)}` : `${link.rk ?? ''} RB - ${link.reusable ? 'Reusable' : 'Onetime'}`);
               }}
             />
           </div>

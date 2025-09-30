@@ -6,6 +6,18 @@ import {useNavigate} from "react-router-dom";
 
 import Service from '@/services/Games.ts';
 
+import capsIcon from '@/assets/images/games/caps.png';
+import ticTacToeIcon from '@/assets/images/games/tic-tac-toe.webp';
+import auctionIcon from '@/assets/images/games/auction.webp';
+import playIcon from "@/assets/images/games/play.svg";
+import {ReactSVG} from "react-svg";
+
+const gamesIcons = [
+  auctionIcon,
+  ticTacToeIcon,
+  capsIcon
+]
+
 
 const GamesList = () => {
   const navigate = useNavigate();
@@ -29,15 +41,19 @@ const GamesList = () => {
   return (
     <div id="games-list">
       {gamesList.map((game: any, index: number) => (
-        <div className="item" key={index}>
+        <div className="item" key={index} onClick={() => startGame(game.id)}>
           <div className="preview">
-            <img src={game.preview}  alt={game.name}/>
+            <img src={gamesIcons[index]}  alt={game.name}/>
           </div>
           <div className="captions">
-            <div>{game.name}</div>
+            <span className="name">{game.name}</span>
+            <span className="description">{game.description}</span>
           </div>
-          <div className="button start" onClick={() => startGame(game.id)}>
-            {t('tasks.start')}
+          <div className="button start">
+            <ReactSVG
+              src={playIcon}
+              className="icon"
+            />
           </div>
         </div>
       ))}

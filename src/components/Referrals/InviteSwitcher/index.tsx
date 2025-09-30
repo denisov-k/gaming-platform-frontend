@@ -23,10 +23,6 @@ export default function InviteSwitcher() {
       content: <InviteStats />,
     },
     {
-      title: 'Invite Players',
-      content: <InvitePlayers />,
-    },
-    {
       title: 'Collect',
       content: <InviteCollect />,
     },
@@ -49,11 +45,11 @@ export default function InviteSwitcher() {
       case UserRole.User:
         return allTabs.slice(0, 2);
       case UserRole.Agent:
-        return allTabs.slice(2, 4);
+        return allTabs.slice(2, 3);
       case UserRole.SuperAgent:
-        return allTabs.slice(4, 7);
+        return allTabs.slice(3, 6);
       case UserRole.Admin:
-        return allTabs.slice(4, 7);
+        return allTabs.slice(3, 6);
       default:
         return [];
     }

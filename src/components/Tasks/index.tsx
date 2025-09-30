@@ -7,9 +7,11 @@ import './index.css';
 import xIcon from '@/assets/images/tasks/x.svg';
 import telegramIcon from '@/assets/images/tasks/telegram.svg';
 import instagramIcon from '@/assets/images/tasks/instagram.svg';
+import youtubeIcon from '@/assets/images/tasks/youtube.svg';
 
 import doneIcon from '@/assets/images/tasks/done.svg';
-import coinIcon from '@/assets/images/tasks/coin.svg';
+// import coinIcon from '@/assets/images/tasks/coin.svg';
+// import coinIcon from '@/assets/images/wallet/dollar.svg';
 
 interface IconListType {
   [key: string]: string; // Allows any string as a key, with values of type 'any'
@@ -19,6 +21,7 @@ const icons: IconListType = {
   x: xIcon,
   telegram: telegramIcon,
   instagram: instagramIcon,
+  youtube: youtubeIcon,
 };
 
 interface TaskType {
@@ -83,10 +86,7 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
               <div>{task.name}</div>
             </div>
             <div>
-              <ReactSVG
-                src={coinIcon}
-                className="coin-icon"
-              />
+              <span className="dollar">$</span>
               <div className="reward">+ {task.reward}</div>
             </div>
           </div>
