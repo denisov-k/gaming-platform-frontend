@@ -1,9 +1,10 @@
-import React from 'react';
-import { GreenButton } from '@//ui/green-button';
-import { CustomAccordion } from '@//ui/custom-accordion';
-import DynamicTable from '@//ui/table';
+import { FC, useMemo, useState, useCallback } from 'react';
+
+import './index.css';
+
 import useCollectProfit, { ReferralsInfo } from '@/hooks/use-collect-profit';
 import useReferals from '@/hooks/use-refs';
+import {useTranslation} from "react-i18next";
 
 interface FriendRow {
   id: string | number;
@@ -11,41 +12,23 @@ interface FriendRow {
   earnings: string;
 }
 
-export const InviteStats: React.FC = () => {
-  const { handleCollect, loading, info } = useCollectProfit();
+export const InviteStats: FC = () => {
+  const { t } = useTranslation();
+
+  const { handleCollect, info } = useCollectProfit();
   const { getReferrals } = useReferals();
   const typedInfo = info as ReferralsInfo | null;
   const uncollectedTotal = typedInfo?.uncollectedTotal ?? 0;
   const lastCollection = typedInfo?.lastCollection || '-';
-  const date = React.useMemo(() => new Date().toLocaleTimeString(), []);
-  const [rows, setRows] = React.useState<FriendRow[]>([]);
-  const [loadingTable, setLoadingTable] = React.useState(false);
+  const date = useMemo(() => new Date().toLocaleTimeString(), []);
+  const [rows, setRows] = useState<FriendRow[]>([]);
+  const [setLoadingTable] = useState(false);
 
-  const load = React.useCallback(async () => {
+  useCallback(async () => {
     setLoadingTable(true);
     try {
       const res = await getReferrals({ type: 'player' });
-      const hasData = (v: unknown): v is { data: unknown } => typeof v === 'object' && v !== null && 'data' in v;
-      const raw = hasData(res) ? (res as { data: unknown }).data : res;
-      if (Array.isArray(raw)) {
-        setRows(
-          raw.map((r: Record<string, unknown>) => {
-            const earningsNum =
-              typeof r.earnings === 'number'
-                ? r.earnings
-                : parseFloat(
-                    String(r.Earnings || r.earnings || '0')
-                      .toString()
-                      .replace(/[$,]/g, '')
-                  );
-            return {
-              id: (r.id as string | number) ?? (r.ID as string | number) ?? '',
-              name: (r.name as string) ?? (r.Name as string) ?? '',
-              earnings: isNaN(earningsNum) ? '$0.00' : `$${earningsNum.toFixed(2)}`,
-            };
-          })
-        );
-      } else setRows([]);
+      setRows(res.data as FriendRow[]);
     } catch (e) {
       console.error('load player referrals error', e);
       setRows([]);
@@ -54,27 +37,33 @@ export const InviteStats: React.FC = () => {
     }
   }, [getReferrals]);
 
-  React.useEffect(() => {
-    load();
-  }, [load]);
+
 
   return (
-    <>
-      <CustomAccordion title='Your Friends'>
-        <DynamicTable data={rows} columns={['id', 'name', 'earnings']} />
-        {!loadingTable && rows.length === 0 && <div className='text-white text-xs mt-2'>No data</div>}
-      </CustomAccordion>
-      <div className='my-6 text-xs text-white flex flex-col items-center justify-center'>
-        <p className='text-center'>Updated: {date}</p>
-        <p>Last collection: {lastCollection ?? '...'}</p>
-        <p className='text-center'>
-          <span className='text-gradient font-bold'>Total: ${uncollectedTotal.toFixed(2)}</span>
-        </p>
+    <div id="frens-collecting">
+      <div className="table">
+        <div className="header row">
+          <div>{ t('frens.rewards.id') }</div>
+          <div>{ t('frens.rewards.name') }</div>
+          <div>{ t('frens.rewards.earnings') }</div>
+        </div>
+        {
+          rows.map((friend: FriendRow, index: number) => (
+          <div className="friend" key={index}>
+            {friend.id}
+          </div>
+          ))
+        }
       </div>
-      <GreenButton className='mx-auto mt-4' onClick={handleCollect} disabled={loading}>
-        <span className='text-gradient-green font-bold'>{loading ? 'COLLECTING...' : 'COLLECT PROFIT'}</span>
-      </GreenButton>
-    </>
+      <div className='captions'>
+        <span className='updated'>{ t('frens.rewards.date') } {date}</span>
+        <span className='last-collection'>{ t('frens.rewards.last_collect') } {lastCollection}</span>
+        <span className='total'>{ t('frens.rewards.total') } ${uncollectedTotal.toFixed(2)}</span>
+      </div>
+      <div className='button' onClick={handleCollect}>
+        <span>{ t('frens.rewards.collect') }</span>
+      </div>
+    </div>
   );
 };
 

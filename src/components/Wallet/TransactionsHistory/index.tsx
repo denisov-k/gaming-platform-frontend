@@ -2,6 +2,7 @@ import {useEffect, useState} from 'react';
 import './index.css';
 
 import ServiceTransport from '@/services/Transport'
+import {useTranslation} from "react-i18next";
 
 interface Transaction {
   type: string
@@ -28,6 +29,7 @@ async function getHistory() {
 }
 
 export function TransactionsHistory() {
+  const { t } = useTranslation();
 
   const [transactions, setTransactions] = useState([]);
 
@@ -40,10 +42,10 @@ export function TransactionsHistory() {
   return (
     <div id="transactions-list">
       <div className="row header">
-        <div>Date</div>
-        <div>Amount</div>
-        <div>Reason</div>
-        <div>Status</div>
+        <div>{t('wallet.history.date')}</div>
+        <div>{t('wallet.history.amount')}</div>
+        <div>{t('wallet.history.reason')}</div>
+        <div>{t('wallet.history.status')}</div>
       </div>
       {transactions.map((transaction: Transaction, index) => (
         <div key={index} className="row">

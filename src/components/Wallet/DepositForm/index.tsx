@@ -8,6 +8,7 @@ import ServiceTransport from '@/services/Transport'
 import {ReactSVG} from "react-svg";
 
 import TonIcon from "@/assets/images/wallet/ton.svg";
+import {useTranslation} from "react-i18next";
 
 async function onConnectWalletClick(tonConnect: TonConnectUI | undefined) {
   if (!tonConnect)
@@ -50,6 +51,8 @@ function tcRootFix() {
 }
 
 export function DepositForm() {
+  const { t } = useTranslation();
+
   const [tonConnect, setTonConnect] = useState<TonConnectUI>();
   const [wallet, setWallet] = useState<unknown>();
   const [depositWallet, setDepositWallet] = useState<string>("");
@@ -139,7 +142,7 @@ export function DepositForm() {
           <div className="button"
             onClick={() => onSendTransactionClick(depositValue, depositWallet, tonConnect)}
           >
-            Deposit
+            { t('wallet.deposit.deposit') }
           </div>
         </div>
       ) : (
@@ -147,7 +150,7 @@ export function DepositForm() {
           <div className="button"
             onClick={() => onConnectWalletClick(tonConnect)}
           >
-            Connect wallet
+            { t('wallet.deposit.connect_wallet') }
           </div>
         </div>
       )}

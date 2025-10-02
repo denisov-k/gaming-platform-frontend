@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { ReactSVG } from 'react-svg';
-import copyIcon from '@/assets/images/referrals/copy-gold.svg';
+import copyIcon from '@/assets/images/referrals/copy.svg';
 import Config from "@/services/Config.ts";
 
 interface BaseLinkObject {

@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/use-auth"
 import './index.css';
 
 import ServiceTransport from '@/services/Transport'
+import {useTranslation} from "react-i18next";
 
 async function onWithdrawClick(withdrawValue: number) {
   const transport = new ServiceTransport();
@@ -16,6 +17,8 @@ async function onWithdrawClick(withdrawValue: number) {
 }
 
 export function WithdrawForm() {
+  const { t } = useTranslation();
+
   const { user } = useAuth();
   const [withdrawValue, setWithdrawValue] = useState(0.01);
 
@@ -31,7 +34,7 @@ export function WithdrawForm() {
       <div className="button"
         onClick={() => onWithdrawClick(withdrawValue)}
       >
-        Withdraw
+        { t('wallet.withdraw.withdraw') }
       </div>
     </div>
   );

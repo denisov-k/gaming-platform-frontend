@@ -14,7 +14,10 @@
       "transfer": "Transfer"
     },
     "history": {
-
+      "date": "Date",
+      "amount": "Amount",
+      "reason": "Reason",
+      "status": "Status"
     },
     "navigation": {
       "deposit": "Deposit",
@@ -22,6 +25,27 @@
       "transfer": "Transfer",
       "history": "History",
       "items": "Items"
+    }
+  },
+  "frens": {
+    "navigation": {
+      "invite_friends": "Invite friends",
+      "collect": "Rewards"
+    },
+    "invite_friends": {
+      "share": "Share",
+      "copy": "Copy",
+      "copied": "Copied",
+      "description": "Invite a friend and earn 10% of their wins. Simply send the invitation link to someone who hasn't played in our room yet"
+    },
+    "rewards": {
+      "collect": "Collect",
+      "date": "Updated:",
+      "last_collect": "Last collection:",
+      "total": "Total reward:",
+      "id": "ID",
+      "name": "Name",
+      "earnings": "Earnings"
     }
   }
 }

@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 import './index.css';
 
 import depositIcon from '@/assets/images/wallet/deposit.svg';
@@ -12,25 +14,26 @@ import {TransferForm} from "@/components/Wallet/TransferForm/";
 import {Tabs} from "@//ui/tabs";
 
 const Wallet = () => {
+  const { t } = useTranslation();
 
   const routes = [
     {
-      title: 'Deposit',
+      title: t('wallet.navigation.deposit'),
       content: <DepositForm />,
       icon: depositIcon
     },
     {
-      title: 'Withdraw',
+      title: t('wallet.navigation.withdraw'),
       content: <WithdrawForm />,
-      icon: transferIcon
-    },
-    {
-      title: 'Transfer',
-      content: <TransferForm />,
       icon: withdrawIcon
     },
     {
-      title: 'History',
+      title: t('wallet.navigation.transfer'),
+      content: <TransferForm />,
+      icon: transferIcon
+    },
+    {
+      title: t('wallet.navigation.history'),
       content: <TransactionsHistory />,
       icon: historyIcon
     },

@@ -20,7 +20,7 @@ i18n
   // init i18next
   // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
-    lng: 'en', // default language
+    lng: 'ru', // default language
     fallbackLng: 'en',
     debug: true,
     resources,

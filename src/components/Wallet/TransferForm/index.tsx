@@ -3,6 +3,7 @@ import { useAuth } from "@/hooks/use-auth"
 import './index.css';
 
 import ServiceTransport from '@/services/Transport'
+import {useTranslation} from "react-i18next";
 
 async function onTransferClick(transferValue: number, target: number) {
   const transport = new ServiceTransport();
@@ -16,6 +17,8 @@ async function onTransferClick(transferValue: number, target: number) {
 }
 
 export function TransferForm() {
+  const { t } = useTranslation();
+
   const { user } = useAuth();
   const [transferValue, setTransferValue] = useState(0.01);
   const [target, setTarget] = useState(1);
@@ -37,7 +40,7 @@ export function TransferForm() {
       <div className="button"
            onClick={() => onTransferClick(transferValue, target)}
       >
-        Transfer
+        { t('wallet.transfer.transfer') }
       </div>
     </div>
   );

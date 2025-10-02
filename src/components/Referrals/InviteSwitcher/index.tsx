@@ -1,5 +1,5 @@
 import { Tabs, TabItem } from '@//ui/tabs/';
-import { InviteClipboard } from '../InviteClipboard';
+import { InviteClipboard } from '../InviteFriends';
 import { InviteStats } from '../InviteStats';
 import { InvitePlayers } from '../InvitePlayers';
 import InviteCollect from '../InviteCollect';
@@ -7,23 +7,26 @@ import InviteAgents from '../InviteAgents';
 import InviteAgentsCollect from '../InviteAgentsCollect';
 import { useAuth } from '@/hooks/use-auth';
 import { UserRole } from '@/types';
+import {useTranslation} from "react-i18next";
 // import InviteRake from '@/components/InviteRake';
 
 export default function InviteSwitcher() {
+  const { t } = useTranslation();
+
   const { user } = useAuth();
 
   const allTabs: TabItem[] = [
     {
-      title: 'Invite Friend',
+      title: t('frens.navigation.invite_friends'),
       content: <InviteClipboard id={user?.id || null} />,
       icon: ''
     },
     {
-      title: 'Collect',
+      title: t('frens.navigation.collect'),
       content: <InviteStats />,
     },
     {
-      title: 'Collect',
+      title: t('frens.navigation.collect'),
       content: <InviteCollect />,
     },
     {

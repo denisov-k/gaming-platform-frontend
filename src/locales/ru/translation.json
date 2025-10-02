@@ -5,16 +5,20 @@
   },
   "wallet": {
     "deposit": {
-      "deposit": "Депозит"
+      "deposit": "Депозит",
+      "connect_wallet": "Подключить кошелёк"
     },
     "withdraw": {
-      "withdraw": "Вывод"
+      "withdraw": "Вывести"
     },
     "transfer": {
-      "transfer": "Перевод"
+      "transfer": "Перевести"
     },
     "history": {
-
+      "date": "Дата",
+      "amount": "Кол-во",
+      "reason": "Тип",
+      "status": "Статус"
     },
     "navigation": {
       "deposit": "Депозит",
@@ -22,6 +26,27 @@
       "transfer": "Перевод",
       "history": "История",
       "items": "Предметы"
+    }
+  },
+  "frens": {
+    "navigation": {
+      "invite_friends": "Пригласить друзей",
+      "collect": "Награды"
+    },
+    "invite_friends": {
+      "share": "Отправить",
+      "copy": "Скопировать",
+      "copied": "Скопировано",
+      "description": "Пригласите друзей и получайте 10% от их выигрышей. Просто отправьте ссылку-приглашение тем, кто ещё не играл в наших комнатах"
+    },
+    "rewards": {
+      "collect": "Собрать",
+      "date": "Обновлено:",
+      "last_collect": "Последний сбор:",
+      "total": "Общая награда:",
+      "id": "ID",
+      "name": "Имя",
+      "earnings": "Заработано"
     }
   }
 }

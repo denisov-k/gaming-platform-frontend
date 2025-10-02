@@ -27,21 +27,21 @@
         }
 
         .button {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            border: 2px solid rgba(134, 206, 80, 1);
-            background: linear-gradient(180deg, rgba(34, 49, 58, 1), rgba(16, 14, 21, 1));
-            color: rgba(134, 206, 80, 1);
-            border-radius: 8px;
-            min-width: 140px;
-            height: 26px;
-            padding: 0 8px !important;
-            margin: 4px;
+            padding: 4px 6px;
             cursor: pointer;
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
+            flex: auto;
+            height: 100%;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(180deg, rgba(34, 49, 58, 1), rgba(16, 14, 21, 1));
+            border-radius: 8px;
+            margin: 4px;
+            border: 2px solid #3b92bb;
+            flex-direction: column;
+            color: #3b92bb;
+            font-size: 12px;
+            font-weight: 600;
         }
 
         input {
