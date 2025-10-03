@@ -16,7 +16,8 @@
                 width: 34px;
                 height: 34px;
                 fill: #222029;
-                margin: 14px 8px;
+                padding: 14px 8px;
+                box-sizing: content-box;
                 filter: drop-shadow(0 0px 7px #3B92BB);
                 filter: drop-shadow(0 0px 7px rgb(62, 157, 201));
                 /*filter: drop-shadow(0 0px 7px rgb(72, 183, 232));*/

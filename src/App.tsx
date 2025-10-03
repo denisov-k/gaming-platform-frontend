@@ -2,6 +2,8 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { useAuth } from '@/hooks/use-auth'
 import { ProtectedRoute } from '@/components/protected-route'
 
+import Layout from '@/layout/'
+
 import SignInView from '@/views/auth/sign-in'
 import SignUpView from '@/views/auth/sign-up'
 import ResetPasswordView from '@/views/auth/reset'
@@ -31,7 +33,9 @@ function AppRoot() {
           path="/"
           element={
             <ProtectedRoute>
-              <HomeView />
+              <Layout>
+                <HomeView />
+              </Layout>
             </ProtectedRoute>
           }
         />
@@ -39,7 +43,9 @@ function AppRoot() {
           path="/game"
           element={
             <ProtectedRoute>
-              <GameView />
+              <Layout>
+                <GameView />
+              </Layout>
             </ProtectedRoute>
           }
         />
@@ -47,7 +53,9 @@ function AppRoot() {
           path="/wallet"
           element={
             <ProtectedRoute>
-              <WalletView />
+              <Layout>
+                <WalletView />
+              </Layout>
             </ProtectedRoute>
           }
         />
@@ -55,7 +63,9 @@ function AppRoot() {
           path="/frens"
           element={
             <ProtectedRoute>
-              <FrensView />
+              <Layout>
+                <FrensView />
+              </Layout>
             </ProtectedRoute>
           }
         />
@@ -63,7 +73,9 @@ function AppRoot() {
           path="/promo"
           element={
             <ProtectedRoute>
-              <PromoView />
+              <Layout>
+                <PromoView />
+              </Layout>
             </ProtectedRoute>
           }
         />
@@ -71,7 +83,9 @@ function AppRoot() {
           path="/profile"
           element={
             <ProtectedRoute>
-              <ProfileView />
+              <Layout>
+                <ProfileView />
+              </Layout>
             </ProtectedRoute>
           }
         />
@@ -79,7 +93,9 @@ function AppRoot() {
           path="/items"
           element={
             <ProtectedRoute>
-              <ItemsView />
+              <Layout>
+                <ItemsView />
+              </Layout>
             </ProtectedRoute>
           }
         />

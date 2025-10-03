@@ -14,7 +14,7 @@ export default function () {
     <div id="avatar">
       <div onClick={onClick} className="cursor-pointer">
         <div className="avatar">
-          <img src="/avatar.png"  alt="Avatar" />
+          <img src={user?.photo_url || "/avatar.png"}  alt="Avatar" />
         </div>
         <div className="name">
           {user?.name}
