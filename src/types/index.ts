@@ -9,6 +9,7 @@ export interface User {
   id: number;
   name: string | null;
   email: string;
+  photo_url: string;
   token: string;
   rakeback: number;
   agency: number;
