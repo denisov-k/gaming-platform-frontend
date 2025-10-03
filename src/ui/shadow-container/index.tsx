@@ -2,13 +2,13 @@ import { FC, ReactNode } from 'react';
 
 import './index.css';
 
-  interface ContainerDarkProps {
+  interface ShadowContainerProps {
     children: ReactNode;
   }
 
-export const ContainerDark: FC<ContainerDarkProps> = ({ children }) => {
+export const ShadowContainer: FC<ShadowContainerProps> = ({ children }) => {
   return <div className='shadow-container'>
-    <div className="inner">
+    <div className='shadow-container-inner'>
       {children}
     </div>
   </div>

@@ -11,7 +11,7 @@ import {TransactionsHistory} from "@/components/Wallet/TransactionsHistory/";
 import {DepositForm} from "@/components/Wallet/DepositForm/";
 import {WithdrawForm} from "@/components/Wallet/WithdrawForm/";
 import {TransferForm} from "@/components/Wallet/TransferForm/";
-import {Tabs} from "@//ui/tabs";
+import {Tabs} from "@/ui/tabs";
 
 const Wallet = () => {
   const { t } = useTranslation();
@@ -20,22 +20,26 @@ const Wallet = () => {
     {
       title: t('wallet.navigation.deposit'),
       content: <DepositForm />,
-      icon: depositIcon
+      icon: depositIcon,
+      isAvailable: true,
     },
     {
       title: t('wallet.navigation.withdraw'),
       content: <WithdrawForm />,
-      icon: withdrawIcon
+      icon: withdrawIcon,
+      isAvailable: true,
     },
     {
       title: t('wallet.navigation.transfer'),
       content: <TransferForm />,
-      icon: transferIcon
+      icon: transferIcon,
+      isAvailable: true,
     },
     {
       title: t('wallet.navigation.history'),
       content: <TransactionsHistory />,
-      icon: historyIcon
+      icon: historyIcon,
+      isAvailable: true,
     },
   ]
 

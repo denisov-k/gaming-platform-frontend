@@ -2,7 +2,7 @@ import Layout from '@/layout';
 
 import './index.css';
 
-import InviteFriend from '@/components/Referrals/InviteSwitcher';
+import InviteFriend from '@/components/Referrals/Tabs';
 
 export default function Index() {
 

@@ -58,15 +58,7 @@
         }
     }
 
-    .container {
-        padding: 4px 4px;
-        overflow: auto;
+    > .container {
         flex: 1;
-
-        .inner {
-            padding: 0 4px;
-            background: #00000061;
-            border-radius: 8px;
-        }
     }
 }

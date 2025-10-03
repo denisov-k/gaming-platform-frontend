@@ -9,6 +9,7 @@ import {ReactSVG} from "react-svg";
 
 import TonIcon from "@/assets/images/wallet/ton.svg";
 import {useTranslation} from "react-i18next";
+import {ShadowContainer} from "@/ui/shadow-container";
 
 async function onConnectWalletClick(tonConnect: TonConnectUI | undefined) {
   if (!tonConnect)
@@ -86,7 +87,6 @@ export function DepositForm() {
     const transport = new ServiceTransport();
 
     transport.request('/transactions/deposit', {}, "post").then(response => {
-      console.log(response.data)
       setDepositWallet(response.data.wallet);
     }).catch(error => {
       console.error('Failed to get wallet for deposit:', error)
@@ -97,7 +97,7 @@ export function DepositForm() {
     const connect = new TonConnectUI(tonConnectConfig);
 
     if (!user?.wallet)
-      console.log(connect.connector.connected);
+      console.log(connect.connector.connected ? 'Wallet is already connected': 'Wallet is not connected');
 
     connect.onStatusChange(async (status: ConnectedWallet | null) => {
       console.log(status);
@@ -108,8 +108,7 @@ export function DepositForm() {
       const transport = new ServiceTransport();
 
       try {
-        const response = await transport.request('/transactions/connect_wallet', status.account, "post")
-        console.log(response.data)
+        await transport.request('/transactions/connect_wallet', status.account, "post")
       } catch (error) {
         console.error('Failed to connect wallet:', error);
         await connect.connector.disconnect();
@@ -125,35 +124,37 @@ export function DepositForm() {
   }, [])
 
   return (
-    <div id="deposit-form" className="form">
-      <div className="method">
-        <ReactSVG src={TonIcon} className="icon" />
-        <span className="title">TON</span>
+    <ShadowContainer>
+      <div id="deposit-form" className="form">
+        <div className="method">
+          <ReactSVG src={TonIcon} className="icon" />
+          <span className="title">TON</span>
+        </div>
+        {user?.wallet && wallet ? (
+          <div className="inputs">
+            <input
+              className="dollar"
+              type="number" min="0.01" max="1000000"
+              placeholder="Number of coins"
+              defaultValue={depositValue}
+              onChange={(e) => setDepositValue(Number(e.target.value))}
+            />
+            <div className="button"
+              onClick={() => onSendTransactionClick(depositValue, depositWallet, tonConnect)}
+            >
+              { t('wallet.deposit.deposit') }
+            </div>
+          </div>
+        ) : (
+          <div className="inputs">
+            <div className="button"
+              onClick={() => onConnectWalletClick(tonConnect)}
+            >
+              { t('wallet.deposit.connect_wallet') }
+            </div>
+          </div>
+        )}
       </div>
-      {user?.wallet && wallet ? (
-        <div className="inputs">
-          <input
-            className="dollar"
-            type="number" min="0.01" max="1000000"
-            placeholder="Number of coins"
-            defaultValue={depositValue}
-            onChange={(e) => setDepositValue(Number(e.target.value))}
-          />
-          <div className="button"
-            onClick={() => onSendTransactionClick(depositValue, depositWallet, tonConnect)}
-          >
-            { t('wallet.deposit.deposit') }
-          </div>
-        </div>
-      ) : (
-        <div className="inputs">
-          <div className="button"
-            onClick={() => onConnectWalletClick(tonConnect)}
-          >
-            { t('wallet.deposit.connect_wallet') }
-          </div>
-        </div>
-      )}
-    </div>
+    </ShadowContainer>
 );
 }

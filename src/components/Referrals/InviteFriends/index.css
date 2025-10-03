@@ -47,6 +47,11 @@
                 margin: 0 2px;
             }
 
+            > .icon {
+                height: 14px;
+                width: 14px;
+            }
+
         }
         .share {
             fill: #c3c3c3;

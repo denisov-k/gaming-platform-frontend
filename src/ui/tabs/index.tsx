@@ -1,12 +1,13 @@
-import * as React from 'react';
+import { FC, ReactNode, useState } from 'react';
 import {ReactSVG} from "react-svg";
 
 import './index.css';
 
 export interface TabItem {
   title: string;
-  content: React.ReactNode;
+  content: ReactNode;
   icon?: string;
+  isAvailable?: boolean;
 }
 
 interface TabsProps {
@@ -15,8 +16,8 @@ interface TabsProps {
   onClick?: (index: number) => void;
 }
 
-const Tabs: React.FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
-  const [activeIndex, setActiveIndex] = React.useState(defaultIndex);
+const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
+  const [activeIndex, setActiveIndex] = useState(defaultIndex);
 
 
   const handleTabClick = (index: number) => {
@@ -29,23 +30,25 @@ const Tabs: React.FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
     }
   };
 
+  const tabs = items.filter(item => item.isAvailable === true);
+
   return (
     <div className="tabs-with-container">
       <div className="tabs">
-        {items.map((item, index) => (
+        {tabs.map((tab, index) => (
           <div key={index}
                onClick={() => handleTabClick(index)}
                className={activeIndex === index ? 'selected' : ''}>
-            {item.icon &&
-              <ReactSVG src={item.icon}/>
+            {tab.icon &&
+              <ReactSVG src={tab.icon}/>
             }
-            <span>{item.title}</span>
+            <span>{tab.title}</span>
           </div>
         ))}
       </div>
-      {items[activeIndex]?.content ? <div className='container'>
+      {tabs[activeIndex]?.content ? <div className='container'>
         <div className="inner">
-          {items[activeIndex]?.content}
+          {tabs[activeIndex]?.content}
         </div>
       </div> : null}
     </div>

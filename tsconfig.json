@@ -6,7 +6,7 @@
   ],
   "compilerOptions": {
     "baseUrl": ".",
-    "types": ["node"],
+    "types": ["node", "./node_modules/telegram-webapps"],
     "paths": {
       "@/*": ["./src/*"]
     }

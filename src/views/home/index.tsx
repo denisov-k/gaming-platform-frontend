@@ -4,7 +4,7 @@ import GamesList from '@/components/GamesList';
 
 import './index.css';
 import {ReactSVG} from "react-svg";
-import doneIcon from "@/assets/images/tasks/done.svg";
+import logoIcon from "@/assets/images/games/logo.svg";
 
 export default function Index() {
   return (
@@ -13,7 +13,7 @@ export default function Index() {
         <div className="greetings">
           <div className="logo">
             <ReactSVG
-              src={doneIcon}
+              src={logoIcon}
               className="icon"
             />
             <span className="title">Gaming Platform</span>

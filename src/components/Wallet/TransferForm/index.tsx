@@ -4,6 +4,7 @@ import './index.css';
 
 import ServiceTransport from '@/services/Transport'
 import {useTranslation} from "react-i18next";
+import {ShadowContainer} from "@/ui/shadow-container";
 
 async function onTransferClick(transferValue: number, target: number) {
   const transport = new ServiceTransport();
@@ -24,24 +25,26 @@ export function TransferForm() {
   const [target, setTarget] = useState(1);
 
   return (
-    <div id="transfer-form" className="form">
-      <input
-        type="number"
-        placeholder="User id"
-        onChange={(e) => setTarget(Number(e.target.value))}
-      />
-      <input
-        className="dollar"
-        type="number" min="0.01" max={user?.balance} step="0.01"
-        placeholder="Number of coins"
-        defaultValue={transferValue}
-        onChange={(e) => setTransferValue(Number(e.target.value))}
-      />
-      <div className="button"
-           onClick={() => onTransferClick(transferValue, target)}
-      >
-        { t('wallet.transfer.transfer') }
+    <ShadowContainer>
+      <div id="transfer-form" className="form">
+        <input
+          type="number"
+          placeholder="User id"
+          onChange={(e) => setTarget(Number(e.target.value))}
+        />
+        <input
+          className="dollar"
+          type="number" min="0.01" max={user?.balance} step="0.01"
+          placeholder="Number of coins"
+          defaultValue={transferValue}
+          onChange={(e) => setTransferValue(Number(e.target.value))}
+        />
+        <div className="button"
+             onClick={() => onTransferClick(transferValue, target)}
+        >
+          { t('wallet.transfer.transfer') }
+        </div>
       </div>
-    </div>
+    </ShadowContainer>
   );
 }

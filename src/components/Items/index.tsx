@@ -2,17 +2,15 @@ import {useEffect, useState} from 'react';
 import './index.css';
 
 import ServiceTransport from '@/services/Transport'
+import {ReactSVG} from "react-svg";
+
+import arrowLeftIcon from "@/assets/images/items/arrow-left.svg";
+import arrowRightIcon from "@/assets/images/items/arrow-right.svg";
 
 interface Item {
-  type: string
-  amount: number
-  reason: string
+  name: string
+  rarity: string
   createdAt: string
-  executed_at: string
-}
-
-interface Items {
-  data: []
 }
 
 async function getItems() {
@@ -20,33 +18,46 @@ async function getItems() {
   const transport = new ServiceTransport();
 
   try {
-    return await transport.request('/items/list', {}, "get");
+    return (await transport.request('/items/list', {}, "get")).data;
   } catch (error) {
     console.error('Failed to get history:', error)
     return [];
   }
 }
 
-export function ItemsForm() {
+export function Items() {
 
-  const [items, setItems] = useState([]);
+  const [items, setItems] = useState<Item[]>([]);
 
   useEffect(() => {
-    getItems().then((history: Items) => {
-      setItems(history.data.reverse());
+    getItems().then((list: Item[]) => {
+      setItems(list);
     })
   }, []);
 
   return (
     <div className="items">
-      {items.map((transaction: Item, index) => (
-        <div key={index} className="row">
-          <div>{(new Date(transaction.createdAt)).toLocaleString()}</div>
-          <div>{transaction.type === 'increase' ? '+' : '-'}{transaction.amount}</div>
-          <div>{transaction.reason}</div>
-          <div>{transaction.executed_at ? "Completed" : "In processing" }</div>
-        </div>
-      ))}
+      <div className="grid">
+       {[...Array(9)].map((_item: Item, index) =>
+          (
+            <div key={index} className="cell">
+              {
+                items[index] && (
+                  <div className="item">
+                    <div>{items[index].name}</div>
+                    <div>{items[index].rarity}</div>
+                    <div>{(new Date(items[index].createdAt)).toLocaleString()}</div>
+                  </div>
+                )
+              }
+            </div>
+          )
+        )}
+      </div>
+      <div className="navigator">
+        <ReactSVG src={arrowLeftIcon} className="button" title="Предыдущая страница" />
+        <ReactSVG src={arrowRightIcon} className="button" title="Следующая страница" />
+      </div>
     </div>
   );
 }

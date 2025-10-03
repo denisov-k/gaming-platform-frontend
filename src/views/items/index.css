@@ -8,4 +8,12 @@
     color: white;
     justify-content: center;
     height: 100%;
+
+    .title {
+        padding: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        color: rgb(228 197 153);
+        text-align: center;
+    }
 }

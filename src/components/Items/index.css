@@ -1,32 +1,32 @@
-#items-list {
+.items {
     display: flex;
+    width: 100%;
     flex-direction: column;
-    font-size: 12px;
-    color: rgb(228 197 153);
-    margin: 8px 4px;
-	background: #00000061;
-    border-radius: 8px;
-    padding: 8px 10px;
 
-    .header > div {
-        font-weight: 500;
+    .grid {
+        display: flex;
+        width: 100%;
+        flex-flow: wrap;
+        margin: 2px 0;
+
+        .cell {
+            flex: 1 1 25%;
+            aspect-ratio: 1;
+            padding: 0 4px;
+            background: #00000061;
+            border-radius: 8px;
+            margin: 2px;
+        }
     }
 
-    .row {
+    .navigator {
         display: flex;
-        flex-direction: row;
-        justify-content: space-evenly;
-		padding: 2px 0px;
+        justify-content: center;
+        padding: 10px;
 
-        div {
-            width: 25%;
-            text-overflow: ellipsis;
-            overflow: hidden;
-            white-space: nowrap;
+        .button {
+            width: 26px;
+            fill: #16141a;
         }
-		
-		div:nth-of-type(1) {
-			width: 40%;
-		}
     }
 }

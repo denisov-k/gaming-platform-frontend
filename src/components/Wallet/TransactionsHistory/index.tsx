@@ -3,6 +3,7 @@ import './index.css';
 
 import ServiceTransport from '@/services/Transport'
 import {useTranslation} from "react-i18next";
+import {ShadowContainer} from "@/ui/shadow-container";
 
 interface Transaction {
   type: string
@@ -40,21 +41,24 @@ export function TransactionsHistory() {
   }, []);
 
   return (
-    <div id="transactions-list">
-      <div className="row header">
-        <div>{t('wallet.history.date')}</div>
-        <div>{t('wallet.history.amount')}</div>
-        <div>{t('wallet.history.reason')}</div>
-        <div>{t('wallet.history.status')}</div>
-      </div>
-      {transactions.map((transaction: Transaction, index) => (
-        <div key={index} className="row">
-          <div>{(new Date(transaction.createdAt)).toLocaleString()}</div>
-          <div>{transaction.type === 'increase' ? '+' : '-'}{transaction.amount}</div>
-          <div>{transaction.reason}</div>
-          <div>{transaction.executed_at ? "Completed" : "In processing" }</div>
+    <ShadowContainer>
+      <div id="transactions-list">
+
+        <div className="row header">
+          <div>{t('wallet.history.date')}</div>
+          <div>{t('wallet.history.amount')}</div>
+          <div>{t('wallet.history.reason')}</div>
+          <div>{t('wallet.history.status')}</div>
         </div>
-      ))}
-    </div>
+        {transactions.map((transaction: Transaction, index) => (
+          <div key={index} className="row">
+            <div>{(new Date(transaction.createdAt)).toLocaleString()}</div>
+            <div>{transaction.type === 'increase' ? '+' : '-'}{transaction.amount}</div>
+            <div>{transaction.reason}</div>
+            <div>{transaction.executed_at ? "Completed" : "In processing" }</div>
+          </div>
+        ))}
+      </div>
+    </ShadowContainer>
   );
 }
