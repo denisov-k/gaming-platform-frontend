@@ -5,6 +5,7 @@ import {useNavigate} from "react-router-dom";
 
 import Service from '@/services/Games.ts';
 
+import crashIcon from '@/assets/images/games/crash.jpg';
 import capsIcon from '@/assets/images/games/caps.png';
 import ticTacToeIcon from '@/assets/images/games/tic-tac-toe.webp';
 import auctionIcon from '@/assets/images/games/auction.webp';
@@ -12,6 +13,7 @@ import playIcon from "@/assets/images/games/play.svg";
 import {ReactSVG} from "react-svg";
 
 const gamesIcons = [
+  crashIcon,
   auctionIcon,
   ticTacToeIcon,
   capsIcon
