@@ -131,6 +131,7 @@ button:focus-visible {
   background: radial-gradient(rgba(48, 47, 54, 1), rgba(23, 21, 31, 1));
   font-size: 14px;
   font-family: Montserrat, serif;
+  background: #181a1e;
 }
 
 .text-gradient {

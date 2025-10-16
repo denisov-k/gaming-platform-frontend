@@ -16,7 +16,7 @@
         align-items: center;
         display: flex;
         justify-content: center;
-        background: linear-gradient(180deg, rgba(34, 49, 58, 1), rgba(16, 14, 21, 1));
+        /*background: linear-gradient(180deg, rgba(34, 49, 58, 1), rgba(16, 14, 21, 1));*/
         border-radius: 8px;
         margin: 0 4px;
         border: 2px solid #3b92bb;
