@@ -1,22 +1,23 @@
-import Header from './Header';
-import Footer from './Footer';
+
 import Main from './Main';
 import {ReactNode, ReactElement} from 'react';
 
 
 interface LayoutProps {
+  header?: ReactNode;
   children: ReactNode;
+  footer?: ReactNode;
 }
 
 
-export default function Layout({ children }: LayoutProps): ReactElement {
+export default function Layout({ children, header, footer }: LayoutProps): ReactElement {
   return (
     <>
-      <Header />
+      {header}
       <Main>
         {children}
       </Main>
-      <Footer />
+      {footer}
     </>
   );
 }

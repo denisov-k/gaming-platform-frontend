@@ -3,6 +3,8 @@ import { useAuth } from '@/hooks/use-auth'
 import { ProtectedRoute } from '@/components/protected-route'
 
 import Layout from '@/layout/'
+import Header from '@/layout/Header';
+import Footer from '@/layout/Footer';
 
 import SignInView from '@/views/auth/sign-in'
 import SignUpView from '@/views/auth/sign-up'
@@ -33,7 +35,7 @@ function AppRoot() {
           path="/"
           element={
             <ProtectedRoute>
-              <Layout>
+              <Layout header={<Header></Header>} footer={<Footer></Footer>}>
                 <HomeView />
               </Layout>
             </ProtectedRoute>
@@ -43,7 +45,7 @@ function AppRoot() {
           path="/game"
           element={
             <ProtectedRoute>
-              <Layout>
+              <Layout footer={<Footer></Footer>}>
                 <GameView />
               </Layout>
             </ProtectedRoute>
@@ -53,7 +55,7 @@ function AppRoot() {
           path="/wallet"
           element={
             <ProtectedRoute>
-              <Layout>
+              <Layout header={<Header></Header>} footer={<Footer></Footer>}>
                 <WalletView />
               </Layout>
             </ProtectedRoute>
@@ -63,7 +65,7 @@ function AppRoot() {
           path="/frens"
           element={
             <ProtectedRoute>
-              <Layout>
+              <Layout header={<Header></Header>} footer={<Footer></Footer>}>
                 <FrensView />
               </Layout>
             </ProtectedRoute>
@@ -73,7 +75,7 @@ function AppRoot() {
           path="/promo"
           element={
             <ProtectedRoute>
-              <Layout>
+              <Layout header={<Header></Header>} footer={<Footer></Footer>}>
                 <PromoView />
               </Layout>
             </ProtectedRoute>
@@ -83,7 +85,7 @@ function AppRoot() {
           path="/profile"
           element={
             <ProtectedRoute>
-              <Layout>
+              <Layout header={<Header></Header>} footer={<Footer></Footer>}>
                 <ProfileView />
               </Layout>
             </ProtectedRoute>
@@ -93,7 +95,7 @@ function AppRoot() {
           path="/items"
           element={
             <ProtectedRoute>
-              <Layout>
+              <Layout header={<Header></Header>} footer={<Footer></Footer>}>
                 <ItemsView />
               </Layout>
             </ProtectedRoute>
