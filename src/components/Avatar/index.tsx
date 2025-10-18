@@ -22,7 +22,7 @@ export default function () {
       </div>
       <div>
         <div className="balance">
-          ${user?.balance?.toFixed(2)}
+          <span>CAP$</span> {user?.balance?.toFixed(2)}
         </div>
       </div>
     </div>
