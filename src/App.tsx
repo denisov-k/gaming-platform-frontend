@@ -35,7 +35,7 @@ function AppRoot() {
           path="/"
           element={
             <ProtectedRoute>
-              <Layout header={<Header></Header>} footer={<Footer></Footer>}>
+              <Layout footer={<Footer></Footer>}>
                 <HomeView />
               </Layout>
             </ProtectedRoute>
