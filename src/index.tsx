@@ -10,7 +10,7 @@ import { AuthProvider } from '@/hooks/use-auth';
 WebApp.ready();
 
 console.log(WebApp)
-WebApp.BackButton.hide();
+WebApp.requestFullscreen();
 WebApp.disableVerticalSwipes();
 WebApp.setBackgroundColor("#0d0d10");
 
