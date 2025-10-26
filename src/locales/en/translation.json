@@ -1,4 +1,11 @@
 {
+  "navigation": {
+    "play": "Play",
+    "wallet": "Wallet",
+    "frens": "Frens",
+    "items": "Items",
+    "promo": "Promo"
+  },
   "profile": {
     "id": "ID:",
     "language": "Language:",

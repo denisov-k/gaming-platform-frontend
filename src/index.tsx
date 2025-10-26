@@ -6,6 +6,9 @@ import './i18n';
 
 import { AuthProvider } from '@/hooks/use-auth';
 
+//console.log(Telegram.WebApp)
+Telegram.WebApp.BackButton.hide();
+
 Config.init().then(() => {
   ReactDOM.createRoot(document.getElementById('root')!).render(
     <AuthProvider>

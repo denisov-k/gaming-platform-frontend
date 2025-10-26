@@ -6,25 +6,27 @@ import walletIcon from '@/assets/images/navigation/wallet.svg';
 import frensIcon from '@/assets/images/navigation/frens.svg';
 import promoIcon from '@/assets/images/navigation/promo.svg';
 import itemsIcon from '@/assets/images/wallet/items.svg';
+import {useTranslation} from "react-i18next";
 
 
 const Navigation = () => {
+  const { t } = useTranslation();
 
   const navigate = useNavigate()
   const location = useLocation();
   const { pathname } = location;
 
   const routes = [
-    { path: '/', title: 'Play', icon: null },
-    { path: '/wallet', title: 'Wallet', icon: walletIcon },
-    { path: '/frens', title: 'Frens', icon: frensIcon },
-    { path: '/items', title: 'Items', icon: itemsIcon },
-    { path: '/promo', title: 'Promo', icon: promoIcon, disabled: true },
+    { path: '/', title: t('navigation.play'), icon: null },
+    { path: '/wallet', title: t('navigation.wallet'), icon: walletIcon },
+    { path: '/frens', title: t('navigation.frens'), icon: frensIcon },
+    { path: '/items', title: t('navigation.items'), icon: itemsIcon },
+    { path: '/promo', title: t('navigation.promo'), icon: promoIcon, disabled: true },
   ]
 
   const onClick = (path: string) => {
-    // @ts-ignore
-    // Telegram.WebApp.HapticFeedback.notificationOccurred("success");
+    //Telegram.WebApp.HapticFeedback.notificationOccurred("success");
+    Telegram.WebApp.HapticFeedback.impactOccurred("medium");
     navigate(path);
   }
 

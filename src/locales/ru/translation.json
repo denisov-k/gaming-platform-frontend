@@ -1,4 +1,11 @@
 {
+  "navigation": {
+    "play": "Игра",
+    "wallet": "Кошелёк",
+    "frens": "Друзья",
+    "items": "Инвентарь",
+    "promo": "Промо"
+  },
   "profile": {
     "id": "ID:",
     "language": "Язык:",
