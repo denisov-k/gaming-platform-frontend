@@ -76,6 +76,7 @@ button:focus-visible {
   font-size: 14px;
   font-family: Montserrat, serif;
   background: var(--color-background);
+  touch-action: none;
 }
 
 .text-gradient-dark {
