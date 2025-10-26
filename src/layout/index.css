@@ -1,0 +1,9 @@
+.layout {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    &.fullscreen {
+        margin: 20px 0;
+    }
+}
