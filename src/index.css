@@ -35,6 +35,10 @@ a:hover {
   color: var(--color-primary);
 }
 
+* {
+  touch-action: none;
+}
+
 body {
   margin: 0;
   display: flex;
@@ -42,7 +46,6 @@ body {
   min-width: 320px;
   height: 100%;
   background: #1d1d1d;
-  touch-action: none;
 }
 
 input {
@@ -76,7 +79,6 @@ button:focus-visible {
   font-size: 14px;
   font-family: Montserrat, serif;
   background: var(--color-background);
-  touch-action: none;
 }
 
 .text-gradient-dark {

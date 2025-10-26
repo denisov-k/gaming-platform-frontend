@@ -2,7 +2,6 @@
     display: flex;
     flex: 1;
     flex-direction: column;
-    touch-action: none;
 
     &.fullscreen {
         margin-bottom: 20px;
