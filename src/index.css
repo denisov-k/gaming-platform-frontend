@@ -42,6 +42,7 @@ body {
   min-width: 320px;
   height: 100%;
   background: #1d1d1d;
+  touch-action: none;
 }
 
 input {
@@ -75,20 +76,6 @@ button:focus-visible {
   font-size: 14px;
   font-family: Montserrat, serif;
   background: var(--color-background);
-}
-
-.text-gradient {
-  background: linear-gradient(180deg, #FFDE97, #E7A343);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.text-gradient-green {
-  background: linear-gradient(180deg, #68BD33, #D1E757);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .text-gradient-dark {
