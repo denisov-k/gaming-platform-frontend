@@ -4,6 +4,7 @@
     flex-direction: column;
 
     &.fullscreen {
-        margin: 20px 0;
+        margin-bottom: 20px;
+        margin-top: 60px;
     }
 }
