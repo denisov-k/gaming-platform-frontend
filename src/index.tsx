@@ -10,9 +10,11 @@ import { AuthProvider } from '@/hooks/use-auth';
 WebApp.ready();
 
 console.log(WebApp)
-WebApp.requestFullscreen();
-WebApp.disableVerticalSwipes();
-WebApp.setBackgroundColor("#0d0d10");
+if (WebApp.version !== '6.0') {
+  WebApp.requestFullscreen();
+  WebApp.disableVerticalSwipes();
+  WebApp.setBackgroundColor("#0d0d10");
+}
 
 Config.init().then(() => {
   ReactDOM.createRoot(document.getElementById('root')!).render(
