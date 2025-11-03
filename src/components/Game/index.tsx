@@ -19,7 +19,7 @@ const Game: FC<GameProps> = ({ id }) => {
   useEffect( () => {
     const fetchData = async () => {
       const link = await Service.getLink(id);
-      setLink(link + '?token=' + user?.token);
+      setLink(link + '?token=' + user?.token + '&fullscreen=' + WebApp.isFullscreen);
     };
 
     fetchData();
