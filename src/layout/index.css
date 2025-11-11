@@ -3,8 +3,16 @@
     flex: 1;
     flex-direction: column;
     overflow: hidden;
+    position: relative;
 
     &.fullscreen {
-        margin-bottom: 30px;
+
+        #header {
+            margin-top: 90px;
+        }
+
+        #footer {
+            margin-bottom: 30px;
+        }
     }
 }
