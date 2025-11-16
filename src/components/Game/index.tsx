@@ -22,8 +22,9 @@ const Game: FC<GameProps> = ({ id }) => {
       setLink(link + '?token=' + user?.token + '&fullscreen=' + WebApp.isFullscreen);
     };
 
-    fetchData();
-  }, []); // Empty dependency array ensures this runs only once on mount
+    if (user?.token)
+      fetchData();
+  }, [id, user?.token]); // Empty dependency array ensures this runs only once on mount
 
   useEffect(() => {
     const handler = function (event: MessageEvent) {
