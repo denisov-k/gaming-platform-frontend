@@ -7,21 +7,31 @@ import {useTranslation} from "react-i18next";
 import {ShadowContainer} from "@/ui/shadow-container";
 import {ReactSVG} from "react-svg";
 import TonIcon from "@/assets/images/wallet/ton.svg";
-
-async function onWithdrawClick(withdrawValue: number) {
-  try {
-    const response = await TransactionsService.withdraw(withdrawValue)
-    console.log(response)
-  } catch (error) {
-    console.error('Failed to withdraw:', error)
-  }
-}
+import { isApiError } from '@/services/ApiError';
 
 export function WithdrawForm() {
   const { t } = useTranslation();
 
-  const { user } = useAuth();
+  const { user, checkAuth } = useAuth();
   const [withdrawValue, setWithdrawValue] = useState(0.01);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [message, setMessage] = useState('');
+
+  const onWithdrawClick = async () => {
+    try {
+      setIsSubmitting(true);
+      setMessage('');
+      await TransactionsService.withdraw(withdrawValue);
+      await checkAuth();
+      window.dispatchEvent(new CustomEvent('wallet:history-updated'));
+      setMessage('Withdraw request created.');
+    } catch (error) {
+      console.error('Failed to withdraw:', error);
+      setMessage(isApiError(error) ? error.message : 'Failed to create withdraw request.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <ShadowContainer>
@@ -38,10 +48,11 @@ export function WithdrawForm() {
           onChange={(e) => setWithdrawValue(Number(e.target.value))}
         />
         <div className="button"
-             onClick={() => onWithdrawClick(withdrawValue)}
+             onClick={() => void onWithdrawClick()}
         >
-          {t('wallet.withdraw.withdraw')}
+          {isSubmitting ? 'Processing...' : t('wallet.withdraw.withdraw')}
         </div>
+        {message ? <span>{message}</span> : null}
       </div>
     </ShadowContainer>
   );

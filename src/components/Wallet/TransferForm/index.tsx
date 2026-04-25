@@ -5,22 +5,32 @@ import './index.css';
 import TransactionsService from '@/services/Transactions'
 import {useTranslation} from "react-i18next";
 import {ShadowContainer} from "@/ui/shadow-container";
-
-async function onTransferClick(transferValue: number, target: number) {
-  try {
-    const response = await TransactionsService.transfer(transferValue, target)
-    console.log(response)
-  } catch (error) {
-    console.error('Failed to check auth status:', error)
-  }
-}
+import { isApiError } from '@/services/ApiError';
 
 export function TransferForm() {
   const { t } = useTranslation();
 
-  const { user } = useAuth();
+  const { user, checkAuth } = useAuth();
   const [transferValue, setTransferValue] = useState(0.01);
   const [target, setTarget] = useState(1);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [message, setMessage] = useState('');
+
+  const onTransferClick = async () => {
+    try {
+      setIsSubmitting(true);
+      setMessage('');
+      await TransactionsService.transfer(transferValue, target);
+      await checkAuth();
+      window.dispatchEvent(new CustomEvent('wallet:history-updated'));
+      setMessage('Transfer completed successfully.');
+    } catch (error) {
+      console.error('Failed to transfer:', error);
+      setMessage(isApiError(error) ? error.message : 'Failed to transfer funds.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <ShadowContainer>
@@ -38,10 +48,11 @@ export function TransferForm() {
           onChange={(e) => setTransferValue(Number(e.target.value))}
         />
         <div className="button"
-             onClick={() => onTransferClick(transferValue, target)}
+             onClick={() => void onTransferClick()}
         >
-          { t('wallet.transfer.transfer') }
+          { isSubmitting ? 'Processing...' : t('wallet.transfer.transfer') }
         </div>
+        {message ? <span>{message}</span> : null}
       </div>
     </ShadowContainer>
   );

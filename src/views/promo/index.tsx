@@ -1,11 +1,13 @@
 import './index.css';
 
 import TasksList from "@/components/Tasks";
+import { useAuth } from "@/hooks/use-auth";
 
 export default function Index() {
+  const { checkAuth } = useAuth();
 
-  const afterComplete = (id: number) => {
-    console.log(id)
+  const afterComplete = () => {
+    void checkAuth();
   }
 
   return (

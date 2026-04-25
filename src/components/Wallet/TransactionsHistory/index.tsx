@@ -9,14 +9,31 @@ export function TransactionsHistory() {
   const { t } = useTranslation();
 
   const [transactions, setTransactions] = useState<TransactionDto[]>([]);
+  const [errorMessage, setErrorMessage] = useState('');
 
   useEffect(() => {
-    TransactionsService.getHistory().then((history) => {
-      setTransactions([...history].reverse());
-    }).catch((error) => {
-      console.error('Failed to get history:', error)
-      setTransactions([]);
-    })
+    const loadHistory = () => {
+      TransactionsService.getHistory().then((history) => {
+        setTransactions([...history].reverse());
+        setErrorMessage('');
+      }).catch((error) => {
+        console.error('Failed to get history:', error)
+        setTransactions([]);
+        setErrorMessage('Failed to load transaction history.');
+      });
+    };
+
+    loadHistory();
+
+    const handleRefresh = () => {
+      loadHistory();
+    };
+
+    window.addEventListener('wallet:history-updated', handleRefresh);
+
+    return () => {
+      window.removeEventListener('wallet:history-updated', handleRefresh);
+    };
   }, []);
 
   return (
@@ -29,6 +46,7 @@ export function TransactionsHistory() {
           <div>{t('wallet.history.reason')}</div>
           <div>{t('wallet.history.status')}</div>
         </div>
+        {errorMessage ? <span>{errorMessage}</span> : null}
         {transactions.map((transaction, index) => (
           <div key={index} className="row">
             <div>{(new Date(transaction.createdAt)).toLocaleString()}</div>
@@ -37,6 +55,7 @@ export function TransactionsHistory() {
             <div>{transaction.executed_at ? "Completed" : "In processing" }</div>
           </div>
         ))}
+        {!transactions.length && !errorMessage ? <span>No transactions yet.</span> : null}
       </div>
     </ShadowContainer>
   );

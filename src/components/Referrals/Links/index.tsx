@@ -1,5 +1,5 @@
-import {FC, useEffect, useState} from "react";
-import {useTranslation} from "react-i18next";
+import { FC, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ReactSVG } from 'react-svg';
 
 import Config from "@/services/Config.ts";
@@ -8,7 +8,6 @@ import { getTelegramWebApp } from "@/utils/telegram";
 
 import copyIcon from '@/assets/images/referrals/copy.svg';
 import shareIcon from '@/assets/images/referrals/share.svg';
-import deleteIcon from '@/assets/images/referrals/delete.svg';
 
 import './index.css';
 
@@ -24,35 +23,36 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
 
   const [linksList, setLinksList] = useState<ReferralLinkRow[]>([]);
   const [urlsList, setUrlsList] = useState<string[]>([]);
+  const [message, setMessage] = useState('');
 
   const handleCopy = (url: string) => {
     navigator.clipboard.writeText(url);
-    alert('Copied to clipboard!');
+    setMessage('Link copied to clipboard.');
   };
+
   const handleShare = (url: string) => {
     const text = "";
 
-    telegramWebApp?.openTelegramLink('https://t.me/share/url?url=' + url + '&text=' + text);
-  };
-  const handleDelete = (index: number)=> {
-    const urlsResult = [...urlsList.slice(0, index), ...urlsList.slice(index + 1)];
-    setUrlsList(urlsResult);
+    if (!telegramWebApp) {
+      setMessage('Sharing is available only inside Telegram.');
+      return;
+    }
 
-    const linksResult = [...linksList.slice(0, index), ...linksList.slice(index + 1)];
-    setLinksList(linksResult);
-  }
+    telegramWebApp.openTelegramLink('https://t.me/share/url?url=' + url + '&text=' + text);
+    setMessage('Telegram share opened.');
+  };
 
   useEffect(() => {
     getLinks(isSuperAgent ? LinkType.Agent : LinkType.Player).then((list) => {
       setLinksList(list);
-
-      const urlsList = list.map((link) => `${baseUrl}?startapp=x${link.id}`);
-      setUrlsList(urlsList);
+      setUrlsList(list.map((link) => `${baseUrl}?startapp=x${link.id}`));
+      setMessage('');
     }).catch((error) => {
       console.error('Failed to load referral links:', error);
       setLinksList([]);
       setUrlsList([]);
-    })
+      setMessage('Failed to load referral links.');
+    });
   }, [baseUrl, isSuperAgent]);
 
   return (
@@ -65,22 +65,22 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
         <div className="actions"></div>
       </div>
       {
-        linksList.length && linksList.map((link, index: number) => (
+        (linksList.length > 0 ? linksList.map((link, index: number) => (
           <div className="row" key={index}>
             <div>
               { (new Date(link.created_at)).toLocaleString() }
             </div>
             { !isSuperAgent ? <div>{link.rakeback}</div> : null }
             { isSuperAgent ? <div>{link.commission}</div> : null }
-            { !isSuperAgent ? <div>{link.reusable ? 'Да' : 'Нет'}</div> : null }
+            { !isSuperAgent ? <div>{link.reusable ? 'Yes' : 'No'}</div> : null }
             <div className="actions">
-              <ReactSVG className="action" src={deleteIcon} onClick={() => handleDelete(index)}></ReactSVG>
               <ReactSVG className="action" src={shareIcon} onClick={() => handleShare(urlsList[index])}></ReactSVG>
               <ReactSVG className="action" src={copyIcon} onClick={() => handleCopy(urlsList[index])}></ReactSVG>
             </div>
           </div>
-        )) || <span className="empty">{ t('frens.links.empty') }</span>
+        )) : <span className="empty">{ t('frens.links.empty') }</span>)
       }
+      {message ? <span className="empty">{message}</span> : null}
     </div>
   );
 };

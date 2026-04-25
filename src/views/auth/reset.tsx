@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {ReactSVG} from "react-svg";
 
 import LogoIcon from '@/assets/images/logo-icon.svg';
@@ -23,12 +23,12 @@ export default function Reset() {
     submit?: string;
   }>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [successMessage, setSuccessMessage] = useState('')
   const navigate = useNavigate()
   const { user, passwordReset } = useAuth()
 
 
   useEffect(() => {
-    console.log('[sign-in] user:', user)
     if (user) {
       navigate('/')
     }
@@ -38,13 +38,14 @@ export default function Reset() {
     try {
       setIsSubmitting(true)
       setErrors({})
+      setSuccessMessage('')
       
       // Validate the form data
       const validatedData = signInSchema.parse(data)
       
       // Attempt sign in
       await passwordReset(validatedData.email)
-      console.log('[sign-in] signed in!')
+      setSuccessMessage('If reset is available for this account, you will see the next steps from support.')
     } catch (error) {
       if (error instanceof ZodError) {
         const formattedErrors: Record<string, string> = {}
@@ -67,6 +68,7 @@ export default function Reset() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
+    setSuccessMessage('')
     // Clear error when user starts typing
     if (errors[name as keyof typeof errors]) {
       setErrors(prev => ({ ...prev, [name]: undefined }))
@@ -102,6 +104,9 @@ export default function Reset() {
         {errors.submit && (
           <p className="text-sm text-red-500 text-center">{errors.submit}</p>
         )}
+        {successMessage && (
+          <p className="text-sm text-center">{successMessage}</p>
+        )}
         <button
           type="submit"
           disabled={isSubmitting}
@@ -109,18 +114,18 @@ export default function Reset() {
           {isSubmitting ? 'Reseting...' : 'Reset'}
         </button>
         <div className="form-footer">
-          <a
-            href="/signup"
+          <Link
+            to="/signup"
             className="link"
           >
             Registration
-          </a>
-		  <a
-            href="/signin"
+          </Link>
+		  <Link
+            to="/signin"
             className="link"
           >
             Login
-          </a>
+          </Link>
         </div>
       </form>
     </div>

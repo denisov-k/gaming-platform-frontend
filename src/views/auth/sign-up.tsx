@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { useAuth } from '@/hooks/use-auth'
 
@@ -50,8 +50,6 @@ export default function SignUp() {
 
       const referrerId = searchParams.get('referrerId') as string;
       const referrerLinkId = searchParams.get('referrerLinkId') as string;
-
-      console.log(referrerLinkId);
 
       // Attempt sign up
       await signUp(validatedData.email, validatedData.password, validatedData.name, referrerId, referrerLinkId)
@@ -149,12 +147,12 @@ export default function SignUp() {
           {isSubmitting ? 'Creating...' : 'Create'}
         </button>
         <div className="form-footer">
-          <a
-            href="/signin"
+          <Link
+            to="/signin"
             className="link"
           >
             Login
-          </a>
+          </Link>
         </div>
       </form>
     </div>

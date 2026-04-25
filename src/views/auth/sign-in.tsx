@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import {ReactSVG} from "react-svg";
 
 import LogoIcon from '@/assets/images/logo-icon.svg';
@@ -27,6 +27,7 @@ export default function SignIn() {
     submit?: string;
   }>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isTelegramSubmitting, setIsTelegramSubmitting] = useState(false)
   const [searchParams] = useSearchParams();
   const navigate = useNavigate()
   const { user, signIn, telegramAuth } = useAuth()
@@ -35,7 +36,6 @@ export default function SignIn() {
   const redirect = searchParams.get('redirect');
 
   useEffect(() => {
-    console.log('[sign-in] user:', user)
     if (user) {
       if (redirect)
         window.location.replace(redirect)
@@ -54,7 +54,6 @@ export default function SignIn() {
       
       // Attempt sign in
       await signIn(validatedData.email, validatedData.password)
-      console.log('[sign-in] signed in!')
     } catch (error) {
       if (error instanceof ZodError) {
         const formattedErrors: Record<string, string> = {}
@@ -87,10 +86,22 @@ export default function SignIn() {
     const data = telegramWebApp?.initData;
 
     if (!data) {
+      setErrors({ submit: 'Telegram session is not available.' });
       return Promise.resolve();
     }
 
-    return telegramAuth(data);
+    setErrors({});
+    setIsTelegramSubmitting(true);
+
+    return telegramAuth(data).catch((error) => {
+      if (isApiError(error)) {
+        setErrors({ submit: error.message });
+      } else {
+        setErrors({ submit: 'Failed to sign in with Telegram. Please try again.' });
+      }
+    }).finally(() => {
+      setIsTelegramSubmitting(false);
+    });
   }
 
   useEffect(() => {
@@ -149,7 +160,7 @@ export default function SignIn() {
         )}
         <button
           type="submit"
-          disabled={isSubmitting}
+          disabled={isSubmitting || isTelegramSubmitting}
         >
           {isSubmitting ? 'Entering...' : 'Enter'}
         </button>
@@ -157,22 +168,22 @@ export default function SignIn() {
             className="telegram-entry-button"
             onClick={handleTelegramAuth}
           >
-            Login via Telegram
+            {isTelegramSubmitting ? 'Connecting Telegram...' : 'Login via Telegram'}
           </div>) : null
           }
         <div className="form-footer">
-          <a
-            href="/signup"
+          <Link
+            to="/signup"
             className="link"
           >
             Registration
-          </a>
-		  <a
-			  href="/reset"
+          </Link>
+		  <Link
+			  to="/reset"
 			  className="link"
 			>
 			  Forget password?
-			</a>
+			</Link>
         </div>
       </form>
     </div>
