@@ -11,6 +11,7 @@ import ticTacToeIcon from '@/assets/images/games/tic-tac-toe.webp';
 import auctionIcon from '@/assets/images/games/auction.webp';
 import playIcon from "@/assets/images/games/play.svg";
 import {ReactSVG} from "react-svg";
+import type { GameDto } from "@/services/Games.ts";
 
 const gamesIcons = [
   crashIcon,
@@ -23,7 +24,7 @@ const gamesIcons = [
 const GamesList = () => {
   const navigate = useNavigate();
 
-  const [gamesList, setGamesList] = useState<any>([]);
+  const [gamesList, setGamesList] = useState<GameDto[]>([]);
 
   useEffect( () => {
     const fetchData = async () => {
@@ -40,7 +41,7 @@ const GamesList = () => {
 
   return (
     <div id="games-list">
-      {gamesList.map((game: any, index: number) => (
+      {gamesList.map((game, index: number) => (
         <div className="item" key={index} onClick={() => startGame(game.id)}>
           <div className="preview">
             <img src={gamesIcons[index]}  alt={game.name}/>

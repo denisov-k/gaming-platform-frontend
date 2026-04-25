@@ -2,7 +2,7 @@ import { useAuth } from "@/hooks/use-auth"
 import './index.css';
 import {useNavigate} from "react-router-dom";
 
-export default function () {
+export default function Avatar() {
   const { user } = useAuth();
   const navigate = useNavigate()
 

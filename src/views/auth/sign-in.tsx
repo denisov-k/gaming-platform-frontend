@@ -8,6 +8,7 @@ import Logo from '@/assets/images/logo.svg';
 import { useAuth } from '@/hooks/use-auth'
 import { z, ZodError } from 'zod'
 import { isApiError } from '@/services/ApiError'
+import { getTelegramWebApp } from '@/utils/telegram'
 import './index.css';
 
 const signInSchema = z.object({
@@ -29,8 +30,8 @@ export default function SignIn() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate()
   const { user, signIn, telegramAuth } = useAuth()
-  // @ts-ignore
-  const isTelegramClient = !!window.Telegram.WebApp.initData;
+  const telegramWebApp = getTelegramWebApp();
+  const isTelegramClient = Boolean(telegramWebApp?.initData);
   const redirect = searchParams.get('redirect');
 
   useEffect(() => {
@@ -41,7 +42,7 @@ export default function SignIn() {
       else
         navigate('/')
     }
-  }, [navigate, user])
+  }, [navigate, redirect, user])
 
   const handleSubmit = async (data: typeof formData) => {
     try {
@@ -83,17 +84,24 @@ export default function SignIn() {
   }
 
   const handleTelegramAuth = () => {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-expect-error
-    const data = window.Telegram.WebApp.initData;
+    const data = telegramWebApp?.initData;
+
+    if (!data) {
+      return Promise.resolve();
+    }
 
     return telegramAuth(data);
   }
 
   useEffect(() => {
-    if (isTelegramClient)
-      handleTelegramAuth();
-  }, []);
+    const initData = telegramWebApp?.initData;
+
+    if (!isTelegramClient || !initData) {
+      return;
+    }
+
+    void telegramAuth(initData);
+  }, [isTelegramClient, telegramAuth, telegramWebApp?.initData]);
 
   return (
     <div id="sign-in">

@@ -10,6 +10,8 @@ import instagramIcon from '@/assets/images/tasks/instagram.svg';
 import youtubeIcon from '@/assets/images/tasks/youtube.svg';
 
 import doneIcon from '@/assets/images/tasks/done.svg';
+import type { TaskDto } from '@/services/Tasks.ts';
+import { getTelegramWebApp } from '@/utils/telegram';
 // import coinIcon from '@/assets/images/tasks/coin.svg';
 // import coinIcon from '@/assets/images/wallet/dollar.svg';
 
@@ -24,23 +26,15 @@ const icons: IconListType = {
   youtube: youtubeIcon,
 };
 
-interface TaskType {
-  id: number
-  link: string
-  completed: boolean
-  type: string
-  reward: number
-  name: string
-}
-
 interface MyComponentProps {
   afterComplete: (id: number) => void;
 }
 
 const TasksList = ({ afterComplete }: MyComponentProps) => {
   const [tasksInProgress, setTasksInProgress] = useState<number[]>([]);
-  const [tasksList, setTasksList] = useState<TaskType[]>([]);
+  const [tasksList, setTasksList] = useState<TaskDto[]>([]);
   const { t } = useTranslation();
+  const telegramWebApp = getTelegramWebApp();
 
   useEffect( () => {
     const fetchData = async () => {
@@ -53,11 +47,10 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
 
   const startTask = (index: number) => {
     setTimeout(() => {
-      setTasksInProgress([...tasksInProgress, index]);
+      setTasksInProgress((current) => [...current, index]);
     }, 1000);
 
-    // @ts-ignore
-    Telegram.WebApp.openLink(tasksList[index].link);
+    telegramWebApp?.openLink(tasksList[index].link);
   };
 
   const claimTask = (index: number) => {
@@ -68,9 +61,7 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
       updatedTasks[index].completed = true;
       setTasksList(updatedTasks);
 
-
-      // @ts-ignore
-      Telegram.WebApp.HapticFeedback.notificationOccurred("success");
+      telegramWebApp?.HapticFeedback?.notificationOccurred("success");
       afterComplete(index);
     });
   };

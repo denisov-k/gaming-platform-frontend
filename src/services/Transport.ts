@@ -1,4 +1,4 @@
-import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
+import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 import Config from './Config';
 import { ApiError } from './ApiError';
 
@@ -49,7 +49,7 @@ export default class ServiceTransport {
         params: object = {},
         method: string = 'get',
         options: AxiosRequestConfig = {}
-    ): Promise<any> {
+    ): Promise<AxiosResponse> {
         const request: AxiosRequestConfig = {
             method,
             baseURL: Config.data.api.http.baseURL,

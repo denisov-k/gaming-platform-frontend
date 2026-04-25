@@ -4,6 +4,7 @@ import { ReactSVG } from 'react-svg';
 
 import Config from "@/services/Config.ts";
 import { getLinks, LinkType, ReferralLinkRow } from "@/services/Refs.ts";
+import { getTelegramWebApp } from "@/utils/telegram";
 
 import copyIcon from '@/assets/images/referrals/copy.svg';
 import shareIcon from '@/assets/images/referrals/share.svg';
@@ -19,6 +20,7 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
   const { t } = useTranslation();
 
   const baseUrl = Config.data?.api.telegram.twaURL;
+  const telegramWebApp = getTelegramWebApp();
 
   const [linksList, setLinksList] = useState<ReferralLinkRow[]>([]);
   const [urlsList, setUrlsList] = useState<string[]>([]);
@@ -30,7 +32,7 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
   const handleShare = (url: string) => {
     const text = "";
 
-    Telegram.WebApp.openTelegramLink('https://t.me/share/url?url=' + url + '&text=' + text);
+    telegramWebApp?.openTelegramLink('https://t.me/share/url?url=' + url + '&text=' + text);
   };
   const handleDelete = (index: number)=> {
     const urlsResult = [...urlsList.slice(0, index), ...urlsList.slice(index + 1)];
@@ -40,22 +42,18 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
     setLinksList(linksResult);
   }
 
-  const createUrl = (linkId: string) => {
-    return `${baseUrl}?startapp=x${linkId}`;
-  };
-
   useEffect(() => {
     getLinks(isSuperAgent ? LinkType.Agent : LinkType.Player).then((list) => {
       setLinksList(list);
 
-      const urlsList = list.map((link) => createUrl(link.id));
+      const urlsList = list.map((link) => `${baseUrl}?startapp=x${link.id}`);
       setUrlsList(urlsList);
     }).catch((error) => {
       console.error('Failed to load referral links:', error);
       setLinksList([]);
       setUrlsList([]);
     })
-  }, [isSuperAgent]);
+  }, [baseUrl, isSuperAgent]);
 
   return (
     <div className="links-table">

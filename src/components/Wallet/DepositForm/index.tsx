@@ -60,19 +60,6 @@ export function DepositForm() {
   const [depositValue, setDepositValue] = useState(0.01);
   const { user } = useAuth();
 
-  const tonConnectConfig = {
-    manifestUrl: Config.data?.api.ton.manifestURL,
-    twaReturnUrl: Config.data?.api.telegram.twaURL,
-    /*actionsConfiguration: {
-      returnStrategy: 'none'
-    },*/
-    uiPreferences: {
-      theme: THEME.DARK
-    },
-    widgetRootId: 'deposit-form'
-    // buttonRootId: 'button'
-  };
-
   useEffect(() => {
     tcRootFix();
   }, []);
@@ -81,7 +68,7 @@ export function DepositForm() {
     if (wallet && !user?.wallet) {
       localStorage.clear();
     }
-  }, []);
+  }, [user?.wallet, wallet]);
 
   useEffect(() => {
     TransactionsService.getDepositWallet().then((response) => {
@@ -92,7 +79,18 @@ export function DepositForm() {
   }, []);
 
   useEffect(() => {
-    const connect = new TonConnectUI(tonConnectConfig);
+    const manifestUrl = Config.data?.api.ton.manifestURL;
+    if (!manifestUrl) {
+      return;
+    }
+
+    const connect = new TonConnectUI({
+      manifestUrl,
+      uiPreferences: {
+        theme: THEME.DARK
+      },
+      widgetRootId: 'deposit-form'
+    });
 
     if (!user?.wallet)
       console.log(connect.connector.connected ? 'Wallet is already connected': 'Wallet is not connected');
@@ -117,7 +115,11 @@ export function DepositForm() {
 
     setTonConnect(connect);
 
-  }, [])
+    return () => {
+      connect.connector.disconnect().catch(() => {});
+    };
+
+  }, [user?.wallet])
 
   return (
     <ShadowContainer>

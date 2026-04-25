@@ -7,6 +7,7 @@ import copyIcon from '@/assets/images/referrals/copy.svg';
 import telegramIcon from '@/assets/images/referrals/share.svg';
 
 import Config from "@/services/Config.ts";
+import { getTelegramWebApp } from "@/utils/telegram";
 
 import './index.css';
 import {ShadowContainer} from "@/ui/shadow-container";
@@ -23,6 +24,7 @@ export const InviteFriends: FC<InviteClipboardProps> = () => {
   const [copied, setCopied] = useState(false);
   const baseUrl = Config.data?.api.telegram.twaURL;
   const referralUrl = useMemo(() => `${baseUrl}?startapp=${user?.id}`, [baseUrl, user?.id]);
+  const telegramWebApp = getTelegramWebApp();
 
   const handleCopy = () => {
     navigator.clipboard.writeText(referralUrl);
@@ -31,8 +33,7 @@ export const InviteFriends: FC<InviteClipboardProps> = () => {
   };
   const handleShare = () => {
     const text = "";
-    // @ts-ignore
-    Telegram.WebApp.openTelegramLink('https://t.me/share/url?url=' + referralUrl + '&text=' + text);
+    telegramWebApp?.openTelegramLink('https://t.me/share/url?url=' + referralUrl + '&text=' + text);
   };
 
   return (
