@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import './index.css';
@@ -7,11 +8,24 @@ import transferIcon from '@/assets/images/wallet/send.svg';
 import withdrawIcon from '@/assets/images/wallet/withdraw.svg';
 import historyIcon from '@/assets/images/wallet/history.svg';
 
-import {TransactionsHistory} from "@/components/Wallet/TransactionsHistory/";
-import {DepositForm} from "@/components/Wallet/DepositForm/";
-import {WithdrawForm} from "@/components/Wallet/WithdrawForm/";
-import {TransferForm} from "@/components/Wallet/TransferForm/";
 import {Tabs} from "@/ui/tabs";
+
+const TransactionsHistory = lazy(() => import("@/components/Wallet/TransactionsHistory/").then((module) => ({ default: module.TransactionsHistory })));
+const DepositForm = lazy(() => import("@/components/Wallet/DepositForm/").then((module) => ({ default: module.DepositForm })));
+const WithdrawForm = lazy(() => import("@/components/Wallet/WithdrawForm/").then((module) => ({ default: module.WithdrawForm })));
+const TransferForm = lazy(() => import("@/components/Wallet/TransferForm/").then((module) => ({ default: module.TransferForm })));
+
+function WalletSectionFallback() {
+  return <div style={{ color: '#3b92bb', padding: '24px 0', textAlign: 'center' }}>Loading...</div>;
+}
+
+function lazyContent(node: React.ReactNode) {
+  return (
+    <Suspense fallback={<WalletSectionFallback />}>
+      {node}
+    </Suspense>
+  );
+}
 
 const Wallet = () => {
   const { t } = useTranslation();
@@ -19,25 +33,25 @@ const Wallet = () => {
   const routes = [
     {
       title: t('wallet.navigation.deposit'),
-      content: <DepositForm />,
+      content: lazyContent(<DepositForm />),
       icon: depositIcon,
       isAvailable: true,
     },
     {
       title: t('wallet.navigation.withdraw'),
-      content: <WithdrawForm />,
+      content: lazyContent(<WithdrawForm />),
       icon: withdrawIcon,
       isAvailable: true,
     },
     {
       title: t('wallet.navigation.transfer'),
-      content: <TransferForm />,
+      content: lazyContent(<TransferForm />),
       icon: transferIcon,
       isAvailable: true,
     },
     {
       title: t('wallet.navigation.history'),
-      content: <TransactionsHistory />,
+      content: lazyContent(<TransactionsHistory />),
       icon: historyIcon,
       isAvailable: true,
     },

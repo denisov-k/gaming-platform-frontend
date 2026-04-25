@@ -1,14 +1,27 @@
+import { lazy, Suspense } from 'react';
 import { Tabs, TabItem } from '@//ui/tabs/';
-
-import { InviteFriends } from '../InviteFriends';
-import { InviteStats } from '../Rewards';
-import { InviteAgents } from '../InviteAgents';
-import { InvitePlayers } from '../InvitePlayers';
 
 import { UserRole } from '@/types';
 import {useTranslation} from "react-i18next";
 import {useAuth} from "@/hooks/use-auth.tsx";
 // import InviteRake from '@/components/InviteRake';
+
+const InviteFriends = lazy(() => import('../InviteFriends').then((module) => ({ default: module.InviteFriends })));
+const InviteStats = lazy(() => import('../Rewards').then((module) => ({ default: module.InviteStats })));
+const InviteAgents = lazy(() => import('../InviteAgents').then((module) => ({ default: module.InviteAgents })));
+const InvitePlayers = lazy(() => import('../InvitePlayers').then((module) => ({ default: module.InvitePlayers })));
+
+function ReferralsSectionFallback() {
+  return <div style={{ color: '#3b92bb', padding: '24px 0', textAlign: 'center' }}>Loading...</div>;
+}
+
+function lazyContent(node: React.ReactNode) {
+  return (
+    <Suspense fallback={<ReferralsSectionFallback />}>
+      {node}
+    </Suspense>
+  );
+}
 
 export default function RefTabs() {
   const { t } = useTranslation();
@@ -18,24 +31,24 @@ export default function RefTabs() {
   const tabs: TabItem[] = [
     {
       title: t('frens.navigation.invite_friends'),
-      content: <InviteFriends />,
+      content: lazyContent(<InviteFriends />),
       icon: '',
       isAvailable: user?.role === UserRole.User
     },
     {
       title: t('frens.navigation.invite_players'),
-      content: <InvitePlayers />,
+      content: lazyContent(<InvitePlayers />),
       isAvailable: user?.role === UserRole.Agent ||
         user?.role === UserRole.SuperAgent || user?.role === UserRole.Admin
     },
     {
       title: t('frens.navigation.invite_agents'),
-      content: <InviteAgents />,
+      content: lazyContent(<InviteAgents />),
       isAvailable: user?.role === UserRole.SuperAgent || user?.role === UserRole.Admin
     },
     {
       title: t('frens.navigation.collect'),
-      content: <InviteStats />,
+      content: lazyContent(<InviteStats />),
       isAvailable: true,
     }
   ];
