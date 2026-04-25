@@ -14,12 +14,22 @@ interface AuthContextType {
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
+const transport = new ServiceTransport()
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const transport = new ServiceTransport();
-
   const [user, setUser] = useState<User | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    ServiceTransport.setUnauthorizedHandler(() => {
+      setUser(null)
+      setIsLoading(false)
+    })
+
+    return () => {
+      ServiceTransport.setUnauthorizedHandler(null)
+    }
+  }, [])
 
   useEffect(() => {
     checkAuth()
@@ -29,7 +39,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const checkAuth = async () => {
     try {
       const response = await transport.request('/auth/identify')
-      setUser(response.data)
+      setUser(response.data ?? null)
     } catch (error) {
       console.error('Failed to check auth status:', error)
       setUser(null)
@@ -42,11 +52,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signIn = async (email: string, password: string) => {
     const response = await transport.request('/auth/sign_in', { email, password },  'post')
 
-    if (response.status !== 200) {
-      const error = await response.error
-      throw new Error(error.error || 'Failed to sign in')
-    }
-
     setUser(response.data)
   }
 
@@ -55,22 +60,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const response = await transport.request('/auth/sign_up',
         { email, password, name, referrerId, referrerLinkId }, 'post');
 
-    if (response.status !== 200) {
-      const error = await response.error
-      throw new Error(error.error || 'Failed to sign up')
-    }
-
     setUser(response.data)
   }
 
   // Used to create a session and store the user data in the context
   const telegramAuth = async (data: string) => {
     const response = await transport.request('/auth/telegram', { tgData: data }, 'post')
-
-    if (response.status !== 200) {
-      const error = await response.error
-      throw new Error(error.error || 'Failed to sign in')
-    }
 
     setUser(response.data)
   }

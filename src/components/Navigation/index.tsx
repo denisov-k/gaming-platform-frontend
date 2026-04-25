@@ -5,7 +5,7 @@ import './index.css';
 import walletIcon from '@/assets/images/navigation/wallet.svg';
 import frensIcon from '@/assets/images/navigation/frens.svg';
 import promoIcon from '@/assets/images/navigation/promo.svg';
-import itemsIcon from '@/assets/images/wallet/items.svg';
+// import itemsIcon from '@/assets/images/wallet/items.svg';
 import {useTranslation} from "react-i18next";
 
 
@@ -20,7 +20,7 @@ const Navigation = () => {
     { path: '/', title: t('navigation.play'), icon: null },
     { path: '/wallet', title: t('navigation.wallet'), icon: walletIcon },
     { path: '/frens', title: t('navigation.frens'), icon: frensIcon },
-    { path: '/items', title: t('navigation.items'), icon: itemsIcon },
+    /*{ path: '/items', title: t('navigation.items'), icon: itemsIcon },*/
     { path: '/promo', title: t('navigation.promo'), icon: promoIcon, disabled: true },
   ]
 

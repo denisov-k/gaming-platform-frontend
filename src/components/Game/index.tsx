@@ -11,6 +11,14 @@ interface GameProps {
   id: number;
 }
 
+type HapticEventType = 'impactOccurred' | 'notificationOccurred';
+type HapticEventData = {
+  type?: HapticEventType;
+  value?: string;
+};
+type ImpactValue = Parameters<typeof WebApp.HapticFeedback.impactOccurred>[0];
+type NotificationValue = Parameters<typeof WebApp.HapticFeedback.notificationOccurred>[0];
+
 const Game: FC<GameProps> = ({ id }) => {
   const [link, setLink] = useState<string>("");
   const ref = useRef(null);
@@ -18,31 +26,25 @@ const Game: FC<GameProps> = ({ id }) => {
 
   useEffect( () => {
     const fetchData = async () => {
-      const link = await Service.getLink(id);
-      setLink(link + '?token=' + user?.token + '&fullscreen=' + WebApp.isFullscreen);
+      const response = await Service.getLink(id);
+      setLink(response.link + '?token=' + response.token + '&fullscreen=' + WebApp.isFullscreen);
     };
 
-    if (user?.token)
+    if (user?.id)
       fetchData();
-  }, [id, user?.token]); // Empty dependency array ensures this runs only once on mount
+  }, [id, user?.id]);
 
   useEffect(() => {
     const handler = function (event: MessageEvent) {
       if (event.type !== 'message')
         return;
 
-      const value = event.data.value as string;
-      let call;
-
-      if (event.data.type === 'impactOccurred')
-        call = WebApp.HapticFeedback.impactOccurred;
-      else if (event.data.type === 'notificationOccurred')
-        call = WebApp.HapticFeedback.notificationOccurred;
-
-      if (call)
-        { // @ts-ignore
-          call(value);
-        }
+      const data = event.data as HapticEventData;
+      if (data.type === 'impactOccurred' && data.value) {
+        WebApp.HapticFeedback.impactOccurred(data.value as ImpactValue);
+      } else if (data.type === 'notificationOccurred' && data.value) {
+        WebApp.HapticFeedback.notificationOccurred(data.value as NotificationValue);
+      }
     }
 
     window.addEventListener("message", handler, false)

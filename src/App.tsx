@@ -16,14 +16,9 @@ import PromoView from '@/views/promo'
 import ProfileView from '@/views/profile/'
 import ItemsView from '@/views/items/'
 import GameView from '@/views/game/'
-import {useEffect} from "react";
 
 function AppRoot() {
-  const { checkAuth } = useAuth();
-
-  useEffect(() => {
-    setInterval(checkAuth, 5000);
-  }, [])
+  useAuth();
 
   return (
     <Router>

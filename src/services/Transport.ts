@@ -1,5 +1,7 @@
-import axios, {AxiosInstance} from 'axios';
-import Config from './Config'
+import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
+import Config from './Config';
+
+type UnauthorizedHandler = () => void;
 
 /**
  * Http transport
@@ -7,9 +9,24 @@ import Config from './Config'
  */
 export default class ServiceTransport {
     private axios: AxiosInstance;
+    private static unauthorizedHandler: UnauthorizedHandler | null = null;
 
-    constructor(options?: never) {
+    constructor(options?: AxiosRequestConfig) {
         this.axios = axios.create(options);
+        this.axios.interceptors.response.use(
+            (response) => response,
+            (error) => {
+                if (error?.response?.status === 401 && ServiceTransport.unauthorizedHandler) {
+                    ServiceTransport.unauthorizedHandler();
+                }
+
+                return Promise.reject(error);
+            }
+        );
+    }
+
+    static setUnauthorizedHandler(handler: UnauthorizedHandler | null) {
+        ServiceTransport.unauthorizedHandler = handler;
     }
 
     /**
@@ -21,11 +38,17 @@ export default class ServiceTransport {
      * @param {object} options              request options @default {} @see https://www.npmjs.com/package/axios
      * @return {Promise}                    promise, имеет параметр 'id' для отмены request @see this.cancelRequest()
      */
-    request(url: string, params: object = {}, method: string = 'get', options: object = {}): Promise<any> {
-        const request = {
+    request(
+        url: string,
+        params: object = {},
+        method: string = 'get',
+        options: AxiosRequestConfig = {}
+    ): Promise<any> {
+        const request: AxiosRequestConfig = {
             method,
-            baseURL: Config["data"]["api"]["http"]["baseURL"],
-            url: url, withCredentials: true,
+            baseURL: Config.data.api.http.baseURL,
+            url,
+            withCredentials: true,
             params: {},
             data: {},
             ...options
