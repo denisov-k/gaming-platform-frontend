@@ -9,7 +9,7 @@ import {ShadowContainer} from "@/ui/shadow-container";
 interface FriendRow {
   id: string | number;
   name: string;
-  earnings: string;
+  earnings: number;
 }
 
 export const InviteStats: FC = () => {
@@ -66,7 +66,7 @@ export const InviteStats: FC = () => {
             <div className="row" key={index}>
               <div>{friend.id}</div>
               <div>{friend.name}</div>
-              <div>{friend.earnings}</div>
+              <div>{friend.earnings.toFixed(2)}</div>
             </div>
             )) || <span className="empty">{ t('frens.rewards.empty') }</span>
           }
