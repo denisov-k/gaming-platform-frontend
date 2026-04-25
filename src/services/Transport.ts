@@ -1,5 +1,6 @@
 import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
 import Config from './Config';
+import { ApiError } from './ApiError';
 
 type UnauthorizedHandler = () => void;
 
@@ -20,7 +21,12 @@ export default class ServiceTransport {
                     ServiceTransport.unauthorizedHandler();
                 }
 
-                return Promise.reject(error);
+                const status = error?.response?.status ?? null;
+                const data = error?.response?.data ?? {};
+                const message = data.error || data.message || error.message || 'Request failed';
+                const details = Array.isArray(data.details) ? data.details : [];
+
+                return Promise.reject(new ApiError(message, status, details));
             }
         );
     }

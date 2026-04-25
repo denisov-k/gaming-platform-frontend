@@ -1,44 +1,29 @@
 import {useEffect, useState} from 'react';
 import './index.css';
 
-import ServiceTransport from '@/services/Transport'
+import ItemsService, { ItemDto } from '@/services/Items'
 import {ReactSVG} from "react-svg";
 
 import arrowLeftIcon from "@/assets/images/items/arrow-left.svg";
 import arrowRightIcon from "@/assets/images/items/arrow-right.svg";
 
-interface Item {
-  name: string
-  rarity: string
-  createdAt: string
-}
-
-async function getItems() {
-
-  const transport = new ServiceTransport();
-
-  try {
-    return (await transport.request('/items/list', {}, "get")).data;
-  } catch (error) {
-    console.error('Failed to get history:', error)
-    return [];
-  }
-}
-
 export function Items() {
 
-  const [items, setItems] = useState<Item[]>([]);
+  const [items, setItems] = useState<ItemDto[]>([]);
 
   useEffect(() => {
-    getItems().then((list: Item[]) => {
+    ItemsService.getList().then((list) => {
       setItems(list);
+    }).catch((error) => {
+      console.error('Failed to get items:', error)
+      setItems([]);
     })
   }, []);
 
   return (
     <div className="items">
       <div className="grid">
-       {[...Array(9)].map((_item: Item, index) =>
+       {[...Array(9)].map((_item, index) =>
           (
             <div key={index} className="cell">
               {

@@ -1,6 +1,9 @@
 import { createContext, useContext, useState, useEffect } from 'react'
 import { User } from '@/types'
 import ServiceTransport from '@/services/Transport'
+import AuthService from '@/services/Auth'
+
+export type AuthStatus = 'checking' | 'authenticated' | 'guest'
 
 interface AuthContextType {
   user: User | null
@@ -11,19 +14,21 @@ interface AuthContextType {
   checkAuth: () => Promise<void>
   telegramAuth: (data: string) => Promise<void>
   isLoading: boolean
+  authStatus: AuthStatus
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
-const transport = new ServiceTransport()
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null)
   const [isLoading, setIsLoading] = useState(true)
+  const [authStatus, setAuthStatus] = useState<AuthStatus>('checking')
 
   useEffect(() => {
     ServiceTransport.setUnauthorizedHandler(() => {
       setUser(null)
       setIsLoading(false)
+      setAuthStatus('guest')
     })
 
     return () => {
@@ -38,11 +43,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Used to check the session status with the server
   const checkAuth = async () => {
     try {
-      const response = await transport.request('/auth/identify')
-      setUser(response.data ?? null)
+      const nextUser = await AuthService.identify()
+      setUser(nextUser)
+      setAuthStatus(nextUser ? 'authenticated' : 'guest')
     } catch (error) {
       console.error('Failed to check auth status:', error)
       setUser(null)
+      setAuthStatus('guest')
     } finally {
       setIsLoading(false)
     }
@@ -50,39 +57,43 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   // Used to create a session and store the user data in the context
   const signIn = async (email: string, password: string) => {
-    const response = await transport.request('/auth/sign_in', { email, password },  'post')
-
-    setUser(response.data)
+    const nextUser = await AuthService.signIn({ email, password })
+    setUser(nextUser)
+    setAuthStatus('authenticated')
+    setIsLoading(false)
   }
 
   // Used to sign up a new user, create a session, and store the user data in the context
   const signUp = async (email: string, password: string, name?: string, referrerId?: string, referrerLinkId?: string) => {
-    const response = await transport.request('/auth/sign_up',
-        { email, password, name, referrerId, referrerLinkId }, 'post');
-
-    setUser(response.data)
+    const nextUser = await AuthService.signUp({ email, password, name, referrerId, referrerLinkId })
+    setUser(nextUser)
+    setAuthStatus('authenticated')
+    setIsLoading(false)
   }
 
   // Used to create a session and store the user data in the context
   const telegramAuth = async (data: string) => {
-    const response = await transport.request('/auth/telegram', { tgData: data }, 'post')
-
-    setUser(response.data)
+    const nextUser = await AuthService.telegramAuth({ tgData: data })
+    setUser(nextUser)
+    setAuthStatus('authenticated')
+    setIsLoading(false)
   }
 
   // Used to sign out a user and clear the user data from the context
   const signOut = async () => {
-    await transport.request('/auth/sign_out',{}, 'post')
+    await AuthService.signOut()
     setUser(null)
+    setAuthStatus('guest')
+    setIsLoading(false)
     localStorage.clear();
   }
   
   const passwordReset = async (email: string) => {
-    await transport.request('/auth/reset', { email }, 'post')
+    await AuthService.passwordReset({ email })
   }
 
   return (
-    <AuthContext.Provider value={{ user, signIn, signUp, signOut, passwordReset, telegramAuth, checkAuth, isLoading }}>
+    <AuthContext.Provider value={{ user, signIn, signUp, signOut, passwordReset, telegramAuth, checkAuth, isLoading, authStatus }}>
       {children}
     </AuthContext.Provider>
   )

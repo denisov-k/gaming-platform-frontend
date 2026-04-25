@@ -3,7 +3,7 @@ import {useTranslation} from "react-i18next";
 import { ReactSVG } from 'react-svg';
 
 import Config from "@/services/Config.ts";
-import ServiceTransport from "@/services/Transport.ts";
+import { getLinks, LinkType, ReferralLinkRow } from "@/services/Refs.ts";
 
 import copyIcon from '@/assets/images/referrals/copy.svg';
 import shareIcon from '@/assets/images/referrals/share.svg';
@@ -15,31 +15,12 @@ type LinksProps = {
   isSuperAgent: boolean;
 }
 
-interface LinkType {
-  id: string;
-  rakeback: number;
-  commission: number;
-  reusable: boolean;
-  created_at: string;
-}
-
-async function getLinks(isSuperAgent: boolean) {
-  const transport = new ServiceTransport();
-
-  try {
-    return (await transport.request('/refs/links', { type: isSuperAgent ? 'agent' : 'player' }, "get")).data;
-  } catch (error) {
-    console.error('Failed to get history:', error)
-    return [];
-  }
-}
-
 export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
   const { t } = useTranslation();
 
   const baseUrl = Config.data?.api.telegram.twaURL;
 
-  const [linksList, setLinksList] = useState<LinkType[]>([]);
+  const [linksList, setLinksList] = useState<ReferralLinkRow[]>([]);
   const [urlsList, setUrlsList] = useState<string[]>([]);
 
   const handleCopy = (url: string) => {
@@ -64,13 +45,17 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
   };
 
   useEffect(() => {
-    getLinks(isSuperAgent).then((list: []) => {
+    getLinks(isSuperAgent ? LinkType.Agent : LinkType.Player).then((list) => {
       setLinksList(list);
 
-      const urlsList = list.map((link: LinkType) => createUrl(link.id));
+      const urlsList = list.map((link) => createUrl(link.id));
       setUrlsList(urlsList);
+    }).catch((error) => {
+      console.error('Failed to load referral links:', error);
+      setLinksList([]);
+      setUrlsList([]);
     })
-  }, []);
+  }, [isSuperAgent]);
 
   return (
     <div className="links-table">
@@ -82,7 +67,7 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
         <div className="actions"></div>
       </div>
       {
-        linksList.length && linksList.map((link: LinkType, index: number) => (
+        linksList.length && linksList.map((link, index: number) => (
           <div className="row" key={index}>
             <div>
               { (new Date(link.created_at)).toLocaleString() }

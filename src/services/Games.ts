@@ -2,16 +2,22 @@ import ServiceTransport from './Transport';
 
 const transport = new ServiceTransport();
 
+export interface GameDto {
+  id: number;
+  name: string;
+  description: string;
+  preview: string;
+}
+
 export interface GameLinkResponse {
   link: string;
   token: string;
 }
 
-const getList = async () =>
-  await transport.request('/games/list')
-    .then(res => res.data);
+const getList = async (): Promise<GameDto[]> =>
+  transport.request('/games/list').then(res => res.data);
 
-const getLink = (id: number) =>
+const getLink = (id: number): Promise<GameLinkResponse> =>
   transport.request('/games/link', { id }, 'get')
     .then(res => res.data as GameLinkResponse);
 

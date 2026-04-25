@@ -4,7 +4,7 @@ import './index.css';
 import {THEME, TonConnectUI, ConnectedWallet } from "@tonconnect/ui";
 import { useAuth } from "@/hooks/use-auth";
 
-import ServiceTransport from '@/services/Transport'
+import TransactionsService from '@/services/Transactions'
 import {ReactSVG} from "react-svg";
 
 import TonIcon from "@/assets/images/wallet/ton.svg";
@@ -84,10 +84,8 @@ export function DepositForm() {
   }, []);
 
   useEffect(() => {
-    const transport = new ServiceTransport();
-
-    transport.request('/transactions/deposit', {}, "post").then(response => {
-      setDepositWallet(response.data.wallet);
+    TransactionsService.getDepositWallet().then((response) => {
+      setDepositWallet(response.wallet);
     }).catch(error => {
       console.error('Failed to get wallet for deposit:', error)
     })
@@ -105,10 +103,8 @@ export function DepositForm() {
       if (!status?.account)
         return;
 
-      const transport = new ServiceTransport();
-
       try {
-        await transport.request('/transactions/connect_wallet', status.account, "post")
+        await TransactionsService.connectWallet(status.account)
       } catch (error) {
         console.error('Failed to connect wallet:', error);
         await connect.connector.disconnect();

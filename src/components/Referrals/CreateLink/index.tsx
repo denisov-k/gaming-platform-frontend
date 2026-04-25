@@ -3,29 +3,11 @@ import { RadioButton } from '@//ui/radiobutton/';
 
 import './index.css';
 import {useTranslation} from "react-i18next";
-import ServiceTransport from "@/services/Transport.ts";
+import { createLink, LinkType } from "@/services/Refs.ts";
 
 interface IInviteRakeback {
   isAgent?: boolean;
   onCreated?: () => void;
-}
-
-async function createLink(reusable: boolean, value: number, type: string) {
-  const transport = new ServiceTransport();
-
-  const params = {
-    type,
-    reusable,
-    commission: type === 'agent' ? value : null,
-    rakeback: type === 'player' ? value : null,
-  }
-
-  try {
-    return (await transport.request('/refs/create', params, "post")).data;
-  } catch (error) {
-    console.error('Failed to create link:', error)
-    return [];
-  }
 }
 
 export const CreateLink: FC<IInviteRakeback> = ({ isAgent = false, onCreated }) => {
@@ -42,7 +24,12 @@ export const CreateLink: FC<IInviteRakeback> = ({ isAgent = false, onCreated }) 
 
   const handleCreate = async () => {
     try {
-      await createLink(isReusable, isAgent ? agentCommission : rakeback, isAgent ? 'agent' : 'player');
+      await createLink({
+        reusable: isReusable,
+        commission: isAgent ? agentCommission : 0,
+        rakeback: isAgent ? 0 : rakeback,
+        type: isAgent ? LinkType.Agent : LinkType.Player,
+      });
       onCreated?.();
     } catch (e) {
       console.error('create link error', e);

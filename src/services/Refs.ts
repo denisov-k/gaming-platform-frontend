@@ -1,9 +1,27 @@
 import ServiceTransport from './Transport';
-import type { AxiosResponse } from 'axios';
 
 export type CollectResponse = Record<string, unknown>;
-export type ReferralsResponse = Record<string, unknown>;
-export type LinksResponse = Record<string, unknown>;
+export interface ReferralRow {
+  id: string | number;
+  name: string;
+  role: number;
+  rakeback: number;
+  agency: number;
+  earnings: string;
+}
+export interface ReferralLinkRow {
+  id: string;
+  rakeback: number;
+  commission: number;
+  type: string;
+  reusable: boolean;
+  activations: number;
+  created_at: string;
+}
+export interface ReferralStatsResponse {
+  uncollectedTotal?: number;
+  lastCollection?: string;
+}
 export enum LinkType {
   Agent = 'agent',
   Player = 'player',
@@ -16,7 +34,7 @@ export interface CreateLinkPayload {
 }
 export type CreateLinkResponse = Record<string, unknown>;
 const transport = new ServiceTransport();
-async function callApi<T>(label: string, fn: () => Promise<AxiosResponse<T> | T>): Promise<AxiosResponse<T> | T> {
+async function callApi<T>(label: string, fn: () => Promise<T>): Promise<T> {
   try {
     const res = await fn();
     console.log(`${label} response:`, res);
@@ -26,7 +44,7 @@ async function callApi<T>(label: string, fn: () => Promise<AxiosResponse<T> | T>
     throw err;
   }
 }
-export const collect = () => callApi<CollectResponse>('POST /refs/collect', () => transport.request('/refs/collect', {}, 'post'));
+export const collect = () => callApi<CollectResponse>('POST /refs/collect', () => transport.request('/refs/collect', {}, 'post').then((res) => res.data));
 export interface GetReferralsParams {
   from?: string;
   to?: string;
@@ -40,11 +58,11 @@ export const getReferrals = (params?: GetReferralsParams) => {
         .join('&')
     : '';
   const url = `/refs/referrals${qs ? `?${qs}` : ''}`;
-  return callApi<ReferralsResponse>('GET /refs/referrals', () => transport.request(url));
+  return callApi<ReferralRow[]>('GET /refs/referrals', () => transport.request(url).then((res) => res.data));
 };
-export const getReferralsInfo = () => callApi<ReferralsResponse>('GET /refs/info', () => transport.request('/refs/stats'));
+export const getReferralsInfo = () => callApi<ReferralStatsResponse>('GET /refs/info', () => transport.request('/refs/stats').then((res) => res.data));
 export const getLinks = (type?: LinkType) =>
-  callApi<LinksResponse>(`GET /refs/links${type ? `?type=${type}` : ''}`, () => transport.request(`/refs/links${type ? `?type=${type}` : ''}`));
-export const createLink = (payload: CreateLinkPayload) => callApi<CreateLinkResponse>('POST /refs/create', () => transport.request('/refs/create', payload, 'post'));
+  callApi<ReferralLinkRow[]>(`GET /refs/links${type ? `?type=${type}` : ''}`, () => transport.request(`/refs/links${type ? `?type=${type}` : ''}`).then((res) => res.data));
+export const createLink = (payload: CreateLinkPayload) => callApi<CreateLinkResponse>('POST /refs/create', () => transport.request('/refs/create', payload, 'post').then((res) => res.data));
 const refsApi = { collect, getReferrals, getLinks, createLink, getReferralsInfo };
 export default refsApi;

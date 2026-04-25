@@ -3,30 +3,8 @@ import {FC, useMemo, useState, useEffect} from 'react';
 import './index.css';
 
 import {useTranslation} from "react-i18next";
-import ServiceTransport from "@/services/Transport.ts";
+import { collect, getReferrals, getReferralsInfo, ReferralRow } from "@/services/Refs.ts";
 import {ShadowContainer} from "@/ui/shadow-container";
-
-async function getFriends() {
-  const transport = new ServiceTransport();
-
-  try {
-    return (await transport.request('/refs/referrals', {}, "get")).data;
-  } catch (error) {
-    console.error('Failed to get history:', error)
-    return [];
-  }
-}
-
-async function collectProfit() {
-  const transport = new ServiceTransport();
-
-  try {
-    return (await transport.request('/refs/collect', {}, "post")).data;
-  } catch (error) {
-    console.error('Failed to get history:', error)
-    return [];
-  }
-}
 
 interface FriendRow {
   id: string | number;
@@ -37,21 +15,39 @@ interface FriendRow {
 export const InviteStats: FC = () => {
   const { t } = useTranslation();
 
-  const uncollectedTotal = 0;
-  const lastCollection = '-';
+  const [uncollectedTotal, setUncollectedTotal] = useState(0);
+  const [lastCollection, setLastCollection] = useState('-');
 
   const date = useMemo(() => new Date().toLocaleTimeString(), []);
 
   const [friendsList, setFriendsList] = useState<FriendRow[]>([]);
 
   useEffect(() => {
-    getFriends().then((list: FriendRow[]) => {
-      setFriendsList(list);
+    getReferrals().then((list: ReferralRow[]) => {
+      setFriendsList(list.map((friend) => ({
+        id: friend.id,
+        name: friend.name,
+        earnings: friend.earnings,
+      })));
+    }).catch((error) => {
+      console.error('Failed to load referrals:', error);
+      setFriendsList([]);
+    })
+  }, []);
+
+  useEffect(() => {
+    getReferralsInfo().then((stats) => {
+      setUncollectedTotal(Number(stats.uncollectedTotal || 0));
+      setLastCollection(stats.lastCollection || '-');
+    }).catch((error) => {
+      console.error('Failed to load referral stats:', error);
+      setUncollectedTotal(0);
+      setLastCollection('-');
     })
   }, []);
 
   const handleCollect = async () => {
-    await collectProfit();
+    await collect();
   }
 
   // const [isLoading, setLoadingTable] = useState(false);

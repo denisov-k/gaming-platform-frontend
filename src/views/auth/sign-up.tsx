@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useAuth } from '@/hooks/use-auth'
 
 import { z, ZodError } from 'zod'
+import { isApiError } from '@/services/ApiError'
 import './index.css';
 import {ReactSVG} from "react-svg";
 
@@ -64,6 +65,8 @@ export default function SignUp() {
           }
         })
         setErrors(formattedErrors)
+      } else if (isApiError(error)) {
+        setErrors({ submit: error.message })
       } else {
         setErrors({ submit: 'Failed to create account. Please try again.' })
       }

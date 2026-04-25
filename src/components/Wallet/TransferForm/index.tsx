@@ -2,16 +2,14 @@ import { useState } from 'react';
 import { useAuth } from "@/hooks/use-auth"
 import './index.css';
 
-import ServiceTransport from '@/services/Transport'
+import TransactionsService from '@/services/Transactions'
 import {useTranslation} from "react-i18next";
 import {ShadowContainer} from "@/ui/shadow-container";
 
 async function onTransferClick(transferValue: number, target: number) {
-  const transport = new ServiceTransport();
-
   try {
-    const response = await transport.request('/transactions/transfer', { value: transferValue, target }, "post")
-    console.log(response.data)
+    const response = await TransactionsService.transfer(transferValue, target)
+    console.log(response)
   } catch (error) {
     console.error('Failed to check auth status:', error)
   }

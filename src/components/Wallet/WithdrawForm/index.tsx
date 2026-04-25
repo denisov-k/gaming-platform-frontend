@@ -2,18 +2,16 @@ import { useState } from 'react';
 import { useAuth } from "@/hooks/use-auth"
 import './index.css';
 
-import ServiceTransport from '@/services/Transport'
+import TransactionsService from '@/services/Transactions'
 import {useTranslation} from "react-i18next";
 import {ShadowContainer} from "@/ui/shadow-container";
 import {ReactSVG} from "react-svg";
 import TonIcon from "@/assets/images/wallet/ton.svg";
 
 async function onWithdrawClick(withdrawValue: number) {
-  const transport = new ServiceTransport();
-
   try {
-    const response = await transport.request('/transactions/withdraw', { value: withdrawValue },  "post")
-    console.log(response.data)
+    const response = await TransactionsService.withdraw(withdrawValue)
+    console.log(response)
   } catch (error) {
     console.error('Failed to withdraw:', error)
   }

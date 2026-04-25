@@ -7,6 +7,7 @@ import Logo from '@/assets/images/logo.svg';
 
 import { useAuth } from '@/hooks/use-auth'
 import { z, ZodError } from 'zod'
+import { isApiError } from '@/services/ApiError'
 import './index.css';
 
 const signInSchema = z.object({
@@ -53,8 +54,10 @@ export default function Reset() {
           }
         })
         setErrors(formattedErrors)
+      } else if (isApiError(error)) {
+        setErrors({ submit: error.message })
       } else {
-        setErrors({ submit: 'Failed to sign in. Please try again.' })
+        setErrors({ submit: 'Failed to reset password. Please try again.' })
       }
     } finally {
       setIsSubmitting(false)
