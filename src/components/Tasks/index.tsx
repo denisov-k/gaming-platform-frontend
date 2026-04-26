@@ -11,6 +11,7 @@ import youtubeIcon from '@/assets/images/tasks/youtube.svg';
 import doneIcon from '@/assets/images/tasks/done.svg';
 import type { TaskDto } from '@/services/Tasks.ts';
 import { getTelegramWebApp } from '@/utils/telegram';
+import { appEmptyStateClass } from '@/ui/app-styles';
 // import coinIcon from '@/assets/images/tasks/coin.svg';
 // import coinIcon from '@/assets/images/wallet/dollar.svg';
 
@@ -67,6 +68,7 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
 
   return (
     <div id="tasks-list" className="flex flex-col gap-3">
+      {!tasksList.length ? <div className={appEmptyStateClass}>No promo tasks available right now.</div> : null}
       {tasksList.map((task, index) => (
         <div className="flex items-center gap-3 rounded-3xl bg-[#082032] p-4 text-white" key={task.id}>
           <ReactSVG src={icons[task.type]} className="h-12 w-12 shrink-0" />

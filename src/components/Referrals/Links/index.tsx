@@ -8,6 +8,15 @@ import { getTelegramWebApp } from "@/utils/telegram";
 
 import copyIcon from '@/assets/images/referrals/copy.svg';
 import shareIcon from '@/assets/images/referrals/share.svg';
+import {
+  appEmptyStateClass,
+  appMutedPanelClass,
+  appStatusSuccessClass,
+  appStatusWarningClass,
+  appTableHeaderClass,
+  appTableRowClass,
+  appTitleClass,
+} from "@/ui/app-styles";
 
 
 type LinksProps = {
@@ -56,7 +65,10 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
 
   return (
     <div className="flex flex-col gap-3 text-sm text-white">
-      <div className="hidden grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] gap-3 rounded-2xl bg-[#06243a] px-4 py-3 font-medium text-[#9cc8de] md:grid">
+      <div className={appMutedPanelClass}>
+        <span className={appTitleClass}>Generated links</span>
+      </div>
+      <div className={`${appTableHeaderClass} hidden md:grid md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto]`}>
         <div>{ t('frens.links.created_at') }</div>
         { !isSuperAgent ? <div>{ t('frens.links.rakeback') }</div> : null }
         { isSuperAgent ? <div>{ t('frens.links.commission') }</div> : null }
@@ -65,7 +77,7 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
       </div>
       {
         (linksList.length > 0 ? linksList.map((link, index: number) => (
-          <div className="grid gap-3 rounded-2xl bg-[#082032] p-4 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] md:items-center" key={index}>
+          <div className={`${appTableRowClass} grid gap-3 p-4 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] md:items-center`} key={index}>
             <div className="space-y-1">
               <div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.links.created_at') }</div>
               <div>{ (new Date(link.created_at)).toLocaleString() }</div>
@@ -82,9 +94,9 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
               </button>
             </div>
           </div>
-        )) : <span className="rounded-2xl bg-[#082032] px-4 py-6 text-center text-[#9cc8de]">{ t('frens.links.empty') }</span>)
+        )) : <span className={appEmptyStateClass}>{ t('frens.links.empty') }</span>)
       }
-      {message ? <span className="rounded-2xl bg-[#082032] px-4 py-3 text-center text-[#ffd166]">{message}</span> : null}
+      {message ? <span className={message.includes('Failed') ? appStatusWarningClass : appStatusSuccessClass}>{message}</span> : null}
     </div>
   );
 };

@@ -9,9 +9,11 @@ import { isApiError } from '@/services/ApiError';
 import {
   appInputClassName,
   appInputWithIconClass,
-  appMessageTextClass,
+  appMutedPanelClass,
   appOutlineButtonClassName,
   appSectionClass,
+  appStatusSuccessClass,
+  appStatusWarningClass,
   appTitleClass,
 } from "@/ui/app-styles";
 
@@ -39,11 +41,14 @@ export function WithdrawForm() {
   };
 
   return (
-    <ShadowContainer>
+    <ShadowContainer className="mx-auto">
       <div id="withdraw-form" className={appSectionClass}>
         <div className="flex flex-col items-center gap-2">
           <ReactSVG src={TonIcon} className="my-1" />
           <span className={`${appTitleClass} flex py-1`}>TON withdrawal</span>
+        </div>
+        <div className={appMutedPanelClass}>
+          <span className="text-sm leading-6 text-[#d8eff9]">Submit a payout request with your TON address. The request will go through moderation before processing.</span>
         </div>
         <input
           className={appInputClassName()}
@@ -66,7 +71,7 @@ export function WithdrawForm() {
         >
           {isSubmitting ? 'Processing...' : 'Request withdrawal'}
         </button>
-        {message ? <span className={appMessageTextClass}>{message}</span> : null}
+        {message ? <span className={message.includes('moderation') ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
       </div>
     </ShadowContainer>
   );

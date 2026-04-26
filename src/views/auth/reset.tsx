@@ -15,6 +15,7 @@ import {
   appFormCardClass,
   appInputClassName,
   appLinkRowClass,
+  appMutedPanelClass,
   appPrimaryButtonClassName,
   appSuccessTextClass,
   appTitleClass,
@@ -86,10 +87,15 @@ export default function Reset() {
   }
 
   return (
-    <div id="sign-in" className={`${appContentWidthClass} flex min-h-full flex-col items-center justify-center gap-6 px-4 py-8 text-white`}>
-      <div className="flex items-center gap-4">
-        <ReactSVG src={Logo} className="h-10 w-auto"></ReactSVG>
-        <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
+    <div id="sign-in" className={`${appContentWidthClass} flex min-h-full flex-col items-center justify-center gap-5 px-4 py-8 text-white`}>
+      <div className="flex w-full flex-col items-center gap-3 text-center">
+        <div className="flex items-center gap-4">
+          <ReactSVG src={Logo} className="h-10 w-auto"></ReactSVG>
+          <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
+        </div>
+        <div className={appMutedPanelClass}>
+          <p className="text-sm leading-6 text-[#d8eff9]">Enter your email and we will show the next recovery step available for this account.</p>
+        </div>
       </div>
       <form className={appFormCardClass} onSubmit={(e) => {
         e.preventDefault()

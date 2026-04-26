@@ -12,6 +12,8 @@ import {
   appFieldGroupClass,
   appFormCardClass,
   appInputClassName,
+  appLinkRowClass,
+  appMutedPanelClass,
   appPrimaryButtonClassName,
   appTitleClass,
 } from '@/ui/app-styles'
@@ -91,10 +93,15 @@ export default function SignUp() {
   }
 
   return (
-    <div id="sign-in" className={`${appContentWidthClass} flex min-h-full flex-col items-center justify-center gap-6 px-4 py-8 text-white`}>
-      <div className="flex items-center gap-4">
-        <ReactSVG src={Logo} className="h-10 w-auto"></ReactSVG>
-        <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
+    <div id="sign-in" className={`${appContentWidthClass} flex min-h-full flex-col items-center justify-center gap-5 px-4 py-8 text-white`}>
+      <div className="flex w-full flex-col items-center gap-3 text-center">
+        <div className="flex items-center gap-4">
+          <ReactSVG src={Logo} className="h-10 w-auto"></ReactSVG>
+          <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
+        </div>
+        <div className={appMutedPanelClass}>
+          <p className="text-sm leading-6 text-[#d8eff9]">Create an account to save progress, receive referral rewards and use balance top-ups inside the app.</p>
+        </div>
       </div>
       <form className={appFormCardClass} onSubmit={(e) => {
         e.preventDefault()
@@ -147,7 +154,8 @@ export default function SignUp() {
         >
           {isSubmitting ? 'Creating...' : 'Create'}
         </button>
-        <div className="flex items-center justify-end text-sm text-[#9cc8de]">
+        <div className={appLinkRowClass}>
+          <span className="text-[#9cc8de]">Already have an account?</span>
           <Link
             to="/signin"
             className="transition hover:text-white"

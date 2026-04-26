@@ -5,6 +5,7 @@ import { CreateLink } from '../CreateLink';
 import {useTranslation} from "react-i18next";
 import {ShadowContainer} from "@/ui/shadow-container";
 import {Links} from "@/components/Referrals/Links";
+import { appMutedPanelClass, appSectionClass, appTitleClass } from "@/ui/app-styles";
 
 type InviteAgentsType = object
 
@@ -14,8 +15,11 @@ export const InvitePlayers: FC<InviteAgentsType> = () => {
   return (
     <>
       <ShadowContainer>
-        <div id="invite-players" className="flex flex-col gap-4 text-white">
-          <p className="text-sm leading-6 text-[#d8eff9]">{ t('frens.invite_players.description') }</p>
+        <div id="invite-players" className={appSectionClass}>
+          <span className={appTitleClass}>{ t('frens.navigation.invite_players') }</span>
+          <div className={appMutedPanelClass}>
+            <p className="text-sm leading-6 text-[#d8eff9]">{ t('frens.invite_players.description') }</p>
+          </div>
 
           <CreateLink isAgent={false}></CreateLink>
         </div>

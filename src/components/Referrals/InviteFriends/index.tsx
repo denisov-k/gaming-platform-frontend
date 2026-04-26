@@ -10,6 +10,16 @@ import Config from "@/services/Config.ts";
 import { getTelegramWebApp } from "@/utils/telegram";
 
 import {ShadowContainer} from "@/ui/shadow-container";
+import {
+  appFieldLabelClass,
+  appInputClassName,
+  appMutedPanelClass,
+  appPrimaryButtonClassName,
+  appSectionClass,
+  appStatusInfoClass,
+  appStatusSuccessClass,
+  appTitleClass,
+} from "@/ui/app-styles";
 
 interface InviteClipboardProps {
   id?: number;
@@ -37,21 +47,29 @@ export const InviteFriends: FC<InviteClipboardProps> = () => {
 
   return (
     <ShadowContainer>
-      <div id="invite-friends" className="flex flex-col gap-4 text-white">
-        <p className="text-sm leading-6 text-[#d8eff9]">{ t('frens.invite_friends.description') }</p>
+      <div id="invite-friends" className={appSectionClass}>
+        <span className={appTitleClass}>{ t('frens.navigation.invite_friends') }</span>
+        <div className={appMutedPanelClass}>
+          <p className="text-sm leading-6 text-[#d8eff9]">{ t('frens.invite_friends.description') }</p>
+        </div>
         <div onClick={handleCopy}>
-          <input className="w-full rounded-2xl border border-[#1f536f] bg-[#071d2f] px-4 py-3 text-sm text-white outline-none" readOnly value={referralUrl} />
+          <div className="mb-2">
+            <span className={appFieldLabelClass}>Referral link</span>
+          </div>
+          <input className={appInputClassName()} readOnly value={referralUrl} />
         </div>
         <div className="grid gap-3 md:grid-cols-2">
-          <button onClick={handleShare} className='flex items-center justify-center gap-2 rounded-2xl bg-[#24a1de] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#36ade6]' type="button">
+          <button onClick={handleShare} className={`${appPrimaryButtonClassName('bg-[#24a1de] hover:bg-[#36ade6]')} flex items-center justify-center gap-2`} type="button">
             <ReactSVG src={telegramIcon} className="h-5 w-5" />
             <span>{ t('frens.invite_friends.share') }</span>
           </button>
-          <button onClick={handleCopy} className='flex items-center justify-center gap-2 rounded-2xl bg-[#3b92bb] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#4ea5cd]' type="button">
+          <button onClick={handleCopy} className={`${appPrimaryButtonClassName()} flex items-center justify-center gap-2`} type="button">
             <ReactSVG src={copyIcon} className="h-5 w-5" />
             <span>{ copied ? t('frens.invite_friends.copied') : t('frens.invite_friends.copy') }</span>
           </button>
         </div>
+        {copied ? <span className={appStatusSuccessClass}>{t('frens.invite_friends.copied')}</span> : null}
+        {!telegramWebApp ? <span className={appStatusInfoClass}>Telegram sharing is available only inside the Mini App.</span> : null}
       </div>
     </ShadowContainer>
   );

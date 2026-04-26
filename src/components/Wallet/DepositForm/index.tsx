@@ -11,14 +11,20 @@ import { useAuth } from "@/hooks/use-auth";
 import { getTelegramWebApp } from "@/utils/telegram";
 import { isApiError } from "@/services/ApiError";
 import {
+  appAltSegmentButtonClassName,
   appFieldGroupClass,
   appFieldLabelClass,
   appHintTextClass,
   appInfoTextClass,
   appInputClassName,
   appInputReadonlyClass,
+  appMutedPanelClass,
   appPrimaryButtonClassName,
+  appSegmentButtonClassName,
+  appSegmentedClass,
   appSectionClass,
+  appStatusSuccessClass,
+  appStatusWarningClass,
   appTitleClass,
 } from "@/ui/app-styles";
 
@@ -239,16 +245,16 @@ export function DepositForm() {
   };
 
   return (
-    <ShadowContainer>
+    <ShadowContainer className="mx-auto">
       <div id="deposit-form" className={appSectionClass}>
         <div className="flex items-center gap-3">
           <ReactSVG src={TonIcon} className="h-8 w-8 shrink-0" />
           <span className={appTitleClass}>Top up balance</span>
         </div>
-        <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#06243a] p-1">
-          <button className={`min-h-[48px] rounded-[18px] px-3 py-2 text-sm font-semibold transition-colors ${method === 'stars' ? 'bg-[#3b92bb] text-white' : 'text-[#9cc8de] hover:bg-[#0d3553]'}`} type="button" onClick={() => setMethod('stars')}>Stars</button>
-          <button className={`min-h-[48px] rounded-[18px] px-3 py-2 text-sm font-semibold transition-colors ${method === 'wallet' ? 'bg-[#3b92bb] text-white' : 'text-[#9cc8de] hover:bg-[#0d3553]'}`} type="button" onClick={() => setMethod('wallet')}>Wallet</button>
-          <button className={`min-h-[48px] rounded-[18px] px-3 py-2 text-sm font-semibold transition-colors ${method === 'cryptobot' ? 'bg-[#3b92bb] text-white' : 'text-[#9cc8de] hover:bg-[#0d3553]'}`} type="button" onClick={() => setMethod('cryptobot')}>Crypto Bot</button>
+        <div className={`${appSegmentedClass} grid-cols-3`}>
+          <button className={appSegmentButtonClassName(method === 'stars')} type="button" onClick={() => setMethod('stars')}>Stars</button>
+          <button className={appSegmentButtonClassName(method === 'wallet')} type="button" onClick={() => setMethod('wallet')}>Wallet</button>
+          <button className={appSegmentButtonClassName(method === 'cryptobot')} type="button" onClick={() => setMethod('cryptobot')}>Crypto Bot</button>
         </div>
         <div className="flex flex-col gap-4">
           {method === 'cryptobot' ? (
@@ -256,7 +262,7 @@ export function DepositForm() {
               {cryptoAssets.map((asset) => (
                 <button
                   key={asset}
-                  className={`min-h-[48px] rounded-[18px] px-3 py-2 text-sm font-semibold transition-colors ${cryptoAsset === asset ? 'bg-[#ffd166] text-[#082032]' : 'bg-[#0d3553] text-[#d8eff9] hover:bg-[#13466c]'}`}
+                  className={appAltSegmentButtonClassName(cryptoAsset === asset)}
                   type="button"
                   onClick={() => setCryptoAsset(asset)}
                 >
@@ -298,28 +304,30 @@ export function DepositForm() {
             {isSubmitting ? 'Processing...' : t('wallet.deposit.deposit')}
           </button>
         </div>
-        <span className={appInfoTextClass}>
-          {method === 'stars' && canUseInvoice
-            ? 'Pay with Telegram Stars and top up your internal balance 1:1.'
-            : null}
-          {method === 'stars' && !canUseInvoice
-            ? 'Open this screen inside Telegram to pay with Stars.'
-            : null}
-          {method === 'wallet'
-            ? canUseTonWallet
-              ? `Connected wallet: ${shortenAddress(tonAddress || user?.wallet?.address || '')}`
-              : 'Connect a TON wallet and send a transfer to the platform treasury.'
-            : null}
-          {method === 'cryptobot'
-            ? 'Enter the balance amount once, then pay the converted amount in Crypto Bot.'
-            : null}
-        </span>
+        <div className={appMutedPanelClass}>
+          <span className={appInfoTextClass}>
+            {method === 'stars' && canUseInvoice
+              ? 'Pay with Telegram Stars and top up your internal balance 1:1.'
+              : null}
+            {method === 'stars' && !canUseInvoice
+              ? 'Open this screen inside Telegram to pay with Stars.'
+              : null}
+            {method === 'wallet'
+              ? canUseTonWallet
+                ? `Connected wallet: ${shortenAddress(tonAddress || user?.wallet?.address || '')}`
+                : 'Connect a TON wallet and send a transfer to the platform treasury.'
+              : null}
+            {method === 'cryptobot'
+              ? 'Enter the balance amount once, then pay the converted amount in Crypto Bot.'
+              : null}
+          </span>
+        </div>
         <span className={appHintTextClass}>
           {method === 'stars'
             ? 'Stars invoices use whole XTR values.'
             : 'The preview field shows how much will be charged in the selected payment method.'}
         </span>
-        {message ? <span className="text-sm leading-6 text-[#ffd166]">{message}</span> : null}
+        {message ? <span className={method === 'stars' ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
       </div>
     </ShadowContainer>
   );

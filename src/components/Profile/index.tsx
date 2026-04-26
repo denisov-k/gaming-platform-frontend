@@ -4,6 +4,23 @@ import { useAuth } from '@/hooks/use-auth';
 
 import LanguageSwitcher from "./LanguageSwitcher";
 import {useTranslation} from "react-i18next";
+import {
+  appFieldLabelClass,
+  appInputClassName,
+  appMutedPanelClass,
+  appOutlineButtonClassName,
+  appSectionClass,
+  appTitleClass,
+} from "@/ui/app-styles";
+
+function ProfileRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex w-full items-center justify-between gap-3">
+      <label className={appFieldLabelClass}>{label}</label>
+      <input className={appInputClassName("w-[190px] text-sm text-[#b6b6b6]")} defaultValue={value} readOnly />
+    </div>
+  );
+}
 
 export default function Profile() {
   const { t } = useTranslation();
@@ -21,29 +38,21 @@ export default function Profile() {
   };
 
   return (
-    <div id='profile' className="mx-1 my-2 flex w-full flex-col items-center justify-center rounded-lg bg-black/40 p-5">
-      <div className='flex w-full max-w-[320px] flex-col items-end gap-1'>
-        <div className="flex w-full items-center justify-between gap-3">
-          <label className="text-[13px] text-white">{ t('profile.id') }</label>
-          <input className="w-[175px] rounded-md bg-white/10 px-2 py-1 text-[13px] text-[#b6b6b6]" defaultValue={user?.id} readOnly/>
-        </div>
-        <div className="flex w-full items-center justify-between gap-3">
-          <label className="text-[13px] text-white">{ t('profile.role') }</label>
-          <input className="w-[175px] rounded-md bg-white/10 px-2 py-1 text-[13px] text-[#b6b6b6]" defaultValue={user?.role} readOnly/>
-        </div>
-        <div className="flex w-full items-center justify-between gap-3">
-          <label className="text-[13px] text-white">Email</label>
-          <input className="w-[175px] rounded-md bg-white/10 px-2 py-1 text-[13px] text-[#b6b6b6]" defaultValue={user?.email || '-'} readOnly/>
-        </div>
-        <div className="flex w-full items-center justify-between gap-3">
-          <label className="text-[13px] text-white">Balance</label>
-          <input className="w-[175px] rounded-md bg-white/10 px-2 py-1 text-[13px] text-[#b6b6b6]" defaultValue={typeof user?.balance === 'number' ? user.balance.toFixed(2) : '0.00'} readOnly/>
-        </div>
+    <div id='profile' className={appSectionClass}>
+      <span className={appTitleClass}>Profile</span>
+      <div className={appMutedPanelClass}>
+        <p className="text-sm leading-6 text-[#d8eff9]">Review your account details, current balance and change the interface language.</p>
+      </div>
+      <div className='flex w-full flex-col gap-3'>
+        <ProfileRow label={t('profile.id')} value={String(user?.id ?? '-')} />
+        <ProfileRow label={t('profile.role')} value={String(user?.role ?? '-')} />
+        <ProfileRow label="Email" value={user?.email || '-'} />
+        <ProfileRow label="Balance" value={typeof user?.balance === 'number' ? user.balance.toFixed(2) : '0.00'} />
         <LanguageSwitcher></LanguageSwitcher>
       </div>
-      <div className='mt-2 flex cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-[#3b92bb] px-5 py-[5px] text-[9px] font-extrabold text-[#3b92bb]' onClick={() => void handleSignOut()}>
+      <button className={appOutlineButtonClassName("mt-2")} type="button" onClick={() => void handleSignOut()}>
         { isSigningOut ? 'Signing out...' : t('profile.sign_out') }
-      </div>
+      </button>
     </div>
   );
 }

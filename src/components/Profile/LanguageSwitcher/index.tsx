@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import {ChangeEvent, ChangeEventHandler} from "react";
+import { appFieldLabelClass, appInputClassName } from "@/ui/app-styles";
 
 const LanguageSwitcher = () => {
   const { t, i18n } = useTranslation();
@@ -16,11 +17,11 @@ const LanguageSwitcher = () => {
 
   return (
     <div className="flex w-full items-center justify-between gap-3">
-      <label className="flex items-center text-[13px] text-white">{ t('profile.language') }</label>
+      <label className={`${appFieldLabelClass} flex items-center`}>{ t('profile.language') }</label>
       <select
         onChange={changeLanguage}
         defaultValue={currentLanguage}
-        className="w-[175px] rounded-md px-2 py-1 text-[13px] text-black"
+        className={appInputClassName("w-[190px] text-sm")}
       >
         {
           loadedLanguages.map((lang, index) => (

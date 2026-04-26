@@ -9,8 +9,11 @@ import {
   appInputClassName,
   appInputWithIconClass,
   appMessageTextClass,
+  appMutedPanelClass,
   appOutlineButtonClassName,
   appSectionClass,
+  appStatusSuccessClass,
+  appStatusWarningClass,
   appTitleClass,
 } from "@/ui/app-styles";
 
@@ -43,6 +46,9 @@ export function TransferForm() {
     <ShadowContainer>
       <div id="transfer-form" className={appSectionClass}>
         <span className={appTitleClass}>Transfer balance</span>
+        <div className={appMutedPanelClass}>
+          <span className={appMessageTextClass}>Move balance directly to another user by ID.</span>
+        </div>
         <input
           className={appInputClassName()}
           type="number"
@@ -63,7 +69,7 @@ export function TransferForm() {
         >
           { isSubmitting ? 'Processing...' : t('wallet.transfer.transfer') }
         </button>
-        {message ? <span className={appMessageTextClass}>{message}</span> : null}
+        {message ? <span className={message.includes('successfully') ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
       </div>
     </ShadowContainer>
   );

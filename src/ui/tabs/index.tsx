@@ -1,6 +1,7 @@
 import { FC, ReactNode, useState } from 'react';
 import {ReactSVG} from "react-svg";
 import { cn } from '@/lib/utils';
+import { appShellButtonActiveClass, appShellButtonClass, appShellButtonIdleClass } from "@/ui/app-styles";
 
 export interface TabItem {
   title: string;
@@ -31,15 +32,17 @@ const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
   const tabs = items.filter(item => item.isAvailable === true);
 
   return (
-    <div className="flex h-full w-full flex-col items-center justify-center">
+    <div className="flex h-full w-full flex-col items-stretch">
       <div className="my-1 flex w-full justify-around gap-2 text-[9px] font-bold uppercase tracking-[0.08em] text-[#3b92bb]">
         {tabs.map((tab, index) => (
           <button key={index}
                type="button"
                onClick={() => handleTabClick(index)}
                className={cn(
-                 'flex min-h-[60px] flex-1 cursor-pointer flex-col items-center justify-center rounded-[20px] border border-[#3b92bb] bg-[#082032] px-2 py-2 text-center transition-colors [&_div]:grid [&_div]:h-4 [&_div]:w-4 [&_div]:place-items-center [&_g]:fill-[#3b92bb] [&_path]:fill-[#3b92bb] [&>*]:m-px',
-                 activeIndex === index && 'bg-[#3b92bb] text-[#22313A] [&_g]:fill-[#22313A] [&_path]:fill-[#22313A]'
+                 appShellButtonClass,
+                 appShellButtonIdleClass,
+                 '[&_div]:grid [&_div]:h-4 [&_div]:w-4 [&_div]:place-items-center [&>*]:m-px',
+                 activeIndex === index && appShellButtonActiveClass
                )}>
             {tab.icon &&
               <ReactSVG src={tab.icon}/>
@@ -48,8 +51,8 @@ const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
           </button>
         ))}
       </div>
-      {tabs[activeIndex]?.content ? <div className='flex-1 overflow-auto'>
-        <div className="h-full">
+      {tabs[activeIndex]?.content ? <div className='flex-1 w-full overflow-auto'>
+        <div className="h-full w-full">
           {tabs[activeIndex]?.content}
         </div>
       </div> : null}

@@ -16,7 +16,9 @@ import {
   appFormCardClass,
   appInputClassName,
   appLinkRowClass,
+  appMutedPanelClass,
   appPrimaryButtonClassName,
+  appStatusInfoClass,
   appTitleClass,
 } from '@/ui/app-styles'
 
@@ -124,10 +126,15 @@ export default function SignIn() {
   }, [isTelegramClient, telegramAuth, telegramWebApp?.initData]);
 
   return (
-    <div id="sign-in" className={`${appContentWidthClass} flex min-h-full flex-col items-center justify-center gap-6 px-4 py-8 text-white`}>
-      <div className="flex items-center gap-4">
-        <ReactSVG src={Logo} className="h-10 w-auto"></ReactSVG>
-        <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
+    <div id="sign-in" className={`${appContentWidthClass} flex min-h-full flex-col items-center justify-center gap-5 px-4 py-8 text-white`}>
+      <div className="flex w-full flex-col items-center gap-3 text-center">
+        <div className="flex items-center gap-4">
+          <ReactSVG src={Logo} className="h-10 w-auto"></ReactSVG>
+          <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
+        </div>
+        <div className={appMutedPanelClass}>
+          <p className="text-sm leading-6 text-[#d8eff9]">Sign in to continue playing, manage your balance and open Telegram-native payments.</p>
+        </div>
       </div>
       <form className={appFormCardClass} onSubmit={(e) => {
         e.preventDefault()
@@ -168,13 +175,14 @@ export default function SignIn() {
         >
           {isSubmitting ? 'Entering...' : 'Enter'}
         </button>
-		{isTelegramClient ? (<div
+        {isTelegramClient ? (<div
             className={`${appPrimaryButtonClassName('bg-[#24a1de] hover:bg-[#36ade6]')} flex cursor-pointer items-center justify-center text-center`}
             onClick={handleTelegramAuth}
           >
             {isTelegramSubmitting ? 'Connecting Telegram...' : 'Login via Telegram'}
           </div>) : null
           }
+        {isTelegramClient ? <p className={`${appStatusInfoClass} text-center`}>Telegram login uses the current Mini App session and signs you in without a password.</p> : null}
         <div className={appLinkRowClass}>
           <Link
             to="/signup"
