@@ -1,23 +1,65 @@
 # Gaming Platform Frontend
 
-dev - https://poker.frontend-platform.dev.cookies.games
-stage - https://poker.frontend-platform.stage.cookies.games
+## Local setup
 
-## Available Scripts
+1. Install dependencies:
 
-In the project directory, you can run:
+```bash
+npm install
+```
 
-### `npm run dev`
+2. Make sure the backend is available. The default local frontend config expects the API at `http://localhost:3000/`.
 
-Runs the app in the development mode.\
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+3. Start the dev server:
 
+```bash
+npm run dev
+```
 
-### `npm run build`
+The app is served by Vite. For local Telegram WebApp testing, the repository currently expects the frontend on `https://localhost:8080`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Runtime config
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The frontend reads runtime config from `public/config/{env}.json`.
+
+- `public/config/development.json` is used in local development.
+- `public/config/production.json` is used for production builds and preview.
+
+Current config keys:
+
+- `api.http.baseURL`
+- `api.ton.manifestURL`
+- `api.telegram.twaURL`
+
+If backend or Telegram endpoints change, update the matching config file before building or deploying.
+
+## Scripts
+
+- `npm run dev` starts the local Vite development server.
+- `npm run build` creates a production build in `dist/`.
+- `npm run lint` runs ESLint.
+- `npm run preview` serves the built bundle locally with Vite preview.
+- `npm run start` serves the built bundle on `0.0.0.0:3000`.
+
+Typical local verification flow:
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+## Deployment notes
+
+Suggested release flow:
+
+1. Verify the correct `public/config/production.json`.
+2. Run `npm ci`.
+3. Run `npm run lint`.
+4. Run `npm run build`.
+5. Start the built app with `npm run start` or the Docker image.
+
+Current known environments:
+
+- `dev`: `https://poker.frontend-platform.dev.cookies.games`
+- `stage`: `https://poker.frontend-platform.stage.cookies.games`
