@@ -2,7 +2,6 @@ import { FC } from 'react';
 
 import { CreateLink } from '../CreateLink';
 
-import './index.css';
 import {useTranslation} from "react-i18next";
 import {ShadowContainer} from "@/ui/shadow-container";
 import {Links} from "@/components/Referrals/Links";
@@ -15,8 +14,8 @@ export const InvitePlayers: FC<InviteAgentsType> = () => {
   return (
     <>
       <ShadowContainer>
-        <div id="invite-players">
-          <p>{ t('frens.invite_players.description') }</p>
+        <div id="invite-players" className="flex flex-col gap-4 text-white">
+          <p className="text-sm leading-6 text-[#d8eff9]">{ t('frens.invite_players.description') }</p>
 
           <CreateLink isAgent={false}></CreateLink>
         </div>

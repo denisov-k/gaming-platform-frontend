@@ -1,6 +1,5 @@
 // import Game from '@/components/Game';
 
-import './index.css';
 import Game from "@/components/Game";
 
 export default function Index() {

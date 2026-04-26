@@ -1,9 +1,14 @@
 import { useState, FC } from 'react';
 import { RadioButton } from '@//ui/radiobutton/';
 
-import './index.css';
 import {useTranslation} from "react-i18next";
 import { createLink, LinkType } from "@/services/Refs.ts";
+import {
+  appFieldGroupClass,
+  appFieldLabelClass,
+  appInputClassName,
+  appPrimaryButtonClassName,
+} from "@/ui/app-styles";
 
 interface IInviteRakeback {
   isAgent?: boolean;
@@ -37,42 +42,42 @@ export const CreateLink: FC<IInviteRakeback> = ({ isAgent = false, onCreated }) 
   };
 
   return (
-    <div className="create-link">
+    <div className="flex flex-col gap-4 text-white">
       {!isAgent &&
         <>
-          <div className="option">
-            <label>{ t('frens.create_link.rakeback_limit') }</label>
-            <input defaultValue={rakeback} readOnly/>
+          <div className={appFieldGroupClass}>
+            <label className={appFieldLabelClass}>{ t('frens.create_link.rakeback_limit') }</label>
+            <input className={appInputClassName()} defaultValue={rakeback} readOnly/>
           </div>
-          <div className="option">
-            <label>{ t('frens.create_link.rakeback') }</label>
-            <input defaultValue={rakeback}/>
+          <div className={appFieldGroupClass}>
+            <label className={appFieldLabelClass}>{ t('frens.create_link.rakeback') }</label>
+            <input className={appInputClassName()} defaultValue={rakeback}/>
           </div>
         </>
       }
       {isAgent &&
         <>
-          <div className="option">
-            <label>{ t('frens.create_link.commission_limit') }</label>
-            <input defaultValue={50} readOnly/>
+          <div className={appFieldGroupClass}>
+            <label className={appFieldLabelClass}>{ t('frens.create_link.commission_limit') }</label>
+            <input className={appInputClassName()} defaultValue={50} readOnly/>
           </div>
-          <div className="option">
-            <label>{ t('frens.create_link.commission') }</label>
-            <input defaultValue={agentCommission}/>
+          <div className={appFieldGroupClass}>
+            <label className={appFieldLabelClass}>{ t('frens.create_link.commission') }</label>
+            <input className={appInputClassName()} defaultValue={agentCommission}/>
           </div>
         </>
       }
 
       {!isAgent && (
-        <div className="link-type">
-          <span className={`${!isReusable ? 'selected' : ''}`}>{ t('frens.create_link.onetime') }</span>
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#06243a] px-4 py-3">
+          <span className={`text-sm ${!isReusable ? 'font-semibold text-white' : 'text-[#9cc8de]'}`}>{ t('frens.create_link.onetime') }</span>
           <RadioButton value={isReusable} onClick={() => handleRadioChange(!isReusable)} />
-          <span className={`${isReusable ? 'selected' : ''}`}>{ t('frens.create_link.reusable') }</span>
+          <span className={`text-sm ${isReusable ? 'font-semibold text-white' : 'text-[#9cc8de]'}`}>{ t('frens.create_link.reusable') }</span>
         </div>
       )}
-      <div className='button' onClick={handleCreate}>
+      <button className={appPrimaryButtonClassName()} type="button" onClick={handleCreate}>
         { t('frens.create_link.create') }
-      </div>
+      </button>
     </div>
   );
 };

@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import {ReactSVG} from "react-svg";
 import Service from '@/services/Tasks.ts';
 import { useTranslation } from 'react-i18next';
-import './index.css';
 
 import xIcon from '@/assets/images/tasks/x.svg';
 import telegramIcon from '@/assets/images/tasks/telegram.svg';
@@ -67,35 +66,33 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
   };
 
   return (
-    <div id="tasks-list">
+    <div id="tasks-list" className="flex flex-col gap-3">
       {tasksList.map((task, index) => (
-        <div className="task-item" key={task.id}>
-          <ReactSVG src={icons[task.type]} className="icon" />
+        <div className="flex items-center gap-3 rounded-3xl bg-[#082032] p-4 text-white" key={task.id}>
+          <ReactSVG src={icons[task.type]} className="h-12 w-12 shrink-0" />
 
-          <div className="captions">
-            <div>
-              <div>{task.name}</div>
-            </div>
-            <div>
-              <span className="dollar">$</span>
-              <div className="reward">+ {task.reward}</div>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-base font-medium">{task.name}</div>
+            <div className="mt-1 flex items-center gap-1 text-sm text-[#ffd166]">
+              <span className="text-base">$</span>
+              <div>+ {task.reward}</div>
             </div>
           </div>
           {task.completed ? (
-            <div className="button completed">
+            <div className="flex h-11 min-w-[84px] items-center justify-center rounded-2xl bg-[#0d3553]">
               <ReactSVG
                 src={doneIcon}
-                className="completed-icon"
+                className="h-5 w-5"
               />
             </div>
           ) : !tasksInProgress.includes(index) ? (
-            <div className="button start" onClick={() => startTask(index)}>
+            <button className="min-w-[84px] rounded-2xl bg-[#3b92bb] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#4ea5cd]" type="button" onClick={() => startTask(index)}>
               {t('tasks.start')}
-            </div>
+            </button>
           ) : (
-            <div className="button claim" onClick={() => claimTask(index)}>
+            <button className="min-w-[84px] rounded-2xl bg-[#ffd166] px-4 py-3 text-sm font-semibold text-[#082032] transition hover:bg-[#ffe08d]" type="button" onClick={() => claimTask(index)}>
               {t('tasks.complete')}
-            </div>
+            </button>
           )}
         </div>
       ))}

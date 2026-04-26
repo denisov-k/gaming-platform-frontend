@@ -9,7 +9,16 @@ import { useAuth } from '@/hooks/use-auth'
 import { z, ZodError } from 'zod'
 import { isApiError } from '@/services/ApiError'
 import { getTelegramWebApp } from '@/utils/telegram'
-import './index.css';
+import {
+  appContentWidthClass,
+  appErrorTextClass,
+  appFieldGroupClass,
+  appFormCardClass,
+  appInputClassName,
+  appLinkRowClass,
+  appPrimaryButtonClassName,
+  appTitleClass,
+} from '@/ui/app-styles'
 
 const signInSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -115,17 +124,17 @@ export default function SignIn() {
   }, [isTelegramClient, telegramAuth, telegramWebApp?.initData]);
 
   return (
-    <div id="sign-in">
-      <div className="logo">
-        <ReactSVG src={Logo} className="title"></ReactSVG>
-        <ReactSVG src={LogoIcon}></ReactSVG>
+    <div id="sign-in" className={`${appContentWidthClass} flex min-h-full flex-col items-center justify-center gap-6 px-4 py-8 text-white`}>
+      <div className="flex items-center gap-4">
+        <ReactSVG src={Logo} className="h-10 w-auto"></ReactSVG>
+        <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
       </div>
-      <form onSubmit={(e) => {
+      <form className={appFormCardClass} onSubmit={(e) => {
         e.preventDefault()
         handleSubmit(formData)
       }}>
-        <span>Entry</span>
-        <div>
+        <span className={appTitleClass}>Entry</span>
+        <div className={appFieldGroupClass}>
           <input
             id="email"
             name="email"
@@ -134,13 +143,11 @@ export default function SignIn() {
             onChange={handleChange}
             required
             placeholder="Enter your email"
-            className={errors.email ? 'border-red-500' : ''}
+            className={appInputClassName(errors.email ? 'border-red-500' : '')}
           />
-          {errors.email && (
-            <p className="text-sm text-red-500">{errors.email}</p>
-          )}
+          {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
         </div>
-        <div>
+        <div className={appFieldGroupClass}>
           <input
             id="password"
             name="password"
@@ -149,38 +156,35 @@ export default function SignIn() {
             onChange={handleChange}
             required
             placeholder="Enter your password"
-            className={errors.password ? 'border-red-500' : ''}
+            className={appInputClassName(errors.password ? 'border-red-500' : '')}
           />
-          {errors.password && (
-            <p className="text-sm text-red-500">{errors.password}</p>
-          )}
+          {errors.password && <p className={appErrorTextClass}>{errors.password}</p>}
         </div>
-        {errors.submit && (
-          <p className="text-sm text-red-500 text-center">{errors.submit}</p>
-        )}
+        {errors.submit && <p className={`text-center ${appErrorTextClass}`}>{errors.submit}</p>}
         <button
+          className={appPrimaryButtonClassName()}
           type="submit"
           disabled={isSubmitting || isTelegramSubmitting}
         >
           {isSubmitting ? 'Entering...' : 'Enter'}
         </button>
 		{isTelegramClient ? (<div
-            className="telegram-entry-button"
+            className={`${appPrimaryButtonClassName('bg-[#24a1de] hover:bg-[#36ade6]')} flex cursor-pointer items-center justify-center text-center`}
             onClick={handleTelegramAuth}
           >
             {isTelegramSubmitting ? 'Connecting Telegram...' : 'Login via Telegram'}
           </div>) : null
           }
-        <div className="form-footer">
+        <div className={appLinkRowClass}>
           <Link
             to="/signup"
-            className="link"
+            className="transition hover:text-white"
           >
             Registration
           </Link>
 		  <Link
 			  to="/reset"
-			  className="link"
+			  className="transition hover:text-white"
 			>
 			  Forget password?
 			</Link>

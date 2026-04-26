@@ -8,7 +8,17 @@ import Logo from '@/assets/images/logo.svg';
 import { useAuth } from '@/hooks/use-auth'
 import { z, ZodError } from 'zod'
 import { isApiError } from '@/services/ApiError'
-import './index.css';
+import {
+  appContentWidthClass,
+  appErrorTextClass,
+  appFieldGroupClass,
+  appFormCardClass,
+  appInputClassName,
+  appLinkRowClass,
+  appPrimaryButtonClassName,
+  appSuccessTextClass,
+  appTitleClass,
+} from '@/ui/app-styles'
 
 const signInSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -76,17 +86,17 @@ export default function Reset() {
   }
 
   return (
-    <div id="sign-in">
-      <div className="logo">
-        <ReactSVG src={Logo} className="title"></ReactSVG>
-        <ReactSVG src={LogoIcon}></ReactSVG>
+    <div id="sign-in" className={`${appContentWidthClass} flex min-h-full flex-col items-center justify-center gap-6 px-4 py-8 text-white`}>
+      <div className="flex items-center gap-4">
+        <ReactSVG src={Logo} className="h-10 w-auto"></ReactSVG>
+        <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
       </div>
-      <form onSubmit={(e) => {
+      <form className={appFormCardClass} onSubmit={(e) => {
         e.preventDefault()
         handleSubmit(formData)
       }}>
-        <span>Password reset</span>
-        <div>
+        <span className={appTitleClass}>Password reset</span>
+        <div className={appFieldGroupClass}>
           <input
             id="email"
             name="email"
@@ -95,34 +105,29 @@ export default function Reset() {
             onChange={handleChange}
             required
             placeholder="Enter your email"
-            className={errors.email ? 'border-red-500' : ''}
+            className={appInputClassName(errors.email ? 'border-red-500' : '')}
           />
-          {errors.email && (
-            <p className="text-sm text-red-500">{errors.email}</p>
-          )}
+          {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
         </div>
-        {errors.submit && (
-          <p className="text-sm text-red-500 text-center">{errors.submit}</p>
-        )}
-        {successMessage && (
-          <p className="text-sm text-center">{successMessage}</p>
-        )}
+        {errors.submit && <p className={`text-center ${appErrorTextClass}`}>{errors.submit}</p>}
+        {successMessage && <p className={`text-center ${appSuccessTextClass}`}>{successMessage}</p>}
         <button
+          className={appPrimaryButtonClassName()}
           type="submit"
           disabled={isSubmitting}
         >
           {isSubmitting ? 'Reseting...' : 'Reset'}
         </button>
-        <div className="form-footer">
+        <div className={appLinkRowClass}>
           <Link
             to="/signup"
-            className="link"
+            className="transition hover:text-white"
           >
             Registration
           </Link>
 		  <Link
             to="/signin"
-            className="link"
+            className="transition hover:text-white"
           >
             Login
           </Link>

@@ -1,11 +1,18 @@
 import { useState } from 'react';
 import { useAuth } from "@/hooks/use-auth"
-import './index.css';
 
 import TransactionsService from '@/services/Transactions'
 import {useTranslation} from "react-i18next";
 import {ShadowContainer} from "@/ui/shadow-container";
 import { isApiError } from '@/services/ApiError';
+import {
+  appInputClassName,
+  appInputWithIconClass,
+  appMessageTextClass,
+  appOutlineButtonClassName,
+  appSectionClass,
+  appTitleClass,
+} from "@/ui/app-styles";
 
 export function TransferForm() {
   const { t } = useTranslation();
@@ -34,25 +41,29 @@ export function TransferForm() {
 
   return (
     <ShadowContainer>
-      <div id="transfer-form" className="form">
+      <div id="transfer-form" className={appSectionClass}>
+        <span className={appTitleClass}>Transfer balance</span>
         <input
+          className={appInputClassName()}
           type="number"
           placeholder="User id"
           onChange={(e) => setTarget(Number(e.target.value))}
         />
         <input
-          className="dollar"
+          className={appInputClassName(`bg-[url('/src/assets/images/wallet/dollar.svg')] ${appInputWithIconClass}`)}
           type="number" min="0.01" max={user?.balance} step="0.01"
           placeholder="Number of coins"
           defaultValue={transferValue}
           onChange={(e) => setTransferValue(Number(e.target.value))}
         />
-        <div className="button"
-             onClick={() => void onTransferClick()}
+        <button
+          className={appOutlineButtonClassName()}
+          type="button"
+          onClick={() => void onTransferClick()}
         >
           { isSubmitting ? 'Processing...' : t('wallet.transfer.transfer') }
-        </div>
-        {message ? <span>{message}</span> : null}
+        </button>
+        {message ? <span className={appMessageTextClass}>{message}</span> : null}
       </div>
     </ShadowContainer>
   );

@@ -10,8 +10,17 @@ import { ShadowContainer } from "@/ui/shadow-container";
 import { useAuth } from "@/hooks/use-auth";
 import { getTelegramWebApp } from "@/utils/telegram";
 import { isApiError } from "@/services/ApiError";
-
-import './index.css';
+import {
+  appFieldGroupClass,
+  appFieldLabelClass,
+  appHintTextClass,
+  appInfoTextClass,
+  appInputClassName,
+  appInputReadonlyClass,
+  appPrimaryButtonClassName,
+  appSectionClass,
+  appTitleClass,
+} from "@/ui/app-styles";
 
 function scheduleWalletRefresh(checkAuth: () => Promise<void>) {
   const refresh = () => {
@@ -231,23 +240,23 @@ export function DepositForm() {
 
   return (
     <ShadowContainer>
-      <div id="deposit-form" className="form">
-        <div className="method">
-          <ReactSVG src={TonIcon} className="icon" />
-          <span className="title">Top up balance</span>
+      <div id="deposit-form" className={appSectionClass}>
+        <div className="flex items-center gap-3">
+          <ReactSVG src={TonIcon} className="h-8 w-8 shrink-0" />
+          <span className={appTitleClass}>Top up balance</span>
         </div>
-        <div className="method-switcher">
-          <button className={method === 'stars' ? 'active' : ''} type="button" onClick={() => setMethod('stars')}>Stars</button>
-          <button className={method === 'wallet' ? 'active' : ''} type="button" onClick={() => setMethod('wallet')}>Wallet</button>
-          <button className={method === 'cryptobot' ? 'active' : ''} type="button" onClick={() => setMethod('cryptobot')}>Crypto Bot</button>
+        <div className="grid grid-cols-3 gap-2 rounded-2xl bg-[#06243a] p-1">
+          <button className={`min-h-[48px] rounded-[18px] px-3 py-2 text-sm font-semibold transition-colors ${method === 'stars' ? 'bg-[#3b92bb] text-white' : 'text-[#9cc8de] hover:bg-[#0d3553]'}`} type="button" onClick={() => setMethod('stars')}>Stars</button>
+          <button className={`min-h-[48px] rounded-[18px] px-3 py-2 text-sm font-semibold transition-colors ${method === 'wallet' ? 'bg-[#3b92bb] text-white' : 'text-[#9cc8de] hover:bg-[#0d3553]'}`} type="button" onClick={() => setMethod('wallet')}>Wallet</button>
+          <button className={`min-h-[48px] rounded-[18px] px-3 py-2 text-sm font-semibold transition-colors ${method === 'cryptobot' ? 'bg-[#3b92bb] text-white' : 'text-[#9cc8de] hover:bg-[#0d3553]'}`} type="button" onClick={() => setMethod('cryptobot')}>Crypto Bot</button>
         </div>
-        <div className="inputs">
+        <div className="flex flex-col gap-4">
           {method === 'cryptobot' ? (
-            <div className="asset-switcher">
+            <div className="grid grid-cols-3 gap-2">
               {cryptoAssets.map((asset) => (
                 <button
                   key={asset}
-                  className={cryptoAsset === asset ? 'active' : ''}
+                  className={`min-h-[48px] rounded-[18px] px-3 py-2 text-sm font-semibold transition-colors ${cryptoAsset === asset ? 'bg-[#ffd166] text-[#082032]' : 'bg-[#0d3553] text-[#d8eff9] hover:bg-[#13466c]'}`}
                   type="button"
                   onClick={() => setCryptoAsset(asset)}
                 >
@@ -256,11 +265,11 @@ export function DepositForm() {
               ))}
             </div>
           ) : null}
-          <div className="amount-grid">
-            <label className="amount-field">
-              <span>Balance top-up</span>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <label className={appFieldGroupClass}>
+              <span className={appFieldLabelClass}>Balance top-up</span>
               <input
-                className="dollar"
+                className={appInputClassName()}
                 type="number"
                 min="1"
                 max="100000"
@@ -270,20 +279,26 @@ export function DepositForm() {
                 onChange={(e) => setBalanceAmount(normalizeBalanceAmount(e.target.value))}
               />
             </label>
-            <label className="amount-field readonly">
-              <span>{paymentPreview.label}</span>
+            <label className={appFieldGroupClass}>
+              <span className={appFieldLabelClass}>{paymentPreview.label}</span>
               <input
+                className={appInputClassName(appInputReadonlyClass)}
                 type="text"
                 value={isQuoteLoading ? 'Loading quote...' : paymentPreview.displayValue}
                 readOnly
               />
             </label>
           </div>
-          <div className="button" onClick={() => void handleDeposit()}>
+          <button
+            className={appPrimaryButtonClassName()}
+            disabled={isSubmitting}
+            type="button"
+            onClick={() => void handleDeposit()}
+          >
             {isSubmitting ? 'Processing...' : t('wallet.deposit.deposit')}
-          </div>
+          </button>
         </div>
-        <span className="title" style={{ fontSize: 14 }}>
+        <span className={appInfoTextClass}>
           {method === 'stars' && canUseInvoice
             ? 'Pay with Telegram Stars and top up your internal balance 1:1.'
             : null}
@@ -299,12 +314,12 @@ export function DepositForm() {
             ? 'Enter the balance amount once, then pay the converted amount in Crypto Bot.'
             : null}
         </span>
-        <span className="title" style={{ fontSize: 12 }}>
+        <span className={appHintTextClass}>
           {method === 'stars'
             ? 'Stars invoices use whole XTR values.'
             : 'The preview field shows how much will be charged in the selected payment method.'}
         </span>
-        {message ? <span className="title" style={{ fontSize: 14 }}>{message}</span> : null}
+        {message ? <span className="text-sm leading-6 text-[#ffd166]">{message}</span> : null}
       </div>
     </ShadowContainer>
   );

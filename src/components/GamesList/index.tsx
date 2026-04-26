@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 
-import './index.css';
 import {useNavigate} from "react-router-dom";
 
 import Service from '@/services/Games.ts';
@@ -40,23 +39,23 @@ const GamesList = () => {
   }
 
   return (
-    <div id="games-list">
+    <div id="games-list" className="grid gap-4">
       {gamesList.map((game, index: number) => (
-        <div className="item" key={index} onClick={() => startGame(game.id)}>
-          <div className="preview">
-            <img src={gamesIcons[index]}  alt={game.name}/>
+        <button className="flex items-center gap-4 rounded-[28px] bg-[#082032] p-4 text-left text-white transition hover:bg-[#0d2c46]" key={index} type="button" onClick={() => startGame(game.id)}>
+          <div className="h-24 w-24 shrink-0 overflow-hidden rounded-2xl">
+            <img className="h-full w-full object-cover" src={gamesIcons[index]}  alt={game.name}/>
           </div>
-          <div className="captions">
-            <span className="name">{game.name}</span>
-            <span className="description">{game.description}</span>
+          <div className="min-w-0 flex-1">
+            <span className="block truncate text-lg font-semibold">{game.name}</span>
+            <span className="mt-1 block text-sm text-[#9cc8de]">{game.description}</span>
           </div>
-          <div className="button start">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#3b92bb]">
             <ReactSVG
               src={playIcon}
-              className="icon"
+              className="h-4 w-4"
             />
           </div>
-        </div>
+        </button>
       ))}
     </div>
   );

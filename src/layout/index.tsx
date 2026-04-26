@@ -1,8 +1,8 @@
 
 import Main from './Main';
 import {ReactNode, ReactElement} from 'react';
-import './index.css';
 import WebApp from "@twa-dev/sdk";
+import { cn } from '@/lib/utils';
 
 
 interface LayoutProps {
@@ -14,7 +14,12 @@ interface LayoutProps {
 
 export default function Layout({ children, header, footer }: LayoutProps): ReactElement {
   return (
-    <div className={"layout" + (WebApp.isFullscreen ? " fullscreen" : "") }>
+    <div
+      className={cn(
+        'relative flex flex-1 flex-col overflow-hidden',
+        WebApp.isFullscreen && 'max-md:[&>#header]:mt-[90px] max-md:[&>#footer]:mb-[30px]'
+      )}
+    >
       {header}
       <Main>
         {children}

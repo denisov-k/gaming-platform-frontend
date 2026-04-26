@@ -1,12 +1,19 @@
 import { useState } from 'react';
 import { useAuth } from "@/hooks/use-auth"
-import './index.css';
 
 import TransactionsService from '@/services/Transactions'
 import {ShadowContainer} from "@/ui/shadow-container";
 import {ReactSVG} from "react-svg";
 import TonIcon from "@/assets/images/wallet/ton.svg";
 import { isApiError } from '@/services/ApiError';
+import {
+  appInputClassName,
+  appInputWithIconClass,
+  appMessageTextClass,
+  appOutlineButtonClassName,
+  appSectionClass,
+  appTitleClass,
+} from "@/ui/app-styles";
 
 export function WithdrawForm() {
   const { user, checkAuth } = useAuth();
@@ -33,31 +40,33 @@ export function WithdrawForm() {
 
   return (
     <ShadowContainer>
-      <div id="withdraw-form" className="form">
-        <div className="method">
-          <ReactSVG src={TonIcon} className="icon"/>
-          <span className="title">TON</span>
+      <div id="withdraw-form" className={appSectionClass}>
+        <div className="flex flex-col items-center gap-2">
+          <ReactSVG src={TonIcon} className="my-1" />
+          <span className={`${appTitleClass} flex py-1`}>TON withdrawal</span>
         </div>
         <input
-          className="address"
+          className={appInputClassName()}
           type="text"
           placeholder="TON wallet address"
           value={payoutAddress}
           onChange={(e) => setPayoutAddress(e.target.value)}
         />
         <input
-          className="dollar"
+          className={appInputClassName(`bg-[url('/src/assets/images/wallet/dollar.svg')] ${appInputWithIconClass}`)}
           type="number" min="0.01" max={user?.balance} step="0.01"
           placeholder="Number of coins"
           value={withdrawValue}
           onChange={(e) => setWithdrawValue(Number(e.target.value))}
         />
-        <div className="button"
-             onClick={() => void onWithdrawClick()}
+        <button
+          className={appOutlineButtonClassName()}
+          type="button"
+          onClick={() => void onWithdrawClick()}
         >
           {isSubmitting ? 'Processing...' : 'Request withdrawal'}
-        </div>
-        {message ? <span>{message}</span> : null}
+        </button>
+        {message ? <span className={appMessageTextClass}>{message}</span> : null}
       </div>
     </ShadowContainer>
   );

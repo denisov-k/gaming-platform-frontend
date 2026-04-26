@@ -5,8 +5,16 @@ import { useAuth } from '@/hooks/use-auth'
 
 import { z, ZodError } from 'zod'
 import { isApiError } from '@/services/ApiError'
-import './index.css';
 import {ReactSVG} from "react-svg";
+import {
+  appContentWidthClass,
+  appErrorTextClass,
+  appFieldGroupClass,
+  appFormCardClass,
+  appInputClassName,
+  appPrimaryButtonClassName,
+  appTitleClass,
+} from '@/ui/app-styles'
 
 import LogoIcon from '@/assets/images/logo-icon.svg';
 import Logo from '@/assets/images/logo.svg';
@@ -83,17 +91,17 @@ export default function SignUp() {
   }
 
   return (
-    <div id="sign-in">
-      <div className="logo">
-        <ReactSVG src={Logo} className="title"></ReactSVG>
-        <ReactSVG src={LogoIcon}></ReactSVG>
+    <div id="sign-in" className={`${appContentWidthClass} flex min-h-full flex-col items-center justify-center gap-6 px-4 py-8 text-white`}>
+      <div className="flex items-center gap-4">
+        <ReactSVG src={Logo} className="h-10 w-auto"></ReactSVG>
+        <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
       </div>
-      <form onSubmit={(e) => {
+      <form className={appFormCardClass} onSubmit={(e) => {
         e.preventDefault()
         handleSubmit(formData)
       }}>
-        <span>Registration</span>
-        <div>
+        <span className={appTitleClass}>Registration</span>
+        <div className={appFieldGroupClass}>
           <input
             id="email"
             name="email"
@@ -102,13 +110,11 @@ export default function SignUp() {
             onChange={handleChange}
             required
             placeholder="Enter your email"
-            className={errors.email ? 'border-red-500' : ''}
+            className={appInputClassName(errors.email ? 'border-red-500' : '')}
           />
-          {errors.email && (
-            <p className="text-sm text-red-500">{errors.email}</p>
-          )}
+          {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
         </div>
-        <div>
+        <div className={appFieldGroupClass}>
           <input
             id="password"
             name="password"
@@ -117,13 +123,11 @@ export default function SignUp() {
             onChange={handleChange}
             required
             placeholder="Create a password"
-            className={errors.password ? 'border-red-500' : ''}
+            className={appInputClassName(errors.password ? 'border-red-500' : '')}
           />
-          {errors.password && (
-            <p className="text-sm text-red-500">{errors.password}</p>
-          )}
+          {errors.password && <p className={appErrorTextClass}>{errors.password}</p>}
         </div>
-        <div>
+        <div className={appFieldGroupClass}>
           <input
             id="name"
             name="name"
@@ -131,25 +135,22 @@ export default function SignUp() {
             value={formData.name}
             onChange={handleChange}
             placeholder="Enter your name"
-            className={errors.name ? 'border-red-500' : ''}
+            className={appInputClassName(errors.name ? 'border-red-500' : '')}
           />
-          {errors.name && (
-            <p className="text-sm text-red-500">{errors.name}</p>
-          )}
+          {errors.name && <p className={appErrorTextClass}>{errors.name}</p>}
         </div>
-        {errors.submit && (
-          <p className="text-sm text-red-500 text-center">{errors.submit}</p>
-        )}
+        {errors.submit && <p className={`text-center ${appErrorTextClass}`}>{errors.submit}</p>}
         <button
+          className={appPrimaryButtonClassName()}
           type="submit"
           disabled={isSubmitting}
         >
           {isSubmitting ? 'Creating...' : 'Create'}
         </button>
-        <div className="form-footer">
+        <div className="flex items-center justify-end text-sm text-[#9cc8de]">
           <Link
             to="/signin"
-            className="link"
+            className="transition hover:text-white"
           >
             Login
           </Link>

@@ -1,11 +1,10 @@
 import Profile from '@/components/Profile';
 
-import './index.css';
 
 export default function Index() {
 
   return (
-    <div id='profile-view'>
+    <div id='profile-view' className="w-full">
       <Profile></Profile>
     </div>
   );

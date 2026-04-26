@@ -1,5 +1,3 @@
-import './index.css';
-
 import TasksList from "@/components/Tasks";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -11,7 +9,7 @@ export default function Index() {
   }
 
   return (
-    <div id='promo-view'>
+    <div id='promo-view' className="w-full">
       <TasksList afterComplete={afterComplete}></TasksList>
     </div>
   );

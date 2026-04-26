@@ -1,12 +1,10 @@
-import './index.css';
-
 import Wallet from '@/components/Wallet/index.tsx';
 
 
 export default function Index() {
 
   return (
-    <div id='wallet-view'>
+    <div id='wallet-view' className="w-full">
       <Wallet></Wallet>
     </div>
   );

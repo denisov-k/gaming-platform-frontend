@@ -1,6 +1,5 @@
 import { useState, useEffect, FC } from 'react';
 
-import './index.css';
 
 interface RadioButtonProps {
   onClick?: (isToggled: boolean) => void;
@@ -24,15 +23,16 @@ export const RadioButton: FC<RadioButtonProps> = ({ onClick, value }) => {
     }
   };
   return (
-    <div
+    <button
+      type="button"
       onClick={handleToggle}
-      className='radio-button'
+      className='relative h-8 w-14 rounded-full border border-[#1f536f] bg-[#082032] transition-colors'
     >
       <div
         className={`absolute top-[50%] transform -translate-y-1/2 w-5 h-5 bg-white rounded-full transition-transform duration-300 border-[1px] border-[#FFDE97] ${
           isToggled ? 'translate-x-6' : '-translate-x-2'
         }`}
       />
-    </div>
+    </button>
   );
 };

@@ -1,5 +1,4 @@
 import {useEffect, useState} from 'react';
-import './index.css';
 
 import TransactionsService, { TransactionDto } from '@/services/Transactions'
 import {useTranslation} from "react-i18next";
@@ -50,9 +49,9 @@ export function TransactionsHistory() {
 
   return (
     <ShadowContainer>
-      <div id="transactions-list">
+      <div id="transactions-list" className="mx-auto flex w-full max-w-[432px] flex-col gap-3 px-4 py-4 text-xs text-[rgb(228,197,153)]">
 
-        <div className="row header">
+        <div className="flex flex-row justify-evenly rounded-xl bg-[#06243a] px-3 py-2 [&>div]:w-1/4 [&>div:first-child]:w-[40%] [&>div]:overflow-hidden [&>div]:text-ellipsis [&>div]:whitespace-nowrap [&>div]:font-medium">
           <div>{t('wallet.history.date')}</div>
           <div>{t('wallet.history.amount')}</div>
           <div>{t('wallet.history.reason')}</div>
@@ -60,7 +59,7 @@ export function TransactionsHistory() {
         </div>
         {errorMessage ? <span>{errorMessage}</span> : null}
         {transactions.map((transaction) => (
-          <div key={transaction.id} className="row">
+          <div key={transaction.id} className="flex flex-row justify-evenly rounded-xl bg-[#082032] px-3 py-2 [&>div]:w-1/4 [&>div:first-child]:w-[40%] [&>div]:overflow-hidden [&>div]:text-ellipsis [&>div]:whitespace-nowrap">
             <div>{(new Date(transaction.createdAt)).toLocaleString()}</div>
             <div>{transaction.type === 'increase' ? '+' : '-'}{transaction.amount}</div>
             <div>{transaction.reason}</div>

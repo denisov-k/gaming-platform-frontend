@@ -1,4 +1,3 @@
-import './index.css';
 import { FC } from "react";
 import {useEffect, useState, useRef} from "react";
 
@@ -54,7 +53,7 @@ const Game: FC<GameProps> = ({ id }) => {
   }, []) // empty array => run only once
 
   return (
-    <iframe id="game" src={link} ref={ref}></iframe>
+    <iframe className="h-full min-h-[calc(100vh-180px)] w-full rounded-[28px] border-0 bg-[#082032]" id="game" src={link} ref={ref}></iframe>
   );
 }
 

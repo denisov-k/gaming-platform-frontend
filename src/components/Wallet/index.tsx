@@ -1,8 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import './index.css';
-
 import depositIcon from '@/assets/images/wallet/deposit.svg';
 import withdrawIcon from '@/assets/images/wallet/withdraw.svg';
 import transferIcon from '@/assets/images/wallet/send.svg';
@@ -58,7 +56,7 @@ const Wallet = () => {
   ]
 
   return (
-    <div id="wallet">
+    <div id="wallet" className="flex h-full w-full flex-col">
       <Tabs items={routes} defaultIndex={0} />
     </div>
   );

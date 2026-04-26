@@ -9,7 +9,6 @@ import { getTelegramWebApp } from "@/utils/telegram";
 import copyIcon from '@/assets/images/referrals/copy.svg';
 import shareIcon from '@/assets/images/referrals/share.svg';
 
-import './index.css';
 
 type LinksProps = {
   isSuperAgent: boolean;
@@ -56,31 +55,36 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
   }, [baseUrl, isSuperAgent]);
 
   return (
-    <div className="links-table">
-      <div className="header row">
+    <div className="flex flex-col gap-3 text-sm text-white">
+      <div className="hidden grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] gap-3 rounded-2xl bg-[#06243a] px-4 py-3 font-medium text-[#9cc8de] md:grid">
         <div>{ t('frens.links.created_at') }</div>
         { !isSuperAgent ? <div>{ t('frens.links.rakeback') }</div> : null }
         { isSuperAgent ? <div>{ t('frens.links.commission') }</div> : null }
         { !isSuperAgent ? <div>{ t('frens.links.reusable') }</div> : null }
-        <div className="actions"></div>
+        <div></div>
       </div>
       {
         (linksList.length > 0 ? linksList.map((link, index: number) => (
-          <div className="row" key={index}>
-            <div>
-              { (new Date(link.created_at)).toLocaleString() }
+          <div className="grid gap-3 rounded-2xl bg-[#082032] p-4 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] md:items-center" key={index}>
+            <div className="space-y-1">
+              <div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.links.created_at') }</div>
+              <div>{ (new Date(link.created_at)).toLocaleString() }</div>
             </div>
-            { !isSuperAgent ? <div>{link.rakeback}</div> : null }
-            { isSuperAgent ? <div>{link.commission}</div> : null }
-            { !isSuperAgent ? <div>{link.reusable ? 'Yes' : 'No'}</div> : null }
-            <div className="actions">
-              <ReactSVG className="action" src={shareIcon} onClick={() => handleShare(urlsList[index])}></ReactSVG>
-              <ReactSVG className="action" src={copyIcon} onClick={() => handleCopy(urlsList[index])}></ReactSVG>
+            { !isSuperAgent ? <div className="space-y-1"><div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.links.rakeback') }</div><div>{link.rakeback}</div></div> : null }
+            { isSuperAgent ? <div className="space-y-1"><div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.links.commission') }</div><div>{link.commission}</div></div> : null }
+            { !isSuperAgent ? <div className="space-y-1"><div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.links.reusable') }</div><div>{link.reusable ? 'Yes' : 'No'}</div></div> : null }
+            <div className="flex items-center justify-end gap-2">
+              <button className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0d3553] transition hover:bg-[#13466c]" type="button" onClick={() => handleShare(urlsList[index])}>
+                <ReactSVG className="h-5 w-5" src={shareIcon}></ReactSVG>
+              </button>
+              <button className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0d3553] transition hover:bg-[#13466c]" type="button" onClick={() => handleCopy(urlsList[index])}>
+                <ReactSVG className="h-5 w-5" src={copyIcon}></ReactSVG>
+              </button>
             </div>
           </div>
-        )) : <span className="empty">{ t('frens.links.empty') }</span>)
+        )) : <span className="rounded-2xl bg-[#082032] px-4 py-6 text-center text-[#9cc8de]">{ t('frens.links.empty') }</span>)
       }
-      {message ? <span className="empty">{message}</span> : null}
+      {message ? <span className="rounded-2xl bg-[#082032] px-4 py-3 text-center text-[#ffd166]">{message}</span> : null}
     </div>
   );
 };
