@@ -3,11 +3,11 @@
         "http": {
             "baseURL": "https://x.testtty.ru/"
         },
-        "ton": {
-            "manifestURL": "https://testtty.ru/tonconnect-manifest.json"
-        },
         "telegram": {
             "twaURL": "https://t.me/gg_platform_bot/start"
+        },
+        "ton": {
+            "manifestURL": "https://x.testtty.ru/tonconnect-manifest.json"
         }
     }
 }

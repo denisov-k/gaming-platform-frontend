@@ -5,6 +5,18 @@ import TransactionsService, { TransactionDto } from '@/services/Transactions'
 import {useTranslation} from "react-i18next";
 import {ShadowContainer} from "@/ui/shadow-container";
 
+function formatTransactionStatus(status: TransactionDto['status']) {
+  switch (status) {
+    case 'completed':
+      return 'Completed';
+    case 'rejected':
+      return 'Rejected';
+    case 'pending':
+    default:
+      return 'Pending moderation';
+  }
+}
+
 export function TransactionsHistory() {
   const { t } = useTranslation();
 
@@ -47,12 +59,12 @@ export function TransactionsHistory() {
           <div>{t('wallet.history.status')}</div>
         </div>
         {errorMessage ? <span>{errorMessage}</span> : null}
-        {transactions.map((transaction, index) => (
-          <div key={index} className="row">
+        {transactions.map((transaction) => (
+          <div key={transaction.id} className="row">
             <div>{(new Date(transaction.createdAt)).toLocaleString()}</div>
             <div>{transaction.type === 'increase' ? '+' : '-'}{transaction.amount}</div>
             <div>{transaction.reason}</div>
-            <div>{transaction.executed_at ? "Completed" : "In processing" }</div>
+            <div>{formatTransactionStatus(transaction.status)}</div>
           </div>
         ))}
         {!transactions.length && !errorMessage ? <span>No transactions yet.</span> : null}

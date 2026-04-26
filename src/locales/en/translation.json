@@ -18,8 +18,7 @@
   },
   "wallet": {
     "deposit": {
-      "deposit": "Deposit",
-      "connect_wallet": "Connect wallet"
+      "deposit": "Deposit"
     },
     "withdraw": {
       "withdraw": "Withdraw"

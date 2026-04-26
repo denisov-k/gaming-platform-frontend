@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import './index.css';
 
 import depositIcon from '@/assets/images/wallet/deposit.svg';
-import transferIcon from '@/assets/images/wallet/send.svg';
 import withdrawIcon from '@/assets/images/wallet/withdraw.svg';
+import transferIcon from '@/assets/images/wallet/send.svg';
 import historyIcon from '@/assets/images/wallet/history.svg';
 
 import {Tabs} from "@/ui/tabs";

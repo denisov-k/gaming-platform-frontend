@@ -12,12 +12,11 @@ interface ConfigInterface {
             http: {
                 baseURL: string
             },
-            ton: {
-                manifestURL: string,
-                wallet: string
-            },
             telegram: {
                 twaURL: string
+            },
+            ton: {
+                manifestURL: string
             }
         }
     };
@@ -32,12 +31,11 @@ const Config: ConfigInterface = {
             http: {
                 baseURL: ""
             },
-            ton: {
-                manifestURL: "",
-                wallet: ""
-            },
             telegram: {
                 twaURL: ""
+            },
+            ton: {
+                manifestURL: ""
             }
         }
     },

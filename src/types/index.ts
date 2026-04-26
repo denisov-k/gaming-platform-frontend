@@ -16,5 +16,13 @@ export interface User {
   balance: number;
   unclaimed_balance: number;
   role: UserRole;
-  wallet: object;
+  wallet: WalletInfo | null;
+}
+
+export interface WalletInfo {
+  id?: number;
+  address: string;
+  chain: number;
+  publicKey: string;
+  walletStateInit: string;
 }

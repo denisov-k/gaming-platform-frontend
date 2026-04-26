@@ -1,11 +1,23 @@
 import ReactDOM from 'react-dom/client';
 import AppRoot from './App.tsx';
 import WebApp from '@twa-dev/sdk';
+import { Buffer } from 'buffer';
+import { TonConnectUIProvider } from '@tonconnect/ui-react';
 import './index.css';
 import Config from './services/Config';
 import './i18n';
 
 import { AuthProvider } from '@/hooks/use-auth';
+
+declare global {
+  interface Window {
+    Buffer?: typeof Buffer;
+  }
+}
+
+if (typeof window !== 'undefined' && !window.Buffer) {
+  window.Buffer = Buffer;
+}
 
 WebApp.ready();
 
@@ -18,8 +30,10 @@ if (WebApp.version !== '6.0') {
 
 Config.init().then(() => {
   ReactDOM.createRoot(document.getElementById('root')!).render(
-    <AuthProvider>
-      <AppRoot />
-    </AuthProvider>
+    <TonConnectUIProvider manifestUrl={Config.data.api.ton.manifestURL}>
+      <AuthProvider>
+        <AppRoot />
+      </AuthProvider>
+    </TonConnectUIProvider>
   );
 });

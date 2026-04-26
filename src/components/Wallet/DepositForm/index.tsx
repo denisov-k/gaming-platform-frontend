@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ReactSVG } from "react-svg";
+import { beginCell } from '@ton/core';
+import { useTonAddress, useTonConnectUI, useTonWallet } from '@tonconnect/ui-react';
 
-import TransactionsService from '@/services/Transactions';
+import TransactionsService, { type DepositQuoteResponse } from '@/services/Transactions';
 import TonIcon from "@/assets/images/wallet/ton.svg";
 import { useTranslation } from "react-i18next";
 import { ShadowContainer } from "@/ui/shadow-container";
@@ -20,20 +22,70 @@ function scheduleWalletRefresh(checkAuth: () => Promise<void>) {
   refresh();
   window.setTimeout(refresh, 1500);
   window.setTimeout(refresh, 4000);
+  window.setTimeout(refresh, 9000);
 }
+
+type DepositMethod = 'stars' | 'wallet' | 'cryptobot';
+type CryptoAsset = 'TON' | 'USDT' | 'TRX';
+
+const cryptoAssets: CryptoAsset[] = ['TON', 'USDT', 'TRX'];
 
 export function DepositForm() {
   const { t } = useTranslation();
   const { user, checkAuth } = useAuth();
 
-  const [depositValue, setDepositValue] = useState(50);
+  const [balanceAmount, setBalanceAmount] = useState(50);
+  const [method, setMethod] = useState<DepositMethod>('stars');
+  const [cryptoAsset, setCryptoAsset] = useState<CryptoAsset>('TON');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState('');
+  const [quote, setQuote] = useState<DepositQuoteResponse | null>(null);
+  const [isQuoteLoading, setIsQuoteLoading] = useState(false);
 
+  const [tonConnectUI] = useTonConnectUI();
+  const tonWallet = useTonWallet();
+  const tonAddress = useTonAddress();
   const telegramWebApp = getTelegramWebApp();
   const canUseInvoice = Boolean(telegramWebApp?.openInvoice);
+  const canUseTonWallet = Boolean(tonWallet);
+  const paymentPreview = getPaymentPreview(method, balanceAmount, cryptoAsset, quote);
 
-  const handleDeposit = async () => {
+  useEffect(() => {
+    const timeoutId = window.setTimeout(() => {
+      setIsQuoteLoading(true);
+      TransactionsService.getDepositQuote(balanceAmount)
+        .then((nextQuote) => {
+          setQuote(nextQuote);
+        })
+        .catch((error) => {
+          console.error('Failed to load deposit quote:', error);
+          setQuote(null);
+        })
+        .finally(() => {
+          setIsQuoteLoading(false);
+        });
+    }, 250);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
+  }, [balanceAmount]);
+
+  const openUrl = (url: string) => {
+    if (telegramWebApp?.openTelegramLink && url.includes('t.me')) {
+      telegramWebApp.openTelegramLink(url);
+      return;
+    }
+
+    if (telegramWebApp?.openLink) {
+      telegramWebApp.openLink(url);
+      return;
+    }
+
+    window.open(url, '_blank', 'noopener,noreferrer');
+  };
+
+  const handleStarsDeposit = async () => {
     if (!user?.telegram_id) {
       setMessage('Invoice payments are available only for Telegram accounts.');
       return;
@@ -43,7 +95,7 @@ export function DepositForm() {
       setIsSubmitting(true);
       setMessage('');
 
-      const invoice = await TransactionsService.createDepositInvoice(depositValue);
+      const invoice = await TransactionsService.createDepositInvoice(paymentPreview.requestAmount);
 
       if (telegramWebApp?.openInvoice) {
         telegramWebApp.openInvoice(invoice.invoiceUrl, (status) => {
@@ -70,10 +122,8 @@ export function DepositForm() {
 
       if (telegramWebApp?.openTelegramLink) {
         telegramWebApp.openTelegramLink(invoice.invoiceUrl);
-      } else if (telegramWebApp?.openLink) {
-        telegramWebApp.openLink(invoice.invoiceUrl);
       } else {
-        window.open(invoice.invoiceUrl, '_blank', 'noopener,noreferrer');
+        openUrl(invoice.invoiceUrl);
       }
 
       setMessage('Invoice opened. Complete the payment in Telegram, then return here.');
@@ -88,35 +138,276 @@ export function DepositForm() {
     }
   };
 
+  const handleCryptoBotDeposit = async () => {
+    try {
+      setIsSubmitting(true);
+      setMessage('');
+
+      const result = await TransactionsService.createCryptoBotInvoice(paymentPreview.requestAmount, cryptoAsset);
+      const invoiceUrl =
+        result.invoice.mini_app_invoice_url ||
+        result.invoice.web_app_invoice_url ||
+        result.invoice.pay_url ||
+        result.invoice.bot_invoice_url;
+
+      if (!invoiceUrl) {
+        throw new Error('Crypto Bot invoice URL is missing');
+      }
+
+      openUrl(invoiceUrl);
+      setMessage(`Crypto Bot invoice opened for ${cryptoAsset}. Balance will refresh after payment confirmation.`);
+      scheduleWalletRefresh(checkAuth);
+    } catch (error) {
+      if (isApiError(error)) {
+        setMessage(error.message);
+      } else {
+        setMessage('Failed to create Crypto Bot invoice. Please try again.');
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleWalletDeposit = async () => {
+    if (!tonWallet) {
+      await tonConnectUI.openModal();
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+      setMessage('');
+
+      if (!user?.wallet && tonWallet.account) {
+        await TransactionsService.connectWallet({
+          address: tonWallet.account.address,
+          chain: Number(tonWallet.account.chain),
+          publicKey: tonWallet.account.publicKey || 'unknown',
+          walletStateInit: tonWallet.account.walletStateInit || 'unknown',
+        });
+        await checkAuth();
+      }
+
+      const result = await TransactionsService.createWalletDeposit(paymentPreview.requestAmount);
+      const payload = buildCommentPayload(result.memo);
+
+      await tonConnectUI.sendTransaction({
+        validUntil: Math.floor(Date.now() / 1000) + 600,
+        messages: [
+          {
+            address: result.treasuryAddress,
+            amount: toNanoString(result.paymentAmount),
+            payload,
+          }
+        ]
+      });
+
+      setMessage('Transfer sent. Balance will refresh after TON confirmation.');
+      scheduleWalletRefresh(checkAuth);
+    } catch (error) {
+      if (isApiError(error)) {
+        setMessage(error.message);
+      } else {
+        setMessage('Failed to create wallet payment. Please try again.');
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleDeposit = async () => {
+    if (method === 'wallet') {
+      await handleWalletDeposit();
+      return;
+    }
+
+    if (method === 'cryptobot') {
+      await handleCryptoBotDeposit();
+      return;
+    }
+
+    await handleStarsDeposit();
+  };
+
   return (
     <ShadowContainer>
       <div id="deposit-form" className="form">
         <div className="method">
           <ReactSVG src={TonIcon} className="icon" />
-          <span className="title">Telegram Stars</span>
+          <span className="title">Top up balance</span>
+        </div>
+        <div className="method-switcher">
+          <button className={method === 'stars' ? 'active' : ''} type="button" onClick={() => setMethod('stars')}>Stars</button>
+          <button className={method === 'wallet' ? 'active' : ''} type="button" onClick={() => setMethod('wallet')}>Wallet</button>
+          <button className={method === 'cryptobot' ? 'active' : ''} type="button" onClick={() => setMethod('cryptobot')}>Crypto Bot</button>
         </div>
         <div className="inputs">
-          <input
-            className="dollar"
-            type="number"
-            min="1"
-            max="100000"
-            step="1"
-            placeholder="Amount"
-            value={depositValue}
-            onChange={(e) => setDepositValue(Number(e.target.value))}
-          />
+          {method === 'cryptobot' ? (
+            <div className="asset-switcher">
+              {cryptoAssets.map((asset) => (
+                <button
+                  key={asset}
+                  className={cryptoAsset === asset ? 'active' : ''}
+                  type="button"
+                  onClick={() => setCryptoAsset(asset)}
+                >
+                  {asset}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <div className="amount-grid">
+            <label className="amount-field">
+              <span>Balance top-up</span>
+              <input
+                className="dollar"
+                type="number"
+                min="1"
+                max="100000"
+                step="1"
+                placeholder="Balance amount"
+                value={balanceAmount}
+                onChange={(e) => setBalanceAmount(normalizeBalanceAmount(e.target.value))}
+              />
+            </label>
+            <label className="amount-field readonly">
+              <span>{paymentPreview.label}</span>
+              <input
+                type="text"
+                value={isQuoteLoading ? 'Loading quote...' : paymentPreview.displayValue}
+                readOnly
+              />
+            </label>
+          </div>
           <div className="button" onClick={() => void handleDeposit()}>
-            {isSubmitting ? 'Creating invoice...' : t('wallet.deposit.deposit')}
+            {isSubmitting ? 'Processing...' : t('wallet.deposit.deposit')}
           </div>
         </div>
         <span className="title" style={{ fontSize: 14 }}>
-          {canUseInvoice
+          {method === 'stars' && canUseInvoice
             ? 'Pay with Telegram Stars and top up your internal balance 1:1.'
-            : 'Open this screen inside Telegram to pay with Stars.'}
+            : null}
+          {method === 'stars' && !canUseInvoice
+            ? 'Open this screen inside Telegram to pay with Stars.'
+            : null}
+          {method === 'wallet'
+            ? canUseTonWallet
+              ? `Connected wallet: ${shortenAddress(tonAddress || user?.wallet?.address || '')}`
+              : 'Connect a TON wallet and send a transfer to the platform treasury.'
+            : null}
+          {method === 'cryptobot'
+            ? 'Enter the balance amount once, then pay the converted amount in Crypto Bot.'
+            : null}
+        </span>
+        <span className="title" style={{ fontSize: 12 }}>
+          {method === 'stars'
+            ? 'Stars invoices use whole XTR values.'
+            : 'The preview field shows how much will be charged in the selected payment method.'}
         </span>
         {message ? <span className="title" style={{ fontSize: 14 }}>{message}</span> : null}
       </div>
     </ShadowContainer>
   );
+}
+
+function normalizeBalanceAmount(value: string) {
+  const amount = Math.round(Number(value));
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    return 1;
+  }
+
+  return amount;
+}
+
+function getPaymentPreview(
+  method: DepositMethod,
+  balanceAmount: number,
+  cryptoAsset: CryptoAsset,
+  quote: DepositQuoteResponse | null
+) {
+  if (quote) {
+    if (method === 'wallet') {
+      return {
+        requestAmount: quote.balanceAmount,
+        displayValue: `${formatDisplayAmount(quote.methods.wallet.amount)} ${quote.methods.wallet.currency}`,
+        label: 'You will pay',
+      };
+    }
+
+    if (method === 'cryptobot') {
+      const cryptoQuote = quote.methods.cryptobot[cryptoAsset];
+
+      return {
+        requestAmount: quote.balanceAmount,
+        displayValue: `${formatDisplayAmount(cryptoQuote.amount)} ${cryptoQuote.currency}`,
+        label: 'You will pay',
+      };
+    }
+
+    return {
+      requestAmount: quote.balanceAmount,
+      displayValue: `${quote.methods.stars.amount} ${quote.methods.stars.currency}`,
+      label: 'You will pay',
+    };
+  }
+
+  const normalizedAmount = normalizeBalanceAmount(String(balanceAmount));
+
+  if (method === 'wallet') {
+    return {
+      requestAmount: normalizedAmount,
+      displayValue: `${formatDisplayAmount(normalizedAmount)} TON`,
+      label: 'You will pay',
+    };
+  }
+
+  if (method === 'cryptobot') {
+    return {
+      requestAmount: normalizedAmount,
+      displayValue: `${formatDisplayAmount(normalizedAmount)} ${cryptoAsset}`,
+      label: 'You will pay',
+    };
+  }
+
+  return {
+    requestAmount: normalizedAmount,
+    displayValue: `${normalizedAmount} XTR`,
+    label: 'You will pay',
+  };
+}
+
+function toNanoString(value: number) {
+  return String(Math.round(Number(value) * 1_000_000_000));
+}
+
+function buildCommentPayload(comment: string) {
+  const cell = beginCell().storeUint(0, 32).storeStringTail(comment).endCell();
+  return toBase64(cell.toBoc());
+}
+
+function toBase64(data: Uint8Array) {
+  let binary = '';
+
+  data.forEach((byte) => {
+    binary += String.fromCharCode(byte);
+  });
+
+  return window.btoa(binary);
+}
+
+function shortenAddress(value: string) {
+  if (!value) {
+    return 'not connected';
+  }
+
+  if (value.length <= 12) {
+    return value;
+  }
+
+  return `${value.slice(0, 6)}...${value.slice(-4)}`;
+}
+
+function formatDisplayAmount(value: number) {
+  return Number(value).toFixed(4).replace(/\.?0+$/, '');
 }

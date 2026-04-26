@@ -17,6 +17,7 @@ export function normalizeUser(user: User | null): User | null {
     agency: toNumber(user.agency),
     balance: toNumber(user.balance),
     unclaimed_balance: toNumber(user.unclaimed_balance),
+    wallet: user.wallet ?? null,
   };
 }
 
