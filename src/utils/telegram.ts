@@ -2,6 +2,7 @@ export interface TelegramWebApp {
   initData?: string;
   openTelegramLink: (url: string) => void;
   openLink: (url: string) => void;
+  openInvoice?: (url: string, callback?: (status: 'paid' | 'cancelled' | 'failed' | 'pending' | string) => void) => void;
   HapticFeedback?: {
     impactOccurred: (style: 'light' | 'medium' | 'heavy' | 'rigid' | 'soft') => void;
     notificationOccurred: (type: 'error' | 'success' | 'warning') => void;

@@ -1,158 +1,122 @@
-import Config from "@/services/Config";
-import { useState, useEffect } from 'react';
-import './index.css';
-import {THEME, TonConnectUI, ConnectedWallet } from "@tonconnect/ui";
-import { useAuth } from "@/hooks/use-auth";
+import { useState } from 'react';
+import { ReactSVG } from "react-svg";
 
-import TransactionsService from '@/services/Transactions'
-import {ReactSVG} from "react-svg";
-
+import TransactionsService from '@/services/Transactions';
 import TonIcon from "@/assets/images/wallet/ton.svg";
-import {useTranslation} from "react-i18next";
-import {ShadowContainer} from "@/ui/shadow-container";
+import { useTranslation } from "react-i18next";
+import { ShadowContainer } from "@/ui/shadow-container";
+import { useAuth } from "@/hooks/use-auth";
+import { getTelegramWebApp } from "@/utils/telegram";
+import { isApiError } from "@/services/ApiError";
 
-async function onConnectWalletClick(tonConnect: TonConnectUI | undefined) {
-  if (!tonConnect)
-    return;
+import './index.css';
 
-  await tonConnect.openModal();
-}
-
-async function onSendTransactionClick(depositValue: number, depositWallet: string, tonConnect: TonConnectUI | undefined) {
-  if (!tonConnect)
-    return;
-
-  const transaction = {
-    validUntil: Math.floor(Date.now() / 1000) + 60, // 60 sec
-    messages: [
-      {
-        address: depositWallet,
-        amount: `${1000000000 * depositValue}`
-      }
-    ]
-  }
-
-  try {
-    const result = await tonConnect.sendTransaction(transaction);
-    console.log(result);
-  } catch (e) {
-    console.error(e);
-  }
-
-}
-
-function tcRootFix() {
-  const defineCustomElement = CustomElementRegistry.prototype.define;
-  CustomElementRegistry.prototype.define = function define(name, constructor, options) {
-    if (name == 'tc-root') {
-      return;
-    }
-    return defineCustomElement.call(this, name, constructor, options);
+function scheduleWalletRefresh(checkAuth: () => Promise<void>) {
+  const refresh = () => {
+    void checkAuth();
+    window.dispatchEvent(new CustomEvent('wallet:history-updated'));
   };
+
+  refresh();
+  window.setTimeout(refresh, 1500);
+  window.setTimeout(refresh, 4000);
 }
 
 export function DepositForm() {
   const { t } = useTranslation();
+  const { user, checkAuth } = useAuth();
 
-  const [tonConnect, setTonConnect] = useState<TonConnectUI>();
-  const [wallet, setWallet] = useState<unknown>();
-  const [depositWallet, setDepositWallet] = useState<string>("");
-  const [depositValue, setDepositValue] = useState(0.01);
-  const { user } = useAuth();
+  const [depositValue, setDepositValue] = useState(50);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [message, setMessage] = useState('');
 
-  useEffect(() => {
-    tcRootFix();
-  }, []);
+  const telegramWebApp = getTelegramWebApp();
+  const canUseInvoice = Boolean(telegramWebApp?.openInvoice);
 
-  useEffect(() => {
-    if (wallet && !user?.wallet) {
-      localStorage.clear();
-    }
-  }, [user?.wallet, wallet]);
-
-  useEffect(() => {
-    TransactionsService.getDepositWallet().then((response) => {
-      setDepositWallet(response.wallet);
-    }).catch(error => {
-      console.error('Failed to get wallet for deposit:', error)
-    })
-  }, []);
-
-  useEffect(() => {
-    const manifestUrl = Config.data?.api.ton.manifestURL;
-    if (!manifestUrl) {
+  const handleDeposit = async () => {
+    if (!user?.telegram_id) {
+      setMessage('Invoice payments are available only for Telegram accounts.');
       return;
     }
 
-    const connect = new TonConnectUI({
-      manifestUrl,
-      uiPreferences: {
-        theme: THEME.DARK
-      },
-      widgetRootId: 'deposit-form'
-    });
+    try {
+      setIsSubmitting(true);
+      setMessage('');
 
-    if (!user?.wallet)
-      console.log(connect.connector.connected ? 'Wallet is already connected': 'Wallet is not connected');
+      const invoice = await TransactionsService.createDepositInvoice(depositValue);
 
-    connect.onStatusChange(async (status: ConnectedWallet | null) => {
-      console.log(status);
+      if (telegramWebApp?.openInvoice) {
+        telegramWebApp.openInvoice(invoice.invoiceUrl, (status) => {
+          if (status === 'paid' || status === 'pending') {
+            setMessage('Payment received. Balance will refresh in a few seconds.');
+            scheduleWalletRefresh(checkAuth);
+            return;
+          }
 
-      if (!status?.account)
+          if (status === 'cancelled') {
+            setMessage('Payment was cancelled.');
+            return;
+          }
+
+          if (status === 'failed') {
+            setMessage('Payment failed. Please try again.');
+            return;
+          }
+
+          setMessage(`Invoice status: ${status}`);
+        });
         return;
-
-      try {
-        await TransactionsService.connectWallet(status.account)
-      } catch (error) {
-        console.error('Failed to connect wallet:', error);
-        await connect.connector.disconnect();
       }
-    });
 
-    connect.onSingleWalletModalStateChange(() => {
-      setWallet(connect.wallet)
-    });
+      if (telegramWebApp?.openTelegramLink) {
+        telegramWebApp.openTelegramLink(invoice.invoiceUrl);
+      } else if (telegramWebApp?.openLink) {
+        telegramWebApp.openLink(invoice.invoiceUrl);
+      } else {
+        window.open(invoice.invoiceUrl, '_blank', 'noopener,noreferrer');
+      }
 
-    setTonConnect(connect);
-
-    return () => {
-      connect.connector.disconnect().catch(() => {});
-    };
-
-  }, [user?.wallet])
+      setMessage('Invoice opened. Complete the payment in Telegram, then return here.');
+    } catch (error) {
+      if (isApiError(error)) {
+        setMessage(error.message);
+      } else {
+        setMessage('Failed to create invoice. Please try again.');
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <ShadowContainer>
       <div id="deposit-form" className="form">
         <div className="method">
           <ReactSVG src={TonIcon} className="icon" />
-          <span className="title">TON</span>
+          <span className="title">Telegram Stars</span>
         </div>
-        {user?.wallet && wallet ? (
-          <div className="inputs">
-            <input
-              className="dollar"
-              type="number" min="0.01" max="1000000"
-              placeholder="Number of coins"
-              defaultValue={depositValue}
-              onChange={(e) => setDepositValue(Number(e.target.value))}
-            />
-            <div className="button"
-              onClick={() => onSendTransactionClick(depositValue, depositWallet, tonConnect)}
-            >
-              { t('wallet.deposit.deposit') }
-            </div>
+        <div className="inputs">
+          <input
+            className="dollar"
+            type="number"
+            min="1"
+            max="100000"
+            step="1"
+            placeholder="Amount"
+            value={depositValue}
+            onChange={(e) => setDepositValue(Number(e.target.value))}
+          />
+          <div className="button" onClick={() => void handleDeposit()}>
+            {isSubmitting ? 'Creating invoice...' : t('wallet.deposit.deposit')}
           </div>
-        ) : (
-          <div className="inputs">
-            <div className="button"
-              onClick={() => onConnectWalletClick(tonConnect)}
-            >
-              { t('wallet.deposit.connect_wallet') }
-            </div>
-          </div>
-        )}
+        </div>
+        <span className="title" style={{ fontSize: 14 }}>
+          {canUseInvoice
+            ? 'Pay with Telegram Stars and top up your internal balance 1:1.'
+            : 'Open this screen inside Telegram to pay with Stars.'}
+        </span>
+        {message ? <span className="title" style={{ fontSize: 14 }}>{message}</span> : null}
       </div>
     </ShadowContainer>
-);
+  );
 }

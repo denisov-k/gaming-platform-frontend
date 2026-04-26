@@ -10,6 +10,7 @@ export interface User {
   name: string | null;
   email: string;
   photo_url: string;
+  telegram_id?: number | null;
   rakeback: number;
   agency: number;
   balance: number;

@@ -8,14 +8,17 @@ export interface TransactionDto {
   executed_at: string | null;
 }
 
-export interface DepositWalletResponse {
-  wallet: string;
+export interface DepositInvoiceResponse {
+  invoiceUrl: string;
+  payload: string;
+  amount: number;
+  currency: string;
 }
 
 const transport = new ServiceTransport();
 
-const getDepositWallet = async (): Promise<DepositWalletResponse> =>
-  transport.request('/transactions/deposit', {}, 'post').then((res) => res.data);
+const createDepositInvoice = async (value: number): Promise<DepositInvoiceResponse> =>
+  transport.request('/transactions/deposit', { value }, 'post').then((res) => res.data);
 
 const connectWallet = async (payload: object): Promise<unknown> =>
   transport.request('/transactions/connect_wallet', payload, 'post').then((res) => res.data);
@@ -30,7 +33,7 @@ const withdraw = async (value: number): Promise<unknown> =>
   transport.request('/transactions/withdraw', { value }, 'post').then((res) => res.data);
 
 const transactionsService = {
-  getDepositWallet,
+  createDepositInvoice,
   connectWallet,
   getHistory,
   transfer,
