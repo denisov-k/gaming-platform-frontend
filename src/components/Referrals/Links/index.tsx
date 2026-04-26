@@ -9,9 +9,12 @@ import { getTelegramWebApp } from "@/utils/telegram";
 import copyIcon from '@/assets/images/referrals/copy.svg';
 import shareIcon from '@/assets/images/referrals/share.svg';
 import {
+  appActionIconButtonClass,
   appEmptyStateClass,
+  appKickerClass,
   appMutedPanelClass,
   appStatusSuccessClass,
+  appSubtitleClass,
   appStatusWarningClass,
   appTableHeaderClass,
   appTableRowClass,
@@ -66,7 +69,11 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
   return (
     <div className="flex flex-col gap-3 text-sm text-white">
       <div className={appMutedPanelClass}>
-        <span className={appTitleClass}>Generated links</span>
+        <div className="flex flex-col gap-1">
+          <span className={appKickerClass}>Links</span>
+          <span className={appTitleClass}>Generated links</span>
+          <span className={appSubtitleClass}>Reuse or share your invite links directly from Telegram.</span>
+        </div>
       </div>
       <div className={`${appTableHeaderClass} hidden md:grid md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto]`}>
         <div>{ t('frens.links.created_at') }</div>
@@ -79,17 +86,17 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
         (linksList.length > 0 ? linksList.map((link, index: number) => (
           <div className={`${appTableRowClass} grid gap-3 p-4 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] md:items-center`} key={index}>
             <div className="space-y-1">
-              <div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.links.created_at') }</div>
+              <div className={`${appKickerClass} md:hidden`}>{ t('frens.links.created_at') }</div>
               <div>{ (new Date(link.created_at)).toLocaleString() }</div>
             </div>
-            { !isSuperAgent ? <div className="space-y-1"><div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.links.rakeback') }</div><div>{link.rakeback}</div></div> : null }
-            { isSuperAgent ? <div className="space-y-1"><div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.links.commission') }</div><div>{link.commission}</div></div> : null }
-            { !isSuperAgent ? <div className="space-y-1"><div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.links.reusable') }</div><div>{link.reusable ? 'Yes' : 'No'}</div></div> : null }
+            { !isSuperAgent ? <div className="space-y-1"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.rakeback') }</div><div>{link.rakeback}</div></div> : null }
+            { isSuperAgent ? <div className="space-y-1"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.commission') }</div><div>{link.commission}</div></div> : null }
+            { !isSuperAgent ? <div className="space-y-1"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.reusable') }</div><div>{link.reusable ? 'Yes' : 'No'}</div></div> : null }
             <div className="flex items-center justify-end gap-2">
-              <button className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0d3553] transition hover:bg-[#13466c]" type="button" onClick={() => handleShare(urlsList[index])}>
+              <button className={appActionIconButtonClass} type="button" onClick={() => handleShare(urlsList[index])}>
                 <ReactSVG className="h-5 w-5" src={shareIcon}></ReactSVG>
               </button>
-              <button className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0d3553] transition hover:bg-[#13466c]" type="button" onClick={() => handleCopy(urlsList[index])}>
+              <button className={appActionIconButtonClass} type="button" onClick={() => handleCopy(urlsList[index])}>
                 <ReactSVG className="h-5 w-5" src={copyIcon}></ReactSVG>
               </button>
             </div>

@@ -1,4 +1,5 @@
 import { FC, useMemo, useState, useEffect } from 'react';
+import { cn } from "@/lib/utils";
 
 import { useTranslation } from "react-i18next";
 import { collect, getReferrals, getReferralsInfo, ReferralRow } from "@/services/Refs.ts";
@@ -6,10 +7,12 @@ import { ShadowContainer } from "@/ui/shadow-container";
 import { useAuth } from "@/hooks/use-auth";
 import {
   appEmptyStateClass,
+  appKickerClass,
   appMutedPanelClass,
   appPrimaryButtonClassName,
   appSectionClass,
   appStatusSuccessClass,
+  appSubtitleClass,
   appStatusWarningClass,
   appTableHeaderClass,
   appTableRowClass,
@@ -89,9 +92,12 @@ export const InviteStats: FC = () => {
   return (
     <ShadowContainer>
       <div id="frens-collecting" className={appSectionClass}>
-        <span className={appTitleClass}>{ t('frens.navigation.collect') }</span>
+        <div className="flex flex-col gap-1">
+          <span className={appKickerClass}>Referrals</span>
+          <span className={appTitleClass}>{ t('frens.navigation.collect') }</span>
+        </div>
         <div className={appMutedPanelClass}>
-          <p className="text-sm leading-6 text-[#d8eff9]">Review your referral earnings, see the latest collection state and collect available rewards.</p>
+          <p className={appSubtitleClass}>Review your referral earnings, see the latest collection state and collect available rewards.</p>
         </div>
         <div className="flex flex-col gap-3">
           <div className={`${appTableHeaderClass} hidden md:grid md:grid-cols-[110px_minmax(0,1fr)_120px]`}>
@@ -102,17 +108,17 @@ export const InviteStats: FC = () => {
           {
             (friendsList.length > 0 ? friendsList.map((friend: FriendRow, index: number) => (
               <div className={`${appTableRowClass} grid gap-3 p-4 md:grid-cols-[110px_minmax(0,1fr)_120px] md:items-center`} key={index}>
-                <div className="space-y-1"><div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.rewards.id') }</div><div>{friend.id}</div></div>
-                <div className="space-y-1"><div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.rewards.name') }</div><div>{friend.name}</div></div>
-                <div className="space-y-1"><div className="text-xs uppercase tracking-wide text-[#9cc8de] md:hidden">{ t('frens.rewards.earnings') }</div><div>{friend.earnings.toFixed(2)}</div></div>
+                <div className="space-y-1"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.id') }</div><div>{friend.id}</div></div>
+                <div className="space-y-1"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.name') }</div><div>{friend.name}</div></div>
+                <div className="space-y-1"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.earnings') }</div><div>{friend.earnings.toFixed(2)}</div></div>
               </div>
             )) : <span className={appEmptyStateClass}>{ t('frens.rewards.empty') }</span>)
           }
         </div>
-        <div className='grid gap-2 rounded-2xl bg-[#06243a] px-4 py-3 text-sm text-[#d8eff9]'>
-          <span className='text-[#9cc8de]'>{ t('frens.rewards.date') } {date}</span>
+        <div className={`${appMutedPanelClass} grid gap-2 text-sm text-[var(--color-text)]`}>
+          <span className={appKickerClass}>{ t('frens.rewards.date') } {date}</span>
           <span>{ t('frens.rewards.last_collect') } {lastCollection}</span>
-          <span className='font-semibold text-white'>{ t('frens.rewards.total') } ${uncollectedTotal.toFixed(2)}</span>
+          <span className='text-base font-semibold text-white'>{ t('frens.rewards.total') } ${uncollectedTotal.toFixed(2)}</span>
         </div>
         <button className={appPrimaryButtonClassName()} disabled={isCollecting} type="button" onClick={() => void handleCollect()}>
           <span>{ isCollecting ? 'Processing...' : t('frens.rewards.collect') }</span>

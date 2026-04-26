@@ -37,7 +37,7 @@ const Navigation = () => {
   }
 
   return (
-    <div id="navigation" className="my-2 flex w-full justify-around gap-2 text-[9px] font-bold uppercase tracking-[0.08em] text-[#3b92bb]">
+    <div id="navigation" className="my-2 flex w-full justify-around gap-2 text-[9px] font-bold uppercase tracking-[0.08em] text-[var(--color-primary)]">
       {routes.map(route => (
         <button key={route.path}
              type="button"

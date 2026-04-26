@@ -3,15 +3,22 @@
 @tailwind utilities;
 
 :root {
-  --color-danger: rgb(255, 58, 80);
-  --color-purple: rgb(154, 62, 224);
-  --color-text: rgb(209, 209, 212);
-  --color-disabled: rgb(110, 111, 115);
-  --color-border: rgba(209, 209, 212, 0.15);
-  --color-background: rgb(24, 26, 30);
-  --color-overlay: rgba(59, 146, 187, 0.5);
-  --color-overlay-strong: rgba(59, 146, 187, 0.75);
-  --color-primary: rgb(59, 146, 187);
+  --color-danger: rgb(255, 92, 116);
+  --color-text: rgb(230, 241, 247);
+  --color-muted: rgb(152, 190, 208);
+  --color-disabled: rgb(91, 111, 123);
+  --color-border: rgba(125, 184, 211, 0.18);
+  --color-background: rgb(10, 18, 26);
+  --color-background-soft: rgb(16, 30, 42);
+  --color-surface: rgb(18, 38, 54);
+  --color-surface-strong: rgb(22, 48, 68);
+  --color-primary: rgb(91, 184, 215);
+  --color-primary-strong: rgb(122, 207, 234);
+  --color-overlay: rgba(91, 184, 215, 0.18);
+  --color-overlay-strong: rgba(91, 184, 215, 0.32);
+  --radius-shell: 28px;
+  --radius-card: 24px;
+  --radius-control: 18px;
 
   height: 100%;
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -45,11 +52,13 @@ body {
   justify-content: center;
   min-width: 320px;
   height: 100%;
-  background: #1d1d1d;
+  background:
+    radial-gradient(circle at top, rgba(91, 184, 215, 0.12), transparent 32%),
+    linear-gradient(180deg, #091119 0%, #0d1721 45%, #0a121a 100%);
 }
 
 input {
-  color: black;
+  color: inherit;
   font-weight: 500;
 }
 
@@ -60,7 +69,8 @@ h1 {
 
 button:focus,
 button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(122, 207, 234, 0.24);
 }
 
 @font-face {
@@ -78,7 +88,10 @@ button:focus-visible {
   justify-content: space-between;
   font-size: 14px;
   font-family: Montserrat, serif;
-  background: var(--color-background);
+  background:
+    linear-gradient(180deg, rgba(21, 40, 56, 0.98) 0%, rgba(11, 21, 31, 0.98) 100%);
+  color: var(--color-text);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
 }
 
 .text-gradient-dark {

@@ -11,13 +11,17 @@ import { isApiError } from '@/services/ApiError'
 import {
   appContentWidthClass,
   appErrorTextClass,
+  appFormActionsClass,
+  appFormFieldsClass,
   appFieldGroupClass,
   appFormCardClass,
   appInputClassName,
+  appKickerClass,
   appLinkRowClass,
   appMutedPanelClass,
   appPrimaryButtonClassName,
   appSuccessTextClass,
+  appSubtitleClass,
   appTitleClass,
 } from '@/ui/app-styles'
 
@@ -94,49 +98,57 @@ export default function Reset() {
           <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
         </div>
         <div className={appMutedPanelClass}>
-          <p className="text-sm leading-6 text-[#d8eff9]">Enter your email and we will show the next recovery step available for this account.</p>
+          <p className={appKickerClass}>Support flow</p>
+          <p className={`${appSubtitleClass} mt-2`}>Enter your email and we will show the next recovery step available for this account.</p>
         </div>
       </div>
       <form className={appFormCardClass} onSubmit={(e) => {
         e.preventDefault()
         handleSubmit(formData)
       }}>
-        <span className={appTitleClass}>Password reset</span>
-        <div className={appFieldGroupClass}>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            placeholder="Enter your email"
-            className={appInputClassName(errors.email ? 'border-red-500' : '')}
-          />
-          {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
+        <div className="flex flex-col gap-1">
+          <span className={appKickerClass}>Authentication</span>
+          <span className={appTitleClass}>Password reset</span>
         </div>
-        {errors.submit && <p className={`text-center ${appErrorTextClass}`}>{errors.submit}</p>}
-        {successMessage && <p className={`text-center ${appSuccessTextClass}`}>{successMessage}</p>}
-        <button
-          className={appPrimaryButtonClassName()}
-          type="submit"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? 'Reseting...' : 'Reset'}
-        </button>
-        <div className={appLinkRowClass}>
-          <Link
-            to="/signup"
-            className="transition hover:text-white"
+        <div className={appFormFieldsClass}>
+          <div className={appFieldGroupClass}>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              placeholder="Enter your email"
+              className={appInputClassName(errors.email ? 'border-red-500' : '')}
+            />
+            {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
+          </div>
+        </div>
+        <div className={appFormActionsClass}>
+          {errors.submit && <p className={`text-center ${appErrorTextClass}`}>{errors.submit}</p>}
+          {successMessage && <p className={`text-center ${appSuccessTextClass}`}>{successMessage}</p>}
+          <button
+            className={appPrimaryButtonClassName()}
+            type="submit"
+            disabled={isSubmitting}
           >
-            Registration
-          </Link>
-		  <Link
-            to="/signin"
-            className="transition hover:text-white"
-          >
-            Login
-          </Link>
+            {isSubmitting ? 'Reseting...' : 'Reset'}
+          </button>
+          <div className={appLinkRowClass}>
+            <Link
+              to="/signup"
+              className="transition hover:text-white"
+            >
+              Registration
+            </Link>
+		    <Link
+              to="/signin"
+              className="transition hover:text-white"
+            >
+              Login
+            </Link>
+          </div>
         </div>
       </form>
     </div>

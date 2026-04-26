@@ -33,7 +33,7 @@ const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
 
   return (
     <div className="flex h-full w-full flex-col items-stretch">
-      <div className="my-1 flex w-full justify-around gap-2 text-[9px] font-bold uppercase tracking-[0.08em] text-[#3b92bb]">
+      <div className="my-1 flex w-full justify-around gap-2 text-[9px] font-bold uppercase tracking-[0.08em] text-[var(--color-primary)]">
         {tabs.map((tab, index) => (
           <button key={index}
                type="button"

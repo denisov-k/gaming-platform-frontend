@@ -7,17 +7,19 @@ import {useTranslation} from "react-i18next";
 import {
   appFieldLabelClass,
   appInputClassName,
+  appKickerClass,
   appMutedPanelClass,
   appOutlineButtonClassName,
   appSectionClass,
+  appSubtitleClass,
   appTitleClass,
 } from "@/ui/app-styles";
 
 function ProfileRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex w-full items-center justify-between gap-3">
+    <div className="flex w-full items-center justify-between gap-3 rounded-[20px] border border-[rgba(125,184,211,0.08)] bg-[rgba(9,23,34,0.42)] px-3 py-3">
       <label className={appFieldLabelClass}>{label}</label>
-      <input className={appInputClassName("w-[190px] text-sm text-[#b6b6b6]")} defaultValue={value} readOnly />
+      <input className={appInputClassName("w-[190px] border-0 bg-transparent px-0 text-right text-sm text-[var(--color-text)] focus:border-0")} defaultValue={value} readOnly />
     </div>
   );
 }
@@ -39,9 +41,12 @@ export default function Profile() {
 
   return (
     <div id='profile' className={appSectionClass}>
-      <span className={appTitleClass}>Profile</span>
+      <div className="flex flex-col gap-1">
+        <span className={appKickerClass}>Account</span>
+        <span className={appTitleClass}>Profile</span>
+      </div>
       <div className={appMutedPanelClass}>
-        <p className="text-sm leading-6 text-[#d8eff9]">Review your account details, current balance and change the interface language.</p>
+        <p className={appSubtitleClass}>Review your account details, current balance and change the interface language.</p>
       </div>
       <div className='flex w-full flex-col gap-3'>
         <ProfileRow label={t('profile.id')} value={String(user?.id ?? '-')} />

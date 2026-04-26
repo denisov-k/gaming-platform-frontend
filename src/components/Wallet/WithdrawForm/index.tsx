@@ -7,11 +7,15 @@ import {ReactSVG} from "react-svg";
 import TonIcon from "@/assets/images/wallet/ton.svg";
 import { isApiError } from '@/services/ApiError';
 import {
+  appFormActionsClass,
+  appFormFieldsClass,
   appInputClassName,
   appInputWithIconClass,
+  appKickerClass,
   appMutedPanelClass,
   appOutlineButtonClassName,
   appSectionClass,
+  appSubtitleClass,
   appStatusSuccessClass,
   appStatusWarningClass,
   appTitleClass,
@@ -45,33 +49,38 @@ export function WithdrawForm() {
       <div id="withdraw-form" className={appSectionClass}>
         <div className="flex flex-col items-center gap-2">
           <ReactSVG src={TonIcon} className="my-1" />
+          <span className={appKickerClass}>Wallet</span>
           <span className={`${appTitleClass} flex py-1`}>TON withdrawal</span>
         </div>
         <div className={appMutedPanelClass}>
-          <span className="text-sm leading-6 text-[#d8eff9]">Submit a payout request with your TON address. The request will go through moderation before processing.</span>
+          <span className={appSubtitleClass}>Submit a payout request with your TON address. The request will go through moderation before processing.</span>
         </div>
-        <input
-          className={appInputClassName()}
-          type="text"
-          placeholder="TON wallet address"
-          value={payoutAddress}
-          onChange={(e) => setPayoutAddress(e.target.value)}
-        />
-        <input
-          className={appInputClassName(`bg-[url('/src/assets/images/wallet/dollar.svg')] ${appInputWithIconClass}`)}
-          type="number" min="0.01" max={user?.balance} step="0.01"
-          placeholder="Number of coins"
-          value={withdrawValue}
-          onChange={(e) => setWithdrawValue(Number(e.target.value))}
-        />
-        <button
-          className={appOutlineButtonClassName()}
-          type="button"
-          onClick={() => void onWithdrawClick()}
-        >
-          {isSubmitting ? 'Processing...' : 'Request withdrawal'}
-        </button>
-        {message ? <span className={message.includes('moderation') ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
+        <div className={appFormFieldsClass}>
+          <input
+            className={appInputClassName()}
+            type="text"
+            placeholder="TON wallet address"
+            value={payoutAddress}
+            onChange={(e) => setPayoutAddress(e.target.value)}
+          />
+          <input
+            className={appInputClassName(`bg-[url('/src/assets/images/wallet/dollar.svg')] ${appInputWithIconClass}`)}
+            type="number" min="0.01" max={user?.balance} step="0.01"
+            placeholder="Number of coins"
+            value={withdrawValue}
+            onChange={(e) => setWithdrawValue(Number(e.target.value))}
+          />
+        </div>
+        <div className={appFormActionsClass}>
+          <button
+            className={appOutlineButtonClassName()}
+            type="button"
+            onClick={() => void onWithdrawClick()}
+          >
+            {isSubmitting ? 'Processing...' : 'Request withdrawal'}
+          </button>
+          {message ? <span className={message.includes('moderation') ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
+        </div>
       </div>
     </ShadowContainer>
   );

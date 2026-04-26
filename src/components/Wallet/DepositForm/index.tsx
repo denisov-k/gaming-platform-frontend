@@ -18,6 +18,7 @@ import {
   appInfoTextClass,
   appInputClassName,
   appInputReadonlyClass,
+  appKickerClass,
   appMutedPanelClass,
   appPrimaryButtonClassName,
   appSegmentButtonClassName,
@@ -249,7 +250,10 @@ export function DepositForm() {
       <div id="deposit-form" className={appSectionClass}>
         <div className="flex items-center gap-3">
           <ReactSVG src={TonIcon} className="h-8 w-8 shrink-0" />
-          <span className={appTitleClass}>Top up balance</span>
+          <div className="flex flex-col gap-1">
+            <span className={appKickerClass}>Wallet</span>
+            <span className={appTitleClass}>Top up balance</span>
+          </div>
         </div>
         <div className={`${appSegmentedClass} grid-cols-3`}>
           <button className={appSegmentButtonClassName(method === 'stars')} type="button" onClick={() => setMethod('stars')}>Stars</button>
@@ -304,7 +308,7 @@ export function DepositForm() {
             {isSubmitting ? 'Processing...' : t('wallet.deposit.deposit')}
           </button>
         </div>
-        <div className={appMutedPanelClass}>
+        <div className={`${appMutedPanelClass} gap-2`}>
           <span className={appInfoTextClass}>
             {method === 'stars' && canUseInvoice
               ? 'Pay with Telegram Stars and top up your internal balance 1:1.'

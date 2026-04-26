@@ -10,17 +10,20 @@ export default function Avatar() {
   }
 
   return (
-    <div id="avatar" className="mx-1 my-2 flex items-center justify-between font-medium text-white">
-      <div onClick={onClick} className="flex cursor-pointer items-center">
-        <div className="h-10 w-10 overflow-hidden rounded-full border-2 border-[#3b92bb]">
+    <div id="avatar" className="mx-1 my-2 flex items-center justify-between rounded-[24px] border border-[rgba(125,184,211,0.12)] bg-[rgba(12,24,35,0.68)] px-3 py-2 font-medium text-white shadow-[0_10px_24px_rgba(0,0,0,0.16)]">
+      <div onClick={onClick} className="flex cursor-pointer items-center gap-3">
+        <div className="h-11 w-11 overflow-hidden rounded-full border border-[rgba(122,207,234,0.36)] shadow-[0_0_0_3px_rgba(91,184,215,0.08)]">
           <img src={user?.photo_url || "/avatar.png"} alt="Avatar" className="h-full w-full object-cover" />
         </div>
-        <div className="px-2.5 text-[13px] font-medium">
-          {user?.name}
+        <div className="flex flex-col">
+          <span className="text-[11px] uppercase tracking-[0.12em] text-[var(--color-muted)]">Player</span>
+          <div className="text-[13px] font-semibold">
+            {user?.name}
+          </div>
         </div>
       </div>
       <div className="flex items-center">
-        <div className="text-[13px]">
+        <div className="rounded-[14px] bg-[rgba(91,184,215,0.12)] px-3 py-1.5 text-[13px] font-semibold text-[var(--color-primary-strong)]">
           {user?.balance?.toFixed(2)} <span>$</span>
         </div>
       </div>

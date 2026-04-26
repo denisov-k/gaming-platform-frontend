@@ -9,12 +9,16 @@ import {ReactSVG} from "react-svg";
 import {
   appContentWidthClass,
   appErrorTextClass,
+  appFormActionsClass,
+  appFormFieldsClass,
   appFieldGroupClass,
   appFormCardClass,
   appInputClassName,
+  appKickerClass,
   appLinkRowClass,
   appMutedPanelClass,
   appPrimaryButtonClassName,
+  appSubtitleClass,
   appTitleClass,
 } from '@/ui/app-styles'
 
@@ -100,68 +104,76 @@ export default function SignUp() {
           <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
         </div>
         <div className={appMutedPanelClass}>
-          <p className="text-sm leading-6 text-[#d8eff9]">Create an account to save progress, receive referral rewards and use balance top-ups inside the app.</p>
+          <p className={appKickerClass}>New player</p>
+          <p className={`${appSubtitleClass} mt-2`}>Create an account to save progress, receive referral rewards and use balance top-ups inside the app.</p>
         </div>
       </div>
       <form className={appFormCardClass} onSubmit={(e) => {
         e.preventDefault()
         handleSubmit(formData)
       }}>
-        <span className={appTitleClass}>Registration</span>
-        <div className={appFieldGroupClass}>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            placeholder="Enter your email"
-            className={appInputClassName(errors.email ? 'border-red-500' : '')}
-          />
-          {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
+        <div className="flex flex-col gap-1">
+          <span className={appKickerClass}>Authentication</span>
+          <span className={appTitleClass}>Registration</span>
         </div>
-        <div className={appFieldGroupClass}>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-            placeholder="Create a password"
-            className={appInputClassName(errors.password ? 'border-red-500' : '')}
-          />
-          {errors.password && <p className={appErrorTextClass}>{errors.password}</p>}
+        <div className={appFormFieldsClass}>
+          <div className={appFieldGroupClass}>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              placeholder="Enter your email"
+              className={appInputClassName(errors.email ? 'border-red-500' : '')}
+            />
+            {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
+          </div>
+          <div className={appFieldGroupClass}>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+              placeholder="Create a password"
+              className={appInputClassName(errors.password ? 'border-red-500' : '')}
+            />
+            {errors.password && <p className={appErrorTextClass}>{errors.password}</p>}
+          </div>
+          <div className={appFieldGroupClass}>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="Enter your name"
+              className={appInputClassName(errors.name ? 'border-red-500' : '')}
+            />
+            {errors.name && <p className={appErrorTextClass}>{errors.name}</p>}
+          </div>
         </div>
-        <div className={appFieldGroupClass}>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            value={formData.name}
-            onChange={handleChange}
-            placeholder="Enter your name"
-            className={appInputClassName(errors.name ? 'border-red-500' : '')}
-          />
-          {errors.name && <p className={appErrorTextClass}>{errors.name}</p>}
-        </div>
-        {errors.submit && <p className={`text-center ${appErrorTextClass}`}>{errors.submit}</p>}
-        <button
-          className={appPrimaryButtonClassName()}
-          type="submit"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? 'Creating...' : 'Create'}
-        </button>
-        <div className={appLinkRowClass}>
-          <span className="text-[#9cc8de]">Already have an account?</span>
-          <Link
-            to="/signin"
-            className="transition hover:text-white"
+        <div className={appFormActionsClass}>
+          {errors.submit && <p className={`text-center ${appErrorTextClass}`}>{errors.submit}</p>}
+          <button
+            className={appPrimaryButtonClassName()}
+            type="submit"
+            disabled={isSubmitting}
           >
-            Login
-          </Link>
+            {isSubmitting ? 'Creating...' : 'Create'}
+          </button>
+          <div className={appLinkRowClass}>
+            <span className="text-[var(--color-muted)]">Already have an account?</span>
+            <Link
+              to="/signin"
+              className="transition hover:text-white"
+            >
+              Login
+            </Link>
+          </div>
         </div>
       </form>
     </div>

@@ -12,13 +12,17 @@ import { getTelegramWebApp } from '@/utils/telegram'
 import {
   appContentWidthClass,
   appErrorTextClass,
+  appFormActionsClass,
+  appFormFieldsClass,
   appFieldGroupClass,
   appFormCardClass,
   appInputClassName,
+  appKickerClass,
   appLinkRowClass,
   appMutedPanelClass,
   appPrimaryButtonClassName,
   appStatusInfoClass,
+  appSubtitleClass,
   appTitleClass,
 } from '@/ui/app-styles'
 
@@ -133,69 +137,77 @@ export default function SignIn() {
           <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
         </div>
         <div className={appMutedPanelClass}>
-          <p className="text-sm leading-6 text-[#d8eff9]">Sign in to continue playing, manage your balance and open Telegram-native payments.</p>
+          <p className={appKickerClass}>Welcome back</p>
+          <p className={`${appSubtitleClass} mt-2`}>Sign in to continue playing, manage your balance and open Telegram-native payments.</p>
         </div>
       </div>
       <form className={appFormCardClass} onSubmit={(e) => {
         e.preventDefault()
         handleSubmit(formData)
       }}>
-        <span className={appTitleClass}>Entry</span>
-        <div className={appFieldGroupClass}>
-          <input
-            id="email"
-            name="email"
-            type="email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-            placeholder="Enter your email"
-            className={appInputClassName(errors.email ? 'border-red-500' : '')}
-          />
-          {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
+        <div className="flex flex-col gap-1">
+          <span className={appKickerClass}>Authentication</span>
+          <span className={appTitleClass}>Entry</span>
         </div>
-        <div className={appFieldGroupClass}>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            value={formData.password}
-            onChange={handleChange}
-            required
-            placeholder="Enter your password"
-            className={appInputClassName(errors.password ? 'border-red-500' : '')}
-          />
-          {errors.password && <p className={appErrorTextClass}>{errors.password}</p>}
+        <div className={appFormFieldsClass}>
+          <div className={appFieldGroupClass}>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              required
+              placeholder="Enter your email"
+              className={appInputClassName(errors.email ? 'border-red-500' : '')}
+            />
+            {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
+          </div>
+          <div className={appFieldGroupClass}>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              value={formData.password}
+              onChange={handleChange}
+              required
+              placeholder="Enter your password"
+              className={appInputClassName(errors.password ? 'border-red-500' : '')}
+            />
+            {errors.password && <p className={appErrorTextClass}>{errors.password}</p>}
+          </div>
         </div>
-        {errors.submit && <p className={`text-center ${appErrorTextClass}`}>{errors.submit}</p>}
-        <button
-          className={appPrimaryButtonClassName()}
-          type="submit"
-          disabled={isSubmitting || isTelegramSubmitting}
-        >
-          {isSubmitting ? 'Entering...' : 'Enter'}
-        </button>
-        {isTelegramClient ? (<div
-            className={`${appPrimaryButtonClassName('bg-[#24a1de] hover:bg-[#36ade6]')} flex cursor-pointer items-center justify-center text-center`}
-            onClick={handleTelegramAuth}
+        <div className={appFormActionsClass}>
+          {errors.submit && <p className={`text-center ${appErrorTextClass}`}>{errors.submit}</p>}
+          <button
+            className={appPrimaryButtonClassName()}
+            type="submit"
+            disabled={isSubmitting || isTelegramSubmitting}
           >
-            {isTelegramSubmitting ? 'Connecting Telegram...' : 'Login via Telegram'}
-          </div>) : null
-          }
-        {isTelegramClient ? <p className={`${appStatusInfoClass} text-center`}>Telegram login uses the current Mini App session and signs you in without a password.</p> : null}
-        <div className={appLinkRowClass}>
-          <Link
-            to="/signup"
-            className="transition hover:text-white"
-          >
-            Registration
-          </Link>
-		  <Link
-			  to="/reset"
-			  className="transition hover:text-white"
-			>
-			  Forget password?
-			</Link>
+            {isSubmitting ? 'Entering...' : 'Enter'}
+          </button>
+          {isTelegramClient ? (<div
+              className={`${appPrimaryButtonClassName('bg-[linear-gradient(180deg,#43b6ee,#2499d0)] text-[#072031]')} flex cursor-pointer items-center justify-center text-center`}
+              onClick={handleTelegramAuth}
+            >
+              {isTelegramSubmitting ? 'Connecting Telegram...' : 'Login via Telegram'}
+            </div>) : null
+            }
+          {isTelegramClient ? <p className={`${appStatusInfoClass} text-center`}>Telegram login uses the current Mini App session and signs you in without a password.</p> : null}
+          <div className={appLinkRowClass}>
+            <Link
+              to="/signup"
+              className="transition hover:text-white"
+            >
+              Registration
+            </Link>
+		    <Link
+			    to="/reset"
+			    className="transition hover:text-white"
+			  >
+			    Forget password?
+			  </Link>
+          </div>
         </div>
       </form>
     </div>
