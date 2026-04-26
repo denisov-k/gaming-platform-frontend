@@ -92,9 +92,6 @@ const createWalletDeposit = async (balanceAmount: number): Promise<WalletDeposit
 const getHistory = async (): Promise<TransactionDto[]> =>
   transport.request('/transactions/history', {}, 'get').then((res) => res.data);
 
-const transfer = async (value: number, target: number): Promise<unknown> =>
-  transport.request('/transactions/transfer', { value, target }, 'post').then((res) => res.data);
-
 const withdraw = async (value: number, address: string): Promise<unknown> =>
   transport.request('/transactions/withdraw', { value, address }, 'post').then((res) => res.data);
 
@@ -105,7 +102,6 @@ const transactionsService = {
   connectWallet,
   createWalletDeposit,
   getHistory,
-  transfer,
   withdraw,
 };
 

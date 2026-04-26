@@ -1,5 +1,5 @@
 import { useState, FC } from 'react';
-import { RadioButton } from '@//ui/radiobutton/';
+import { RadioButton } from '@/ui/radiobutton';
 
 import {useTranslation} from "react-i18next";
 import { createLink, LinkType } from "@/services/Refs.ts";
