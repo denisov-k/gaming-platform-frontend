@@ -68,7 +68,7 @@ export function TransactionsHistory() {
         </div>
         {errorMessage ? <span className={appStatusWarningClass}>{errorMessage}</span> : null}
         {transactions.map((transaction) => (
-          <div key={transaction.id} className={appTableRowClass}>
+          <div key={transaction.id} className={`${appTableRowClass} ${transaction.status === 'completed' ? 'text-[var(--color-primary)]' : ''}`}>
             <div>{(new Date(transaction.createdAt)).toLocaleString()}</div>
             <div>{transaction.type === 'increase' ? '+' : '-'}{transaction.amount}</div>
             <div>{transaction.reason}</div>

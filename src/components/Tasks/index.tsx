@@ -70,23 +70,23 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
 
         return (
         <div
-          className="flex items-center gap-3 rounded-3xl border border-[rgba(125,184,211,0.16)] bg-[linear-gradient(180deg,rgba(17,40,57,0.96),rgba(10,25,37,0.98))] px-4 py-4 text-white shadow-[0_14px_30px_rgba(0,0,0,0.18)]"
+          className="flex items-center gap-3 rounded-[12px] border border-[rgba(0,0,0,0.85)] bg-[rgba(29,32,36,0.98)] px-4 py-3 text-white"
           key={task.id}
         >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0d3553] text-[#9cc8de]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] bg-[rgba(24,26,30,0.98)] text-[var(--color-primary)]">
             <TaskIcon className="h-5 w-5" />
           </div>
 
           <div className="min-w-0 flex-1">
             <div className={`truncate ${appAccentTextClass}`}>{task.name}</div>
-            <div className="mt-1 flex items-center gap-1 text-sm text-[#ffd166]">
+            <div className="mt-1 flex items-center gap-1 text-sm text-[var(--color-primary)]">
               <span className={appAccentTextClass}>$</span>
               <div>+ {task.reward}</div>
             </div>
           </div>
           {task.completed ? (
-            <div className="flex h-11 min-w-[80px] px-3 items-center justify-center rounded-2xl bg-[#0d3553]">
-              <Check className="h-5 w-5 text-[#9cc8de]" />
+            <div className="flex h-11 min-w-[80px] px-3 items-center justify-center rounded-[8px] border border-[rgba(0,0,0,0.85)] bg-[rgba(24,26,30,0.98)]">
+              <Check className="h-5 w-5 text-[var(--color-primary)]" />
             </div>
           ) : !tasksInProgress.includes(index) ? (
             <button

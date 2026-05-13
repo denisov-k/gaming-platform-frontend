@@ -9,7 +9,6 @@ import {
   appActionIconButtonClass,
   appEmptyStateClass,
   appKickerClass,
-  appMutedPanelClass,
   appSubtitleClass,
   appStatusSuccessClass,
   appStatusWarningClass,
@@ -70,12 +69,10 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
 
   return (
     <div className="flex flex-col gap-3 text-sm text-white">
-      <div className={appMutedPanelClass}>
-        <div className="flex flex-col gap-1">
-          <span className={appKickerClass}>{t('frens.links.kicker')}</span>
-          <span className={appTitleClass}>{t('frens.links.title')}</span>
-          <span className={appSubtitleClass}>{t('frens.links.subtitle')}</span>
-        </div>
+      <div className="flex flex-col gap-1">
+        <span className={appKickerClass}>{t('frens.links.kicker')}</span>
+        <span className={appTitleClass}>{t('frens.links.title')}</span>
+        <span className={appSubtitleClass}>{t('frens.links.subtitle')}</span>
       </div>
       <div className={`${appTableHeaderClass} hidden md:grid md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto]`}>
         <div>{ t('frens.links.created_at') }</div>
@@ -86,7 +83,7 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
       </div>
       {
         (linksList.length > 0 ? linksList.map((link, index: number) => (
-          <div className={`${appTableRowClass} grid gap-3 px-4 py-4 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] md:items-center`} key={index}>
+          <div className={`${appTableRowClass} grid gap-3 px-1 py-3 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] md:items-center`} key={index}>
             <div className="space-y-1">
               <div className={`${appKickerClass} md:hidden`}>{ t('frens.links.created_at') }</div>
               <div>{ (new Date(link.created_at)).toLocaleString() }</div>

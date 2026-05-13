@@ -31,7 +31,7 @@ const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
   const tabs = items.filter(item => item.isAvailable === true);
 
   return (
-    <div className="flex h-full w-full flex-col items-stretch">
+    <div className="flex h-full min-h-0 w-full flex-1 flex-col items-stretch">
       <div className={`flex w-full justify-around gap-2 pb-1 text-[var(--color-primary)] ${appMetaCapsClass}`}>
         {tabs.map((tab, index) => (
           <button key={`${tab.title}-${index}`}
@@ -48,10 +48,8 @@ const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
           </button>
         ))}
       </div>
-      {tabs[activeIndex]?.content ? <div className='flex-1 w-full overflow-auto pt-1'>
-        <div className="h-full w-full">
-          {tabs[activeIndex]?.content}
-        </div>
+      {tabs[activeIndex]?.content ? <div className='flex flex-1 min-h-0 w-full flex-col overflow-auto pt-1'>
+        {tabs[activeIndex]?.content}
       </div> : null}
     </div>
   );

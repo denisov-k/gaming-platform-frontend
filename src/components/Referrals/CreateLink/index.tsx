@@ -82,10 +82,10 @@ export const CreateLink: FC<IInviteRakeback> = ({ isAgent = false, onCreated }) 
       </div>
 
       {!isAgent && (
-        <div className="flex items-center justify-between gap-3 rounded-[22px] border border-[rgba(125,184,211,0.12)] bg-[linear-gradient(180deg,rgba(16,37,53,0.92),rgba(11,26,38,0.92))] px-4 py-3">
-          <span className={`text-sm ${!isReusable ? 'font-semibold text-white' : 'text-[#9cc8de]'}`}>{ t('frens.create_link.onetime') }</span>
+        <div className="flex items-center justify-between gap-3 rounded-[8px] border border-[rgba(0,0,0,0.85)] bg-[rgba(24,26,30,0.98)] px-4 py-3">
+          <span className={`text-sm ${!isReusable ? 'font-semibold text-white' : 'text-[var(--color-muted)]'}`}>{ t('frens.create_link.onetime') }</span>
           <RadioButton value={isReusable} onClick={() => handleRadioChange(!isReusable)} />
-          <span className={`text-sm ${isReusable ? 'font-semibold text-white' : 'text-[#9cc8de]'}`}>{ t('frens.create_link.reusable') }</span>
+          <span className={`text-sm ${isReusable ? 'font-semibold text-white' : 'text-[var(--color-muted)]'}`}>{ t('frens.create_link.reusable') }</span>
         </div>
       )}
       <div className={appFormActionsClass}>

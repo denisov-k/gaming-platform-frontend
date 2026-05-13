@@ -14,7 +14,7 @@ import {
   appInputWithIconClass,
   appKickerClass,
   appMutedPanelClass,
-  appOutlineButtonClassName,
+  appPrimaryButtonClassName,
   appSectionClass,
   appSubtitleClass,
   appStatusSuccessClass,
@@ -69,7 +69,7 @@ export function WithdrawForm() {
     <ShadowContainer className="mx-auto">
       <div id="withdraw-form" className={appSectionClass}>
         <div className="flex flex-col items-center gap-2">
-          <Coins className="my-1 h-8 w-8 text-[var(--color-primary-strong)]" />
+          <Coins className="my-1 h-7 w-7 text-[var(--color-primary)]" />
           <span className={appKickerClass}>{t('wallet.shared.kicker')}</span>
           <span className={`${appTitleClass} flex py-1`}>{t('wallet.withdraw.title')}</span>
         </div>
@@ -97,7 +97,7 @@ export function WithdrawForm() {
         </div>
         <div className={appFormActionsClass}>
           <button
-            className={appOutlineButtonClassName()}
+            className={appPrimaryButtonClassName()}
             type="button"
             onClick={() => void onWithdrawClick()}
           >

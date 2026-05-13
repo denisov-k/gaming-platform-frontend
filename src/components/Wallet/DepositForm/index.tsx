@@ -246,7 +246,7 @@ export function DepositForm() {
     <ShadowContainer className="mx-auto">
       <div id="deposit-form" className={appSectionClass}>
         <div className="flex items-center gap-3">
-          <Coins className="h-8 w-8 shrink-0 text-[var(--color-primary-strong)]" />
+          <Coins className="h-7 w-7 shrink-0 text-[var(--color-primary)]" />
           <div className="flex flex-col gap-1">
             <span className={appKickerClass}>{t('wallet.shared.kicker')}</span>
             <span className={appTitleClass}>{t('wallet.deposit.title')}</span>
@@ -272,7 +272,7 @@ export function DepositForm() {
               ))}
             </div>
           ) : null}
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
             <label className={appFieldGroupClass}>
               <span className={appFieldLabelClass}>{t('wallet.deposit.fields.balance_amount')}</span>
               <input
@@ -305,6 +305,7 @@ export function DepositForm() {
             {isSubmitting ? t('wallet.shared.processing') : t('wallet.deposit.deposit')}
           </button>
         </div>
+        <div className="border-t border-[rgba(0,0,0,0.85)] pt-2">
         <span className={appInfoTextClass}>
             {method === 'stars' && canUseInvoice
               ? t('wallet.deposit.info.stars_available')
@@ -321,6 +322,7 @@ export function DepositForm() {
             ? t('wallet.deposit.info.cryptobot')
             : null}
           </span>
+        </div>
         {message ? <span className={method === 'stars' ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
       </div>
     </ShadowContainer>

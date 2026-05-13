@@ -4,8 +4,8 @@ interface AppLoaderProps {
 
 export function AppLoader({ fullScreen = false }: AppLoaderProps) {
   const wrapperClassName = fullScreen
-    ? 'min-h-screen flex items-center justify-center'
-    : 'flex w-full items-center justify-center py-6'
+    ? 'flex min-h-dvh w-full items-center justify-center'
+    : 'flex min-h-[240px] w-full flex-1 items-center justify-center'
 
   return (
     <div className={wrapperClassName}>
@@ -16,4 +16,3 @@ export function AppLoader({ fullScreen = false }: AppLoaderProps) {
     </div>
   )
 }
-

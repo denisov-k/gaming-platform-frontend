@@ -55,6 +55,8 @@ export default function RefTabs() {
   ];
 
   return (
-    <Tabs items={tabs} defaultIndex={0} />
+    <div className="flex h-full min-h-0 w-full flex-1 flex-col">
+      <Tabs items={tabs} defaultIndex={0} />
+    </div>
   );
 }

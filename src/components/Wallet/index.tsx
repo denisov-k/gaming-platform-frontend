@@ -46,7 +46,7 @@ const Wallet = () => {
   ]
 
   return (
-    <div id="wallet" className="flex h-full w-full flex-col">
+    <div id="wallet" className="flex h-full min-h-0 w-full flex-1 flex-col">
       <Tabs items={routes} defaultIndex={0} />
     </div>
   );
