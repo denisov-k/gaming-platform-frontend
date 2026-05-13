@@ -1,4 +1,5 @@
 import ServiceTransport from './Transport';
+import { normalizeGames } from './normalizers';
 
 const transport = new ServiceTransport();
 
@@ -15,7 +16,7 @@ export interface GameLinkResponse {
 }
 
 const getList = async (): Promise<GameDto[]> =>
-  transport.request('/games/list').then(res => res.data);
+  transport.request('/games/list').then(res => normalizeGames(res.data));
 
 const getLink = (id: number): Promise<GameLinkResponse> =>
   transport.request('/games/link', { id }, 'get')

@@ -1,5 +1,6 @@
 export interface TelegramWebApp {
   initData?: string;
+  isFullscreen?: boolean;
   openTelegramLink: (url: string) => void;
   openLink: (url: string) => void;
   openInvoice?: (url: string, callback?: (status: 'paid' | 'cancelled' | 'failed' | 'pending' | string) => void) => void;
@@ -15,4 +16,16 @@ export function getTelegramWebApp(): TelegramWebApp | null {
   }
 
   return Telegram.WebApp as TelegramWebApp;
+}
+
+export function isTelegramFullscreen() {
+  return Boolean(getTelegramWebApp()?.isFullscreen);
+}
+
+export function triggerTelegramImpact(style: 'light' | 'medium' | 'heavy' | 'rigid' | 'soft' = 'medium') {
+  getTelegramWebApp()?.HapticFeedback?.impactOccurred(style);
+}
+
+export function triggerTelegramNotification(type: 'error' | 'success' | 'warning') {
+  getTelegramWebApp()?.HapticFeedback?.notificationOccurred(type);
 }

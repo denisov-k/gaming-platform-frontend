@@ -8,8 +8,8 @@ export enum UserRole {
 export interface User {
   id: number;
   name: string | null;
-  email: string;
-  photo_url: string;
+  email: string | null;
+  photo_url: string | null;
   telegram_id?: number | null;
   rakeback: number;
   agency: number;

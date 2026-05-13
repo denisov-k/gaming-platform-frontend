@@ -22,7 +22,7 @@ export function Items() {
     <div className="flex flex-col gap-4 text-white">
       <div className="grid grid-cols-3 gap-3">
         {[...Array(9)].map((_item, index) => (
-          <div key={index} className="min-h-[120px] rounded-2xl border border-dashed border-[#1f536f] bg-[#082032] p-3">
+          <div key={index} className="min-h-[120px] rounded-2xl border border-dashed border-[#1f536f] bg-[#082032] px-4 py-3">
             {items[index] ? (
               <div className="flex h-full flex-col gap-2 text-sm">
                 <div>{items[index].name}</div>
@@ -33,7 +33,7 @@ export function Items() {
           </div>
         ))}
       </div>
-      <div className="flex items-center justify-center gap-4">
+      <div className="flex items-center justify-center gap-4 px-4">
         <ReactSVG src={arrowLeftIcon} className="h-10 w-10 rounded-full bg-[#082032] p-2" title="Previous page" />
         <ReactSVG src={arrowRightIcon} className="h-10 w-10 rounded-full bg-[#082032] p-2" title="Next page" />
       </div>

@@ -1,29 +1,29 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
-import {ReactSVG} from "react-svg";
-
-import LogoIcon from '@/assets/images/logo-icon.svg';
-import Logo from '@/assets/images/logo.svg';
 
 import { useAuth } from '@/hooks/use-auth'
+import { AppLoader } from '@/components/AppLoader'
 import { z, ZodError } from 'zod'
 import { isApiError } from '@/services/ApiError'
 import { getTelegramWebApp } from '@/utils/telegram'
 import {
+  appAuthBodyTextClass,
+  appAuthCardClass,
+  appAuthEyebrowClass,
+  appAuthInputClassName,
+  appAuthLinkClass,
+  appAuthPrimaryButtonClassName,
+  appAuthSectionTitleClass,
+  appAuthStatusInfoClass,
+  appAuthSubtitleClass,
+  appAuthTelegramButtonClass,
+  appAuthTitleClass,
   appContentWidthClass,
   appErrorTextClass,
   appFormActionsClass,
   appFormFieldsClass,
   appFieldGroupClass,
-  appFormCardClass,
-  appInputClassName,
-  appKickerClass,
   appLinkRowClass,
-  appMutedPanelClass,
-  appPrimaryButtonClassName,
-  appStatusInfoClass,
-  appSubtitleClass,
-  appTitleClass,
 } from '@/ui/app-styles'
 
 const signInSchema = z.object({
@@ -32,6 +32,8 @@ const signInSchema = z.object({
 })
 
 export default function SignIn() {
+  const telegramWebApp = getTelegramWebApp();
+  const isTelegramClient = Boolean(telegramWebApp?.initData);
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -43,12 +45,12 @@ export default function SignIn() {
   }>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isTelegramSubmitting, setIsTelegramSubmitting] = useState(false)
+  const [hasTelegramAutoAuthFailed, setHasTelegramAutoAuthFailed] = useState(false)
   const [searchParams] = useSearchParams();
   const navigate = useNavigate()
   const { user, signIn, telegramAuth } = useAuth()
-  const telegramWebApp = getTelegramWebApp();
-  const isTelegramClient = Boolean(telegramWebApp?.initData);
   const redirect = searchParams.get('redirect');
+  const telegramAutoAuthStartedRef = useRef(false)
 
   useEffect(() => {
     if (user) {
@@ -102,10 +104,12 @@ export default function SignIn() {
 
     if (!data) {
       setErrors({ submit: 'Telegram session is not available.' });
+      setHasTelegramAutoAuthFailed(true);
       return Promise.resolve();
     }
 
     setErrors({});
+    setHasTelegramAutoAuthFailed(false);
     setIsTelegramSubmitting(true);
 
     return telegramAuth(data).catch((error) => {
@@ -114,6 +118,7 @@ export default function SignIn() {
       } else {
         setErrors({ submit: 'Failed to sign in with Telegram. Please try again.' });
       }
+      setHasTelegramAutoAuthFailed(true);
     }).finally(() => {
       setIsTelegramSubmitting(false);
     });
@@ -122,32 +127,58 @@ export default function SignIn() {
   useEffect(() => {
     const initData = telegramWebApp?.initData;
 
-    if (!isTelegramClient || !initData) {
+    if (!isTelegramClient || !initData || telegramAutoAuthStartedRef.current) {
       return;
     }
 
-    void telegramAuth(initData);
-  }, [isTelegramClient, telegramAuth, telegramWebApp?.initData]);
+    telegramAutoAuthStartedRef.current = true;
+    setErrors({});
+    setHasTelegramAutoAuthFailed(false);
+    setIsTelegramSubmitting(true);
 
-  return (
-    <div id="sign-in" className={`${appContentWidthClass} flex min-h-full flex-col items-center justify-center gap-5 px-4 py-8 text-white`}>
-      <div className="flex w-full flex-col items-center gap-3 text-center">
-        <div className="flex items-center gap-4">
-          <ReactSVG src={Logo} className="h-10 w-auto"></ReactSVG>
-          <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
-        </div>
-        <div className={appMutedPanelClass}>
-          <p className={appKickerClass}>Welcome back</p>
-          <p className={`${appSubtitleClass} mt-2`}>Sign in to continue playing, manage your balance and open Telegram-native payments.</p>
+    void telegramAuth(initData).catch((error) => {
+      if (isApiError(error)) {
+        setErrors({ submit: error.message });
+      } else {
+        setErrors({ submit: 'Failed to sign in with Telegram. Please try again.' });
+      }
+      setHasTelegramAutoAuthFailed(true);
+    }).finally(() => {
+      setIsTelegramSubmitting(false);
+    });
+  }, [isTelegramClient, telegramAuth, telegramWebApp]);
+
+  if (isTelegramClient && !hasTelegramAutoAuthFailed) {
+    return (
+      <div id="sign-in" className={`${appContentWidthClass} relative flex min-h-full flex-col items-center justify-center overflow-hidden px-4 py-8`}>
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(223,230,240,0.98),rgba(205,214,228,0.96))]" />
+        <div className="pointer-events-none absolute inset-x-10 top-8 h-28 rounded-full bg-[radial-gradient(circle,rgba(167,184,214,0.34),transparent_72%)] blur-3xl" />
+        <div className="relative">
+          <AppLoader />
         </div>
       </div>
-      <form className={appFormCardClass} onSubmit={(e) => {
+    )
+  }
+
+  return (
+    <div id="sign-in" className={`${appContentWidthClass} relative flex min-h-full flex-col items-center justify-center overflow-hidden px-4 py-8`}>
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(223,230,240,0.98),rgba(205,214,228,0.96))]" />
+      <div className="pointer-events-none absolute inset-x-10 top-8 h-28 rounded-full bg-[radial-gradient(circle,rgba(167,184,214,0.34),transparent_72%)] blur-3xl" />
+      <div className="relative flex w-full flex-col gap-3 text-center">
+        <div className="space-y-2">
+          <p className={appAuthEyebrowClass}>Welcome back</p>
+          <h1 className={appAuthTitleClass}>Sign in</h1>
+          <p className={appAuthSubtitleClass}>
+            Continue playing and manage your account.
+          </p>
+        </div>
+      </div>
+      <form className={`${appAuthCardClass} relative mt-5`} onSubmit={(e) => {
         e.preventDefault()
         handleSubmit(formData)
       }}>
         <div className="flex flex-col gap-1">
-          <span className={appKickerClass}>Authentication</span>
-          <span className={appTitleClass}>Entry</span>
+          <span className={appAuthSectionTitleClass}>Authentication</span>
         </div>
         <div className={appFormFieldsClass}>
           <div className={appFieldGroupClass}>
@@ -159,7 +190,7 @@ export default function SignIn() {
               onChange={handleChange}
               required
               placeholder="Enter your email"
-              className={appInputClassName(errors.email ? 'border-red-500' : '')}
+              className={appAuthInputClassName(errors.email ? 'border-red-500' : '')}
             />
             {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
           </div>
@@ -172,7 +203,7 @@ export default function SignIn() {
               onChange={handleChange}
               required
               placeholder="Enter your password"
-              className={appInputClassName(errors.password ? 'border-red-500' : '')}
+              className={appAuthInputClassName(errors.password ? 'border-red-500' : '')}
             />
             {errors.password && <p className={appErrorTextClass}>{errors.password}</p>}
           </div>
@@ -180,32 +211,39 @@ export default function SignIn() {
         <div className={appFormActionsClass}>
           {errors.submit && <p className={`text-center ${appErrorTextClass}`}>{errors.submit}</p>}
           <button
-            className={appPrimaryButtonClassName()}
+            className={appAuthPrimaryButtonClassName()}
             type="submit"
             disabled={isSubmitting || isTelegramSubmitting}
           >
             {isSubmitting ? 'Entering...' : 'Enter'}
           </button>
-          {isTelegramClient ? (<div
-              className={`${appPrimaryButtonClassName('bg-[linear-gradient(180deg,#43b6ee,#2499d0)] text-[#072031]')} flex cursor-pointer items-center justify-center text-center`}
-              onClick={handleTelegramAuth}
-            >
-              {isTelegramSubmitting ? 'Connecting Telegram...' : 'Login via Telegram'}
-            </div>) : null
-            }
-          {isTelegramClient ? <p className={`${appStatusInfoClass} text-center`}>Telegram login uses the current Mini App session and signs you in without a password.</p> : null}
-          <div className={appLinkRowClass}>
+          {isTelegramClient ? (
+            <>
+              <button
+                className={appAuthPrimaryButtonClassName(appAuthTelegramButtonClass)}
+                type="button"
+                disabled={isTelegramSubmitting}
+                onClick={() => {
+                  void handleTelegramAuth();
+                }}
+              >
+                {isTelegramSubmitting ? 'Connecting Telegram...' : 'Try Telegram login again'}
+              </button>
+              <p className={appAuthStatusInfoClass}>Telegram login uses the current Mini App session and signs you in without a password.</p>
+            </>
+          ) : null}
+          <div className={`${appLinkRowClass} ${appAuthBodyTextClass}`}>
             <Link
               to="/signup"
-              className="transition hover:text-white"
+              className={appAuthLinkClass}
             >
               Registration
             </Link>
 		    <Link
-			    to="/reset"
-			    className="transition hover:text-white"
+			    to="/signup"
+			    className={appAuthLinkClass}
 			  >
-			    Forget password?
+			    Need an account?
 			  </Link>
           </div>
         </div>

@@ -4,7 +4,7 @@ import { Tabs, TabItem } from '@//ui/tabs/';
 import { UserRole } from '@/types';
 import {useTranslation} from "react-i18next";
 import {useAuth} from "@/hooks/use-auth.tsx";
-import { appStatusInfoClass } from "@/ui/app-styles";
+import { AppLoader } from '@/components/AppLoader';
 // import InviteRake from '@/components/InviteRake';
 
 const InviteFriends = lazy(() => import('../InviteFriends').then((module) => ({ default: module.InviteFriends })));
@@ -13,7 +13,7 @@ const InviteAgents = lazy(() => import('../InviteAgents').then((module) => ({ de
 const InvitePlayers = lazy(() => import('../InvitePlayers').then((module) => ({ default: module.InvitePlayers })));
 
 function ReferralsSectionFallback() {
-  return <div className={appStatusInfoClass}>Loading...</div>;
+  return <AppLoader />;
 }
 
 function lazyContent(node: React.ReactNode) {

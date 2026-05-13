@@ -17,9 +17,9 @@ import {
 
 function ProfileRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex w-full items-center justify-between gap-3 rounded-[20px] border border-[rgba(125,184,211,0.08)] bg-[rgba(9,23,34,0.42)] px-3 py-3">
-      <label className={appFieldLabelClass}>{label}</label>
-      <input className={appInputClassName("w-[190px] border-0 bg-transparent px-0 text-right text-sm text-[var(--color-text)] focus:border-0")} defaultValue={value} readOnly />
+    <div className="grid w-full grid-cols-[minmax(0,1fr)_minmax(140px,44%)] items-center gap-3 rounded-[20px] border border-[rgba(125,184,211,0.08)] bg-[rgba(9,23,34,0.42)] px-4 py-3">
+      <label className={`${appFieldLabelClass} min-w-0`}>{label}</label>
+      <input className={appInputClassName("w-full border-0 bg-transparent px-0 text-right text-sm text-[var(--color-text)] focus:border-0")} defaultValue={value} readOnly />
     </div>
   );
 }

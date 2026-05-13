@@ -21,19 +21,28 @@ if (typeof window !== 'undefined' && !window.Buffer) {
 
 WebApp.ready();
 
-console.log(WebApp)
 if (WebApp.version !== '6.0') {
   WebApp.requestFullscreen();
   WebApp.disableVerticalSwipes();
   WebApp.setBackgroundColor("#0d0d10");
 }
 
-Config.init().then(() => {
-  ReactDOM.createRoot(document.getElementById('root')!).render(
-    <TonConnectUIProvider manifestUrl={Config.data.api.ton.manifestURL}>
-      <AuthProvider>
-        <AppRoot />
-      </AuthProvider>
-    </TonConnectUIProvider>
-  );
-});
+Config.init()
+  .then(() => {
+    ReactDOM.createRoot(document.getElementById('root')!).render(
+      <TonConnectUIProvider manifestUrl={Config.data.api.ton.manifestURL}>
+        <AuthProvider>
+          <AppRoot />
+        </AuthProvider>
+      </TonConnectUIProvider>
+    );
+  })
+  .catch((error) => {
+    console.error('Failed to load runtime config', error);
+
+    ReactDOM.createRoot(document.getElementById('root')!).render(
+      <div style={{ padding: '24px', fontFamily: 'Montserrat, sans-serif', color: '#2b2d31' }}>
+        Failed to load application config.
+      </div>
+    );
+  });

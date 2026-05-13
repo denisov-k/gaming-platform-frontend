@@ -70,7 +70,7 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
     <div id="tasks-list" className="flex flex-col gap-3">
       {!tasksList.length ? <div className={appEmptyStateClass}>No promo tasks available right now.</div> : null}
       {tasksList.map((task, index) => (
-        <div className="flex items-center gap-3 rounded-3xl bg-[#082032] p-4 text-white" key={task.id}>
+        <div className="flex items-center gap-3 rounded-3xl bg-[#082032] px-4 py-4 text-white" key={task.id}>
           <ReactSVG src={icons[task.type]} className="h-12 w-12 shrink-0" />
 
           <div className="min-w-0 flex-1">
@@ -81,18 +81,18 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
             </div>
           </div>
           {task.completed ? (
-            <div className="flex h-11 min-w-[84px] items-center justify-center rounded-2xl bg-[#0d3553]">
+            <div className="flex h-11 min-w-[80px] px-3 items-center justify-center rounded-2xl bg-[#0d3553]">
               <ReactSVG
                 src={doneIcon}
                 className="h-5 w-5"
               />
             </div>
           ) : !tasksInProgress.includes(index) ? (
-            <button className="min-w-[84px] rounded-2xl bg-[#3b92bb] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#4ea5cd]" type="button" onClick={() => startTask(index)}>
+            <button className="min-w-[80px] rounded-2xl bg-[#3b92bb] px-3 py-3 text-sm font-semibold text-white transition hover:bg-[#4ea5cd]" type="button" onClick={() => startTask(index)}>
               {t('tasks.start')}
             </button>
           ) : (
-            <button className="min-w-[84px] rounded-2xl bg-[#ffd166] px-4 py-3 text-sm font-semibold text-[#082032] transition hover:bg-[#ffe08d]" type="button" onClick={() => claimTask(index)}>
+            <button className="min-w-[80px] rounded-2xl bg-[#ffd166] px-3 py-3 text-sm font-semibold text-[#082032] transition hover:bg-[#ffe08d]" type="button" onClick={() => claimTask(index)}>
               {t('tasks.complete')}
             </button>
           )}

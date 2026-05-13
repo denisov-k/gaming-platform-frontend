@@ -11,7 +11,6 @@ interface AuthContextType {
   signIn: (email: string, password: string) => Promise<void>
   signUp: (email: string, password: string, name: string | undefined, referrerId: string | undefined, referrerLinkId: string | undefined) => Promise<void>
   signOut: () => Promise<void>
-  passwordReset: (email: string) => Promise<void>
   checkAuth: () => Promise<void>
   telegramAuth: (data: string) => Promise<void>
   isLoading: boolean
@@ -86,15 +85,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null)
     setAuthStatus('guest')
     setIsLoading(false)
-    localStorage.clear();
-  }
-  
-  const passwordReset = async (email: string) => {
-    await AuthService.passwordReset({ email })
+    localStorage.clear()
   }
 
   return (
-    <AuthContext.Provider value={{ user, signIn, signUp, signOut, passwordReset, telegramAuth, checkAuth, isLoading, authStatus }}>
+    <AuthContext.Provider value={{ user, signIn, signUp, signOut, telegramAuth, checkAuth, isLoading, authStatus }}>
       {children}
     </AuthContext.Provider>
   )

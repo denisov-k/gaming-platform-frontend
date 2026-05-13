@@ -21,10 +21,6 @@ export interface TelegramAuthPayload {
   tgData: string;
 }
 
-export interface PasswordResetPayload {
-  email: string;
-}
-
 const identify = async (): Promise<User | null> =>
   transport.request('/auth/identify').then((res) => normalizeUser(res.data ?? null));
 
@@ -41,17 +37,12 @@ const signOut = async (): Promise<void> => {
   await transport.request('/auth/sign_out', {}, 'post');
 };
 
-const passwordReset = async (payload: PasswordResetPayload): Promise<void> => {
-  await transport.request('/auth/reset', payload, 'post');
-};
-
 const authService = {
   identify,
   signIn,
   signUp,
   telegramAuth,
   signOut,
-  passwordReset,
 };
 
 export default authService;

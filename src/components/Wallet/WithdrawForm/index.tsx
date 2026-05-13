@@ -5,7 +5,9 @@ import TransactionsService from '@/services/Transactions'
 import {ShadowContainer} from "@/ui/shadow-container";
 import {ReactSVG} from "react-svg";
 import TonIcon from "@/assets/images/wallet/ton.svg";
+import dollarIcon from "@/assets/images/wallet/dollar.svg";
 import { isApiError } from '@/services/ApiError';
+import { z } from 'zod';
 import {
   appFormActionsClass,
   appFormFieldsClass,
@@ -21,6 +23,11 @@ import {
   appTitleClass,
 } from "@/ui/app-styles";
 
+const withdrawSchema = z.object({
+  payoutAddress: z.string().trim().min(16, 'Enter a valid TON wallet address.'),
+  withdrawValue: z.number().min(0.01, 'Minimum withdraw amount is 0.01 TON'),
+});
+
 export function WithdrawForm() {
   const { user, checkAuth } = useAuth();
   const [withdrawValue, setWithdrawValue] = useState(0.01);
@@ -32,7 +39,17 @@ export function WithdrawForm() {
     try {
       setIsSubmitting(true);
       setMessage('');
-      await TransactionsService.withdraw(withdrawValue, payoutAddress);
+      const validatedInput = withdrawSchema.parse({
+        payoutAddress,
+        withdrawValue,
+      });
+
+      if (user?.balance && validatedInput.withdrawValue > user.balance) {
+        setMessage('Withdraw amount exceeds your available balance.');
+        return;
+      }
+
+      await TransactionsService.withdraw(validatedInput.withdrawValue, validatedInput.payoutAddress);
       await checkAuth();
       window.dispatchEvent(new CustomEvent('wallet:history-updated'));
       setMessage('Withdraw request sent to moderation.');
@@ -64,7 +81,8 @@ export function WithdrawForm() {
             onChange={(e) => setPayoutAddress(e.target.value)}
           />
           <input
-            className={appInputClassName(`bg-[url('/src/assets/images/wallet/dollar.svg')] ${appInputWithIconClass}`)}
+            className={appInputClassName(appInputWithIconClass)}
+            style={{ backgroundImage: `url(${dollarIcon})` }}
             type="number" min="0.01" max={user?.balance} step="0.01"
             placeholder="Number of coins"
             value={withdrawValue}

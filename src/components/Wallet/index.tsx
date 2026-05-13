@@ -6,14 +6,14 @@ import withdrawIcon from '@/assets/images/wallet/withdraw.svg';
 import historyIcon from '@/assets/images/wallet/history.svg';
 
 import {Tabs} from "@/ui/tabs";
-import { appStatusInfoClass } from "@/ui/app-styles";
+import { AppLoader } from '@/components/AppLoader';
 
 const TransactionsHistory = lazy(() => import("@/components/Wallet/TransactionsHistory/").then((module) => ({ default: module.TransactionsHistory })));
 const DepositForm = lazy(() => import("@/components/Wallet/DepositForm/").then((module) => ({ default: module.DepositForm })));
 const WithdrawForm = lazy(() => import("@/components/Wallet/WithdrawForm/").then((module) => ({ default: module.WithdrawForm })));
 
 function WalletSectionFallback() {
-  return <div className={appStatusInfoClass}>Loading...</div>;
+  return <AppLoader />;
 }
 
 function lazyContent(node: React.ReactNode) {

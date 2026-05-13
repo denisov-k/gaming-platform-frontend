@@ -2,6 +2,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { lazy, Suspense, type ReactNode } from 'react'
 import { useAuth } from '@/hooks/use-auth'
 import { ProtectedRoute } from '@/components/protected-route'
+import { AppLoader } from '@/components/AppLoader'
 
 const Layout = lazy(() => import('@/layout/'))
 const Header = lazy(() => import('@/layout/Header'))
@@ -9,7 +10,6 @@ const Footer = lazy(() => import('@/layout/Footer'))
 
 const SignInView = lazy(() => import('@/views/auth/sign-in'))
 const SignUpView = lazy(() => import('@/views/auth/sign-up'))
-const ResetPasswordView = lazy(() => import('@/views/auth/reset'))
 const HomeView = lazy(() => import('@/views/home/'))
 const WalletView = lazy(() => import('@/views/wallet'))
 const FrensView = lazy(() => import('@/views/frens'))
@@ -19,11 +19,7 @@ const ItemsView = lazy(() => import('@/views/items/'))
 const GameView = lazy(() => import('@/views/game/'))
 
 function RouteFallback() {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div style={{ color: '#3b92bb' }}>Loading...</div>
-    </div>
-  )
+  return <AppLoader fullScreen />
 }
 
 function withSuspense(node: ReactNode) {
@@ -42,7 +38,6 @@ function AppRoot() {
       <Routes>
         <Route path="/signin" element={withSuspense(<SignInView />)} />
         <Route path="/signup" element={withSuspense(<SignUpView />)} />
-        <Route path="/reset" element={withSuspense(<ResetPasswordView />)} />
         <Route
           path="/"
           element={withSuspense(

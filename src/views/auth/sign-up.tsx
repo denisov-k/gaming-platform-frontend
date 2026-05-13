@@ -5,25 +5,24 @@ import { useAuth } from '@/hooks/use-auth'
 
 import { z, ZodError } from 'zod'
 import { isApiError } from '@/services/ApiError'
-import {ReactSVG} from "react-svg";
 import {
+  appAuthBodyTextClass,
+  appAuthCardClass,
+  appAuthEyebrowClass,
+  appAuthInputClassName,
+  appAuthLinkClass,
+  appAuthPrimaryButtonClassName,
+  appAuthSectionTitleClass,
+  appAuthSubtitleClass,
+  appAuthTitleClass,
   appContentWidthClass,
   appErrorTextClass,
   appFormActionsClass,
   appFormFieldsClass,
   appFieldGroupClass,
-  appFormCardClass,
-  appInputClassName,
-  appKickerClass,
   appLinkRowClass,
-  appMutedPanelClass,
-  appPrimaryButtonClassName,
-  appSubtitleClass,
   appTitleClass,
 } from '@/ui/app-styles'
-
-import LogoIcon from '@/assets/images/logo-icon.svg';
-import Logo from '@/assets/images/logo.svg';
 
 const signUpSchema = z.object({
   email: z.string().email('Invalid email address'),
@@ -97,23 +96,24 @@ export default function SignUp() {
   }
 
   return (
-    <div id="sign-in" className={`${appContentWidthClass} flex min-h-full flex-col items-center justify-center gap-5 px-4 py-8 text-white`}>
-      <div className="flex w-full flex-col items-center gap-3 text-center">
-        <div className="flex items-center gap-4">
-          <ReactSVG src={Logo} className="h-10 w-auto"></ReactSVG>
-          <ReactSVG src={LogoIcon} className="h-12 w-12"></ReactSVG>
-        </div>
-        <div className={appMutedPanelClass}>
-          <p className={appKickerClass}>New player</p>
-          <p className={`${appSubtitleClass} mt-2`}>Create an account to save progress, receive referral rewards and use balance top-ups inside the app.</p>
+    <div id="sign-in" className={`${appContentWidthClass} relative flex min-h-full flex-col items-center justify-center overflow-hidden px-4 py-8`}>
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(223,230,240,0.98),rgba(205,214,228,0.96))]" />
+      <div className="pointer-events-none absolute inset-x-10 top-8 h-28 rounded-full bg-[radial-gradient(circle,rgba(167,184,214,0.34),transparent_72%)] blur-3xl" />
+      <div className="relative flex w-full flex-col gap-3 text-center">
+        <div className="space-y-2">
+          <p className={appAuthEyebrowClass}>New player</p>
+          <h1 className={appAuthTitleClass}>Create account</h1>
+          <p className={appAuthSubtitleClass}>
+            Save progress and start playing.
+          </p>
         </div>
       </div>
-      <form className={appFormCardClass} onSubmit={(e) => {
+      <form className={`${appAuthCardClass} relative mt-5`} onSubmit={(e) => {
         e.preventDefault()
         handleSubmit(formData)
       }}>
         <div className="flex flex-col gap-1">
-          <span className={appKickerClass}>Authentication</span>
+          <span className={appAuthSectionTitleClass}>Authentication</span>
           <span className={appTitleClass}>Registration</span>
         </div>
         <div className={appFormFieldsClass}>
@@ -126,7 +126,7 @@ export default function SignUp() {
               onChange={handleChange}
               required
               placeholder="Enter your email"
-              className={appInputClassName(errors.email ? 'border-red-500' : '')}
+              className={appAuthInputClassName(errors.email ? 'border-red-500' : '')}
             />
             {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
           </div>
@@ -139,7 +139,7 @@ export default function SignUp() {
               onChange={handleChange}
               required
               placeholder="Create a password"
-              className={appInputClassName(errors.password ? 'border-red-500' : '')}
+              className={appAuthInputClassName(errors.password ? 'border-red-500' : '')}
             />
             {errors.password && <p className={appErrorTextClass}>{errors.password}</p>}
           </div>
@@ -151,7 +151,7 @@ export default function SignUp() {
               value={formData.name}
               onChange={handleChange}
               placeholder="Enter your name"
-              className={appInputClassName(errors.name ? 'border-red-500' : '')}
+              className={appAuthInputClassName(errors.name ? 'border-red-500' : '')}
             />
             {errors.name && <p className={appErrorTextClass}>{errors.name}</p>}
           </div>
@@ -159,17 +159,17 @@ export default function SignUp() {
         <div className={appFormActionsClass}>
           {errors.submit && <p className={`text-center ${appErrorTextClass}`}>{errors.submit}</p>}
           <button
-            className={appPrimaryButtonClassName()}
+            className={appAuthPrimaryButtonClassName()}
             type="submit"
             disabled={isSubmitting}
           >
             {isSubmitting ? 'Creating...' : 'Create'}
           </button>
-          <div className={appLinkRowClass}>
-            <span className="text-[var(--color-muted)]">Already have an account?</span>
+          <div className={`${appLinkRowClass} ${appAuthBodyTextClass}`}>
+            <span className="text-[#55647d]">Already have an account?</span>
             <Link
               to="/signin"
-              className="transition hover:text-white"
+              className={appAuthLinkClass}
             >
               Login
             </Link>

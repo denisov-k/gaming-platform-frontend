@@ -20,7 +20,7 @@ The app is served by Vite. For local Telegram WebApp testing, the repository cur
 
 ## Runtime config
 
-The frontend reads runtime config from `public/config/{env}.json`.
+The frontend reads runtime config from `public/config/{env}.json` based on the active Vite mode (`import.meta.env.MODE`).
 
 - `public/config/development.json` is used in local development.
 - `public/config/production.json` is used for production builds and preview.

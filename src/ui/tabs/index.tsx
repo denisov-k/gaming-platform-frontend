@@ -1,7 +1,7 @@
 import { FC, ReactNode, useState } from 'react';
 import {ReactSVG} from "react-svg";
 import { cn } from '@/lib/utils';
-import { appShellButtonActiveClass, appShellButtonClass, appShellButtonIdleClass } from "@/ui/app-styles";
+import { appMetaCapsClass, appShellButtonActiveClass, appShellButtonClass, appShellButtonIdleClass } from "@/ui/app-styles";
 
 export interface TabItem {
   title: string;
@@ -33,9 +33,9 @@ const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
 
   return (
     <div className="flex h-full w-full flex-col items-stretch">
-      <div className="my-1 flex w-full justify-around gap-2 text-[9px] font-bold uppercase tracking-[0.08em] text-[var(--color-primary)]">
+      <div className={`flex w-full justify-around gap-2 pb-1 text-[var(--color-primary)] ${appMetaCapsClass}`}>
         {tabs.map((tab, index) => (
-          <button key={index}
+          <button key={`${tab.title}-${index}`}
                type="button"
                onClick={() => handleTabClick(index)}
                className={cn(
@@ -51,7 +51,7 @@ const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
           </button>
         ))}
       </div>
-      {tabs[activeIndex]?.content ? <div className='flex-1 w-full overflow-auto'>
+      {tabs[activeIndex]?.content ? <div className='flex-1 w-full overflow-auto pt-1'>
         <div className="h-full w-full">
           {tabs[activeIndex]?.content}
         </div>

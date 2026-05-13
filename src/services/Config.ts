@@ -2,7 +2,7 @@ import axios, {AxiosResponse} from 'axios';
 
 let p: Promise<unknown> | null = null;
 
-const ENV_CURRENT = process.env.NODE_ENV;
+const ENV_CURRENT = import.meta.env.MODE;
 const BASE_URL = 'config/{env}.json';
 const http = axios.create();
 
@@ -42,12 +42,12 @@ const Config: ConfigInterface = {
     init() {
         if (!p) {
             p = new Promise((resolve, reject) => {
-                return Promise.all([this._loadEnv(ENV_CURRENT)]).then(([envRespose]) => {
-                    if (typeof envRespose.data != "object")
+                return Promise.all([this._loadEnv(ENV_CURRENT)]).then(([envResponse]) => {
+                    if (typeof envResponse.data != "object")
                         return reject('Bad config file');
-                    this.data = {...envRespose.data};
+                    this.data = {...envResponse.data};
                     resolve(this.data);
-                });
+                }).catch(reject);
             });
         }
         return p;

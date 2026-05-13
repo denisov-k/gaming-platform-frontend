@@ -62,11 +62,6 @@ input {
   font-weight: 500;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
 button:focus,
 button:focus-visible {
   outline: none;

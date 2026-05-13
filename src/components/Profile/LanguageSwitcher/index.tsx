@@ -16,12 +16,12 @@ const LanguageSwitcher = () => {
   };
 
   return (
-    <div className="flex w-full items-center justify-between gap-3">
-      <label className={`${appFieldLabelClass} flex items-center`}>{ t('profile.language') }</label>
+    <div className="grid w-full grid-cols-[minmax(0,1fr)_minmax(140px,44%)] items-center gap-3 rounded-[20px] border border-[rgba(125,184,211,0.08)] bg-[rgba(9,23,34,0.42)] px-4 py-3">
+      <label className={`${appFieldLabelClass} flex min-w-0 items-center`}>{ t('profile.language') }</label>
       <select
         onChange={changeLanguage}
         defaultValue={currentLanguage}
-        className={appInputClassName("w-[190px] text-sm")}
+        className={appInputClassName("w-full text-sm")}
       >
         {
           loadedLanguages.map((lang, index) => (

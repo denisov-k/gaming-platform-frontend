@@ -8,11 +8,13 @@ import promoIcon from '@/assets/images/navigation/promo.svg';
 // import itemsIcon from '@/assets/images/wallet/items.svg';
 import {useTranslation} from "react-i18next";
 import {
+  appMetaCapsClass,
   appShellButtonActiveClass,
   appShellButtonClass,
   appShellButtonDisabledClass,
   appShellButtonIdleClass,
 } from "@/ui/app-styles";
+import { triggerTelegramImpact } from "@/utils/telegram";
 
 
 const Navigation = () => {
@@ -31,13 +33,12 @@ const Navigation = () => {
   ]
 
   const onClick = (path: string) => {
-    //Telegram.WebApp.HapticFeedback.notificationOccurred("success");
-    Telegram.WebApp.HapticFeedback.impactOccurred("medium");
+    triggerTelegramImpact('medium');
     navigate(path);
   }
 
   return (
-    <div id="navigation" className="my-2 flex w-full justify-around gap-2 text-[9px] font-bold uppercase tracking-[0.08em] text-[var(--color-primary)]">
+    <div id="navigation" className={`flex w-full justify-around gap-2 text-[var(--color-primary)] ${appMetaCapsClass}`}>
       {routes.map(route => (
         <button key={route.path}
              type="button"
