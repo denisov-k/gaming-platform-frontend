@@ -1,6 +1,6 @@
 import {useNavigate, useLocation} from "react-router-dom";
 import type { ComponentType } from 'react';
-import { Megaphone, Users, Wallet } from 'lucide-react';
+import { Gamepad2, Gift, Users, Wallet } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import {useTranslation} from "react-i18next";
 import {
@@ -21,11 +21,11 @@ const Navigation = () => {
   const { pathname } = location;
 
   const routes: Array<{ path: string; title: string; icon: ComponentType<{ className?: string }> | null; disabled?: boolean }> = [
-    { path: '/', title: t('navigation.play'), icon: null },
+    { path: '/', title: t('navigation.play'), icon: Gamepad2 },
     { path: '/wallet', title: t('navigation.wallet'), icon: Wallet },
     { path: '/frens', title: t('navigation.frens'), icon: Users },
     /*{ path: '/items', title: t('navigation.items'), icon: itemsIcon },*/
-    { path: '/promo', title: t('navigation.promo'), icon: Megaphone },
+    { path: '/promo', title: t('navigation.promo'), icon: Gift },
   ]
 
   const onClick = (path: string) => {
