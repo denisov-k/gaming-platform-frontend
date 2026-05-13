@@ -21,7 +21,7 @@ const Index = () => {
       className="absolute left-1/2 right-1/2 top-1 hidden h-[14px] w-[30px] -translate-x-1/2 cursor-pointer"
       onClick={toggle}
     >
-			<ChevronDown className={cn("h-full w-full text-[var(--color-primary)] rotate-180", isCollapsed && "rotate-0")} />
+			<ChevronDown className={cn("h-full w-full text-[var(--color-muted)] rotate-180", isCollapsed && "rotate-0")} />
 	  </div>
     </div>
   );

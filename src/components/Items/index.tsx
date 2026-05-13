@@ -2,6 +2,12 @@ import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import ItemsService, { ItemDto } from '@/services/Items';
+import {
+  appActionIconButtonClass,
+  appKickerClass,
+  appMutedPanelClass,
+  appSubtitleClass,
+} from '@/ui/app-styles';
 
 export function Items() {
   const [items, setItems] = useState<ItemDto[]>([]);
@@ -17,22 +23,26 @@ export function Items() {
 
   return (
     <div className="flex flex-col gap-4 text-white">
-      <div className="grid grid-cols-3 gap-3">
+      <div className="grid grid-cols-3 gap-2.5">
         {[...Array(9)].map((_item, index) => (
-          <div key={index} className="min-h-[120px] rounded-2xl border border-dashed border-[#1f536f] bg-[#082032] px-4 py-3">
+          <div key={index} className="min-h-[116px] rounded-[10px] border border-[rgba(0,0,0,0.82)] bg-[rgba(24,26,30,0.98)] px-3 py-2.5">
             {items[index] ? (
               <div className="flex h-full flex-col gap-2 text-sm">
-                <div>{items[index].name}</div>
-                <div className="text-[#ffd166]">{items[index].rarity}</div>
-                <div className="text-xs text-[#9cc8de]">{(new Date(items[index].createdAt)).toLocaleString()}</div>
+                <div className="font-semibold text-white">{items[index].name}</div>
+                <div className={appKickerClass}>{items[index].rarity}</div>
+                <div className={`${appSubtitleClass} mt-auto text-xs`}>{(new Date(items[index].createdAt)).toLocaleString()}</div>
               </div>
-            ) : null}
+            ) : <div className={appMutedPanelClass} />}
           </div>
         ))}
       </div>
-      <div className="flex items-center justify-center gap-4 px-4">
-        <ChevronLeft className="h-10 w-10 rounded-full bg-[#082032] p-2 text-[#9cc8de]" aria-label="Previous page" />
-        <ChevronRight className="h-10 w-10 rounded-full bg-[#082032] p-2 text-[#9cc8de]" aria-label="Next page" />
+      <div className="flex items-center justify-center gap-3 px-2">
+        <button className={appActionIconButtonClass} type="button" aria-label="Previous page">
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button className={appActionIconButtonClass} type="button" aria-label="Next page">
+          <ChevronRight className="h-5 w-5" />
+        </button>
       </div>
     </div>
   );

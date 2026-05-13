@@ -246,7 +246,7 @@ export function DepositForm() {
     <ShadowContainer className="mx-auto">
       <div id="deposit-form" className={appSectionClass}>
         <div className="flex items-center gap-3">
-          <Coins className="h-7 w-7 shrink-0 text-[var(--color-primary)]" />
+          <Coins className="h-6 w-6 shrink-0 text-[var(--color-primary)]" />
           <div className="flex flex-col gap-1">
             <span className={appKickerClass}>{t('wallet.shared.kicker')}</span>
             <span className={appTitleClass}>{t('wallet.deposit.title')}</span>
@@ -257,9 +257,9 @@ export function DepositForm() {
           <button className={appSegmentButtonClassName(method === 'wallet')} type="button" onClick={() => setMethod('wallet')}>{t('wallet.deposit.methods.wallet')}</button>
           <button className={appSegmentButtonClassName(method === 'cryptobot')} type="button" onClick={() => setMethod('cryptobot')}>{t('wallet.deposit.methods.cryptobot')}</button>
         </div>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-3">
           {method === 'cryptobot' ? (
-            <div className="grid grid-cols-3 gap-2">
+            <div className="grid grid-cols-3 gap-1.5">
               {cryptoAssets.map((asset) => (
                 <button
                   key={asset}
@@ -305,7 +305,7 @@ export function DepositForm() {
             {isSubmitting ? t('wallet.shared.processing') : t('wallet.deposit.deposit')}
           </button>
         </div>
-        <div className="border-t border-[rgba(0,0,0,0.85)] pt-2">
+        <div className="border-t border-[rgba(43,48,55,0.95)] pt-2">
         <span className={appInfoTextClass}>
             {method === 'stars' && canUseInvoice
               ? t('wallet.deposit.info.stars_available')

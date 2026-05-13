@@ -70,27 +70,27 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
 
         return (
         <div
-          className="flex items-center gap-3 rounded-[12px] border border-[rgba(0,0,0,0.85)] bg-[rgba(29,32,36,0.98)] px-4 py-3 text-white"
+          className="flex items-center gap-3 rounded-[10px] border border-[rgba(0,0,0,0.82)] bg-[rgba(28,31,35,0.96)] px-3.5 py-2.5 text-white"
           key={task.id}
         >
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] bg-[rgba(24,26,30,0.98)] text-[var(--color-primary)]">
-            <TaskIcon className="h-5 w-5" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] border border-[rgba(0,0,0,0.82)] bg-[rgba(24,26,30,0.98)] text-[var(--color-primary)]">
+            <TaskIcon className="h-4.5 w-4.5" />
           </div>
 
           <div className="min-w-0 flex-1">
             <div className={`truncate ${appAccentTextClass}`}>{task.name}</div>
-            <div className="mt-1 flex items-center gap-1 text-sm text-[var(--color-primary)]">
-              <span className={appAccentTextClass}>$</span>
+            <div className="mt-0.5 flex items-center gap-1 text-sm text-[var(--color-primary)]">
+              <span className={appDenseTextClass}>$</span>
               <div>+ {task.reward}</div>
             </div>
           </div>
           {task.completed ? (
-            <div className="flex h-11 min-w-[80px] px-3 items-center justify-center rounded-[8px] border border-[rgba(0,0,0,0.85)] bg-[rgba(24,26,30,0.98)]">
+            <div className="flex h-10 min-w-[80px] px-3 items-center justify-center rounded-[8px] border border-[rgba(0,0,0,0.82)] bg-[rgba(24,26,30,0.98)]">
               <Check className="h-5 w-5 text-[var(--color-primary)]" />
             </div>
           ) : !tasksInProgress.includes(index) ? (
             <button
-              className={cn(appPrimaryButtonClassName("min-w-[96px] px-3"), appDenseTextClass)}
+              className={cn(appPrimaryButtonClassName("min-w-[92px] px-3"), appDenseTextClass)}
               type="button"
               onClick={() => startTask(index)}
             >
@@ -98,7 +98,7 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
             </button>
           ) : (
             <button
-              className={cn(appOutlineButtonClassName("min-w-[96px] px-3"), appDenseTextClass)}
+              className={cn(appOutlineButtonClassName("min-w-[92px] px-3"), appDenseTextClass)}
               type="button"
               onClick={() => claimTask(index)}
             >

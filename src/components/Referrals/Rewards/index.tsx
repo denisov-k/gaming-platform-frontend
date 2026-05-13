@@ -101,7 +101,7 @@ export const InviteStats: FC = () => {
           <span className={appKickerClass}>{t('frens.rewards.kicker')}</span>
           <span className={appTitleClass}>{ t('frens.navigation.collect') }</span>
         </div>
-        <div className="border-b border-[rgba(0,0,0,0.85)] pb-2">
+        <div className="border-b border-[rgba(43,48,55,0.95)] pb-2">
           <p className={appSubtitleClass}>{t('frens.rewards.subtitle')}</p>
         </div>
         <div className="flex flex-col gap-3">
@@ -111,16 +111,16 @@ export const InviteStats: FC = () => {
             <div>{ t('frens.rewards.earnings') }</div>
           </div>
           {
-            (friendsList.length > 0 ? friendsList.map((friend: FriendRow, index: number) => (
-              <div className={`${appTableRowClass} grid gap-3 px-1 py-3 md:grid-cols-[110px_minmax(0,1fr)_120px] md:items-center`} key={index}>
-                <div className="space-y-1"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.id') }</div><div>{friend.id}</div></div>
-                <div className="space-y-1"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.name') }</div><div>{friend.name}</div></div>
-                <div className="space-y-1"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.earnings') }</div><div>{friend.earnings.toFixed(2)}</div></div>
+            (friendsList.length > 0 ? friendsList.map((friend: FriendRow) => (
+              <div className={`${appTableRowClass} grid gap-2 px-1.5 py-2 md:grid-cols-[110px_minmax(0,1fr)_120px] md:items-center`} key={friend.id}>
+                <div className="space-y-0.5"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.id') }</div><div>{friend.id}</div></div>
+                <div className="space-y-0.5"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.name') }</div><div>{friend.name}</div></div>
+                <div className="space-y-0.5"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.earnings') }</div><div>{friend.earnings.toFixed(2)}</div></div>
               </div>
             )) : <span className={appEmptyStateClass}>{ t('frens.rewards.empty') }</span>)
           }
         </div>
-        <div className="grid gap-2 border-t border-[rgba(0,0,0,0.85)] pt-2 text-sm text-[var(--color-text)]">
+        <div className="grid gap-1.5 border-t border-[rgba(43,48,55,0.95)] pt-2 text-sm text-[var(--color-text)]">
           <span className={appKickerClass}>{ t('frens.rewards.date') } {date}</span>
           <span>{ t('frens.rewards.last_collect') } {lastCollection}</span>
           <span className={`${appAccentTextClass} text-white`}>{ t('frens.rewards.total') } ${uncollectedTotal.toFixed(2)}</span>

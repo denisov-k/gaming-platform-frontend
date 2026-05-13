@@ -10,8 +10,8 @@ export function AppLoader({ fullScreen = false }: AppLoaderProps) {
   return (
     <div className={wrapperClassName}>
       <div className="relative flex h-16 w-16 items-center justify-center">
-        <div className="absolute h-16 w-16 rounded-full border-4 border-[rgba(107,133,173,0.18)]" />
-        <div className="h-16 w-16 animate-spin rounded-full border-4 border-[rgba(75,147,234,0.18)] border-t-[#4b93ea] border-r-[#74b6ff]" />
+        <div className="absolute h-16 w-16 rounded-full border-4 border-[rgba(59,146,187,0.16)]" />
+        <div className="h-16 w-16 animate-spin rounded-full border-4 border-[rgba(59,146,187,0.12)] border-t-[var(--color-primary)] border-r-[var(--color-primary)]" />
       </div>
     </div>
   )

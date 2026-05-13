@@ -8,7 +8,7 @@ import Service from '@/services/Games.ts';
 import { getTelegramWebApp } from "@/utils/telegram";
 import { isApiError } from "@/services/ApiError";
 import { AppLoader } from "@/components/AppLoader";
-import { appContentWidthClass } from "@/ui/app-styles";
+import { appActionIconButtonClass, appContentWidthClass } from "@/ui/app-styles";
 
 interface GameProps {
   id: number;
@@ -135,7 +135,7 @@ const Game: FC<GameProps> = ({ id }) => {
           <div className={`relative ${appContentWidthClass}`} onClick={(event) => event.stopPropagation()}>
             <button
               type="button"
-              className="absolute right-4 top-11 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-[8px] border border-[rgba(0,0,0,0.85)] bg-[rgba(29,32,36,0.96)] text-[var(--color-text)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+              className={`absolute right-4 top-11 z-10 -translate-y-1/2 ${appActionIconButtonClass}`}
               onClick={() => setIsDepositOpen(false)}
               aria-label="Close deposit window"
             >

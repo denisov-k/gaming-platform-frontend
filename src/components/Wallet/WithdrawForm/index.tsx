@@ -68,10 +68,10 @@ export function WithdrawForm() {
   return (
     <ShadowContainer className="mx-auto">
       <div id="withdraw-form" className={appSectionClass}>
-        <div className="flex flex-col items-center gap-2">
-          <Coins className="my-1 h-7 w-7 text-[var(--color-primary)]" />
+        <div className="flex flex-col items-center gap-1.5">
+          <Coins className="my-0.5 h-6 w-6 text-[var(--color-primary)]" />
           <span className={appKickerClass}>{t('wallet.shared.kicker')}</span>
-          <span className={`${appTitleClass} flex py-1`}>{t('wallet.withdraw.title')}</span>
+          <span className={appTitleClass}>{t('wallet.withdraw.title')}</span>
         </div>
         <div className={appMutedPanelClass}>
           <span className={appSubtitleClass}>{t('wallet.withdraw.subtitle')}</span>
@@ -98,6 +98,7 @@ export function WithdrawForm() {
         <div className={appFormActionsClass}>
           <button
             className={appPrimaryButtonClassName()}
+            disabled={isSubmitting}
             type="button"
             onClick={() => void onWithdrawClick()}
           >

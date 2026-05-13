@@ -1,4 +1,5 @@
 import { useState, useEffect, FC } from 'react';
+import { appControlSurfaceClass } from '@/ui/app-styles';
 
 
 interface RadioButtonProps {
@@ -26,11 +27,11 @@ export const RadioButton: FC<RadioButtonProps> = ({ onClick, value }) => {
     <button
       type="button"
       onClick={handleToggle}
-      className='relative h-8 w-14 rounded-full border border-[#1f536f] bg-[#082032] transition-colors'
+      className={`relative h-8 w-14 rounded-full transition-colors ${appControlSurfaceClass}`}
     >
       <div
-        className={`absolute top-[50%] transform -translate-y-1/2 w-5 h-5 bg-white rounded-full transition-transform duration-300 border-[1px] border-[#FFDE97] ${
-          isToggled ? 'translate-x-6' : '-translate-x-2'
+        className={`absolute top-[50%] h-5 w-5 -translate-y-1/2 rounded-full border border-[rgba(0,0,0,0.82)] bg-[var(--color-primary)] transition-transform duration-300 ${
+          isToggled ? 'translate-x-7' : 'translate-x-1'
         }`}
       />
     </button>

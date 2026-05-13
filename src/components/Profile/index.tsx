@@ -17,9 +17,9 @@ import {
 
 function ProfileRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="grid w-full grid-cols-[minmax(0,1fr)_minmax(140px,44%)] items-center gap-3 rounded-[20px] border border-[rgba(125,184,211,0.08)] bg-[rgba(9,23,34,0.42)] px-4 py-3">
+    <div className="grid w-full grid-cols-[minmax(0,1fr)_minmax(140px,44%)] items-center gap-3 rounded-[10px] border border-[rgba(0,0,0,0.82)] bg-[rgba(24,26,30,0.98)] px-3.5 py-2.5">
       <label className={`${appFieldLabelClass} min-w-0`}>{label}</label>
-      <input className={appInputClassName("w-full border-0 bg-transparent px-0 text-right text-sm text-[var(--color-text)] focus:border-0")} defaultValue={value} readOnly />
+      <input className={appInputClassName("h-auto w-full border-0 bg-transparent px-0 py-0 text-right text-sm text-[var(--color-text)] focus:border-0")} defaultValue={value} readOnly />
     </div>
   );
 }
@@ -48,7 +48,7 @@ export default function Profile() {
       <div className={appMutedPanelClass}>
         <p className={appSubtitleClass}>{t('profile.subtitle')}</p>
       </div>
-      <div className='flex w-full flex-col gap-3'>
+      <div className='flex w-full flex-col gap-2.5'>
         <ProfileRow label={t('profile.id')} value={String(user?.id ?? '-')} />
         <ProfileRow label={t('profile.role')} value={String(user?.role ?? '-')} />
         <ProfileRow label={t('profile.email')} value={user?.email || '-'} />

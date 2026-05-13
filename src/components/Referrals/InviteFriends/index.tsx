@@ -57,7 +57,7 @@ export const InviteFriends: FC<InviteClipboardProps> = () => {
           <input className={appInputClassName()} readOnly value={referralUrl} />
         </div>
         <div className="grid gap-3 md:grid-cols-2">
-          <button onClick={handleShare} className={`${appPrimaryButtonClassName('bg-[#24a1de] text-[#0a1c29] hover:bg-[#36ade6]')} flex items-center justify-center gap-2`} type="button">
+          <button onClick={handleShare} className={`${appPrimaryButtonClassName('bg-[rgba(59,146,187,0.14)] text-[var(--color-primary)] hover:bg-[rgba(59,146,187,0.22)]')} flex items-center justify-center gap-2`} type="button">
             <Send className="h-5 w-5 text-current" />
             <span>{ t('frens.invite_friends.share') }</span>
           </button>

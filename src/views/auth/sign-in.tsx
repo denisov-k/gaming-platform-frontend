@@ -153,8 +153,8 @@ export default function SignIn() {
   if (isTelegramClient && !hasTelegramAutoAuthFailed) {
     return (
       <div id="sign-in" className={`${appContentWidthClass} relative flex min-h-full flex-col items-center justify-center overflow-hidden px-4 py-8`}>
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(223,230,240,0.98),rgba(205,214,228,0.96))]" />
-        <div className="pointer-events-none absolute inset-x-10 top-8 h-28 rounded-full bg-[radial-gradient(circle,rgba(167,184,214,0.34),transparent_72%)] blur-3xl" />
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(17,20,24,0.98),rgba(24,26,30,1))]" />
+        <div className="pointer-events-none absolute inset-x-8 top-8 h-28 rounded-full bg-[radial-gradient(circle,rgba(59,146,187,0.18),transparent_72%)] blur-3xl" />
         <div className="relative">
           <AppLoader />
         </div>
@@ -164,8 +164,9 @@ export default function SignIn() {
 
   return (
     <div id="sign-in" className={`${appContentWidthClass} relative flex min-h-full flex-col items-center justify-center overflow-hidden px-4 py-8`}>
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(223,230,240,0.98),rgba(205,214,228,0.96))]" />
-      <div className="pointer-events-none absolute inset-x-10 top-8 h-28 rounded-full bg-[radial-gradient(circle,rgba(167,184,214,0.34),transparent_72%)] blur-3xl" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(17,20,24,0.98),rgba(24,26,30,1))]" />
+      <div className="pointer-events-none absolute inset-x-8 top-8 h-28 rounded-full bg-[radial-gradient(circle,rgba(59,146,187,0.18),transparent_72%)] blur-3xl" />
+      <div className="pointer-events-none absolute inset-x-12 bottom-8 h-24 rounded-full bg-[radial-gradient(circle,rgba(59,146,187,0.1),transparent_70%)] blur-3xl" />
       <div className="relative flex w-full flex-col gap-3 text-center">
         <div className="space-y-2">
           <p className={appAuthEyebrowClass}>{t('auth.sign_in.eyebrow')}</p>
@@ -235,18 +236,10 @@ export default function SignIn() {
             </>
           ) : null}
           <div className={`${appLinkRowClass} ${appAuthBodyTextClass}`}>
-            <Link
-              to="/signup"
-              className={appAuthLinkClass}
-            >
+            <span>{t('auth.sign_in.links.need_account')}</span>
+            <Link to="/signup" className={appAuthLinkClass}>
               {t('auth.sign_in.links.registration')}
             </Link>
-		    <Link
-			    to="/signup"
-			    className={appAuthLinkClass}
-			  >
-			    {t('auth.sign_in.links.need_account')}
-			  </Link>
           </div>
         </div>
       </form>

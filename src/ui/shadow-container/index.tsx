@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 
 export const ShadowContainer: FC<ShadowContainerProps> = ({ children, className, innerClassName }) => {
   return <div className={cn('w-full', className)}>
-    <div className={cn('flex h-full w-full flex-col items-center overflow-auto rounded-[var(--radius-shell)] border border-[rgba(0,0,0,0.85)] bg-[rgba(29,32,36,0.98)] px-1.5 py-1.5 shadow-[0_12px_28px_rgba(0,0,0,0.18)]', innerClassName)}>
+    <div className={cn('flex h-full w-full flex-col items-center overflow-auto rounded-[12px] border border-[rgba(0,0,0,0.82)] bg-[rgba(28,31,35,0.97)] px-1 py-1 shadow-[0_8px_18px_rgba(0,0,0,0.12)]', innerClassName)}>
       {children}
     </div>
   </div>

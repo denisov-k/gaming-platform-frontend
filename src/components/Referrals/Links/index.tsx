@@ -83,14 +83,14 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
       </div>
       {
         (linksList.length > 0 ? linksList.map((link, index: number) => (
-          <div className={`${appTableRowClass} grid gap-3 px-1 py-3 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] md:items-center`} key={index}>
-            <div className="space-y-1">
+          <div className={`${appTableRowClass} grid gap-2 px-1.5 py-2 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] md:items-center`} key={link.id}>
+            <div className="space-y-0.5">
               <div className={`${appKickerClass} md:hidden`}>{ t('frens.links.created_at') }</div>
               <div>{ (new Date(link.created_at)).toLocaleString() }</div>
             </div>
-            { !isSuperAgent ? <div className="space-y-1"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.rakeback') }</div><div>{link.rakeback}</div></div> : null }
-            { isSuperAgent ? <div className="space-y-1"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.commission') }</div><div>{link.commission}</div></div> : null }
-            { !isSuperAgent ? <div className="space-y-1"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.reusable') }</div><div>{link.reusable ? t('common.yes') : t('common.no')}</div></div> : null }
+            { !isSuperAgent ? <div className="space-y-0.5"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.rakeback') }</div><div>{link.rakeback}</div></div> : null }
+            { isSuperAgent ? <div className="space-y-0.5"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.commission') }</div><div>{link.commission}</div></div> : null }
+            { !isSuperAgent ? <div className="space-y-0.5"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.reusable') }</div><div>{link.reusable ? t('common.yes') : t('common.no')}</div></div> : null }
             <div className="flex items-center justify-end gap-2">
               <button className={appActionIconButtonClass} type="button" onClick={() => handleShare(urlsList[index])}>
                 <Send className="h-5 w-5 text-white" />
