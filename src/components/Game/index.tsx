@@ -31,8 +31,15 @@ const Game: FC<GameProps> = ({ id }) => {
   const [link, setLink] = useState<string>("");
   const [isDepositOpen, setIsDepositOpen] = useState(false);
   const ref = useRef<HTMLIFrameElement | null>(null);
-  const { user } = useAuth();
+  const refreshBalanceRef = useRef<(() => Promise<void>) | null>(null);
+  const authStatusRef = useRef<'checking' | 'authenticated' | 'guest'>('checking');
+  const userIdRef = useRef<number | null>(null);
+  const { user, authStatus, refreshBalance } = useAuth();
   const telegramWebApp = getTelegramWebApp();
+
+  refreshBalanceRef.current = refreshBalance;
+  authStatusRef.current = authStatus;
+  userIdRef.current = user?.id ?? null;
 
   useEffect( () => {
     let isMounted = true;
@@ -66,6 +73,16 @@ const Game: FC<GameProps> = ({ id }) => {
       isMounted = false;
     };
   }, [id, telegramWebApp?.isFullscreen, user?.id]);
+
+  useEffect(() => {
+    return () => {
+      if (authStatusRef.current !== 'authenticated' || !userIdRef.current) {
+        return;
+      }
+
+      void refreshBalanceRef.current?.();
+    };
+  }, []);
 
   useEffect(() => {
     const handler = function (event: MessageEvent) {

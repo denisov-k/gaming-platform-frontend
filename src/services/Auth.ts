@@ -21,8 +21,29 @@ export interface TelegramAuthPayload {
   tgData: string;
 }
 
+export interface BalancePayload {
+  balance: number;
+  unclaimed_balance: number;
+}
+
+const normalizeBalancePayload = (value: unknown): BalancePayload | null => {
+  if (!value || typeof value !== 'object') {
+    return null;
+  }
+
+  const record = value as Record<string, unknown>;
+
+  return {
+    balance: Number(record.balance ?? 0),
+    unclaimed_balance: Number(record.unclaimed_balance ?? 0),
+  };
+};
+
 const identify = async (): Promise<User | null> =>
   transport.request('/auth/identify').then((res) => normalizeUser(res.data ?? null));
+
+const refreshBalance = async (): Promise<BalancePayload | null> =>
+  transport.request('/auth/balance').then((res) => normalizeBalancePayload(res.data));
 
 const signIn = async (payload: SignInPayload): Promise<User> =>
   transport.request('/auth/sign_in', payload, 'post').then((res) => normalizeUser(res.data) as User);
@@ -39,6 +60,7 @@ const signOut = async (): Promise<void> => {
 
 const authService = {
   identify,
+  refreshBalance,
   signIn,
   signUp,
   telegramAuth,

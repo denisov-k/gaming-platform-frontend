@@ -12,6 +12,7 @@ interface AuthContextType {
   signUp: (email: string, password: string, name: string | undefined, referrerId: string | undefined, referrerLinkId: string | undefined) => Promise<void>
   signOut: () => Promise<void>
   checkAuth: () => Promise<void>
+  refreshBalance: () => Promise<void>
   telegramAuth: (data: string) => Promise<void>
   isLoading: boolean
   authStatus: AuthStatus
@@ -55,6 +56,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }
 
+  const refreshBalance = async () => {
+    try {
+      const nextBalance = await AuthService.refreshBalance()
+
+      if (!nextBalance) {
+        return
+      }
+
+      setUser((currentUser) => (
+        currentUser
+          ? {
+            ...currentUser,
+            balance: nextBalance.balance,
+            unclaimed_balance: nextBalance.unclaimed_balance,
+          }
+          : currentUser
+      ))
+    } catch (error) {
+      console.error('Failed to refresh balance:', error)
+    }
+  }
+
   // Used to create a session and store the user data in the context
   const signIn = async (email: string, password: string) => {
     const nextUser = await AuthService.signIn({ email, password })
@@ -89,7 +112,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, signIn, signUp, signOut, telegramAuth, checkAuth, isLoading, authStatus }}>
+    <AuthContext.Provider value={{ user, signIn, signUp, signOut, telegramAuth, checkAuth, refreshBalance, isLoading, authStatus }}>
       {children}
     </AuthContext.Provider>
   )
