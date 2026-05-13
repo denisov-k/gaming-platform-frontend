@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { useAuth } from '@/hooks/use-auth'
 
+import { useTranslation } from 'react-i18next'
 import { z, ZodError } from 'zod'
 import { isApiError } from '@/services/ApiError'
 import {
@@ -24,19 +25,8 @@ import {
   appTitleClass,
 } from '@/ui/app-styles'
 
-const signUpSchema = z.object({
-  email: z.string().email('Invalid email address'),
-  password: z
-    .string()
-    .min(8, 'Password must be at least 8 characters')
-    .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
-    .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
-    .regex(/[0-9]/, 'Password must contain at least one number'),
-  name: z.string().optional()
-})
-
-
 export default function SignUp() {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -52,6 +42,17 @@ export default function SignUp() {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate()
   const { signUp } = useAuth()
+
+  const signUpSchema = z.object({
+    email: z.string().email(t('auth.validation.email_invalid')),
+    password: z
+      .string()
+      .min(8, t('auth.validation.password_min'))
+      .regex(/[A-Z]/, t('auth.validation.password_uppercase'))
+      .regex(/[a-z]/, t('auth.validation.password_lowercase'))
+      .regex(/[0-9]/, t('auth.validation.password_number')),
+    name: z.string().optional()
+  })
 
   const handleSubmit = async (data: typeof formData) => {
     try {
@@ -79,7 +80,7 @@ export default function SignUp() {
       } else if (isApiError(error)) {
         setErrors({ submit: error.message })
       } else {
-        setErrors({ submit: 'Failed to create account. Please try again.' })
+        setErrors({ submit: t('auth.sign_up.errors.generic') })
       }
     } finally {
       setIsSubmitting(false)
@@ -101,10 +102,10 @@ export default function SignUp() {
       <div className="pointer-events-none absolute inset-x-10 top-8 h-28 rounded-full bg-[radial-gradient(circle,rgba(167,184,214,0.34),transparent_72%)] blur-3xl" />
       <div className="relative flex w-full flex-col gap-3 text-center">
         <div className="space-y-2">
-          <p className={appAuthEyebrowClass}>New player</p>
-          <h1 className={appAuthTitleClass}>Create account</h1>
+          <p className={appAuthEyebrowClass}>{t('auth.sign_up.eyebrow')}</p>
+          <h1 className={appAuthTitleClass}>{t('auth.sign_up.title')}</h1>
           <p className={appAuthSubtitleClass}>
-            Save progress and start playing.
+            {t('auth.sign_up.subtitle')}
           </p>
         </div>
       </div>
@@ -113,8 +114,8 @@ export default function SignUp() {
         handleSubmit(formData)
       }}>
         <div className="flex flex-col gap-1">
-          <span className={appAuthSectionTitleClass}>Authentication</span>
-          <span className={appTitleClass}>Registration</span>
+          <span className={appAuthSectionTitleClass}>{t('auth.shared.section_title')}</span>
+          <span className={appTitleClass}>{t('auth.sign_up.section_title')}</span>
         </div>
         <div className={appFormFieldsClass}>
           <div className={appFieldGroupClass}>
@@ -125,7 +126,7 @@ export default function SignUp() {
               value={formData.email}
               onChange={handleChange}
               required
-              placeholder="Enter your email"
+              placeholder={t('auth.shared.email_placeholder')}
               className={appAuthInputClassName(errors.email ? 'border-red-500' : '')}
             />
             {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
@@ -138,7 +139,7 @@ export default function SignUp() {
               value={formData.password}
               onChange={handleChange}
               required
-              placeholder="Create a password"
+              placeholder={t('auth.sign_up.password_placeholder')}
               className={appAuthInputClassName(errors.password ? 'border-red-500' : '')}
             />
             {errors.password && <p className={appErrorTextClass}>{errors.password}</p>}
@@ -150,7 +151,7 @@ export default function SignUp() {
               type="text"
               value={formData.name}
               onChange={handleChange}
-              placeholder="Enter your name"
+              placeholder={t('auth.sign_up.name_placeholder')}
               className={appAuthInputClassName(errors.name ? 'border-red-500' : '')}
             />
             {errors.name && <p className={appErrorTextClass}>{errors.name}</p>}
@@ -163,15 +164,15 @@ export default function SignUp() {
             type="submit"
             disabled={isSubmitting}
           >
-            {isSubmitting ? 'Creating...' : 'Create'}
+            {isSubmitting ? t('auth.sign_up.actions.submitting') : t('auth.sign_up.actions.submit')}
           </button>
           <div className={`${appLinkRowClass} ${appAuthBodyTextClass}`}>
-            <span className="text-[#55647d]">Already have an account?</span>
+            <span className="text-[#55647d]">{t('auth.sign_up.links.have_account')}</span>
             <Link
               to="/signin"
               className={appAuthLinkClass}
             >
-              Login
+              {t('auth.sign_up.links.login')}
             </Link>
           </div>
         </div>

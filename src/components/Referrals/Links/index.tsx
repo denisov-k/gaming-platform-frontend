@@ -13,8 +13,8 @@ import {
   appEmptyStateClass,
   appKickerClass,
   appMutedPanelClass,
-  appStatusSuccessClass,
   appSubtitleClass,
+  appStatusSuccessClass,
   appStatusWarningClass,
   appTableHeaderClass,
   appTableRowClass,
@@ -35,22 +35,26 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
   const [linksList, setLinksList] = useState<ReferralLinkRow[]>([]);
   const [urlsList, setUrlsList] = useState<string[]>([]);
   const [message, setMessage] = useState('');
+  const [messageTone, setMessageTone] = useState<'success' | 'warning'>('success');
 
   const handleCopy = (url: string) => {
     navigator.clipboard.writeText(url);
-    setMessage('Link copied to clipboard.');
+    setMessage(t('frens.links.messages.copied'));
+    setMessageTone('success');
   };
 
   const handleShare = (url: string) => {
     const text = "";
 
     if (!telegramWebApp) {
-      setMessage('Sharing is available only inside Telegram.');
+      setMessage(t('frens.links.messages.telegram_only'));
+      setMessageTone('warning');
       return;
     }
 
     telegramWebApp.openTelegramLink('https://t.me/share/url?url=' + url + '&text=' + text);
-    setMessage('Telegram share opened.');
+    setMessage(t('frens.links.messages.share_opened'));
+    setMessageTone('success');
   };
 
   useEffect(() => {
@@ -62,17 +66,18 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
       console.error('Failed to load referral links:', error);
       setLinksList([]);
       setUrlsList([]);
-      setMessage('Failed to load referral links.');
+      setMessage(t('frens.links.messages.load_failed'));
+      setMessageTone('warning');
     });
-  }, [baseUrl, isSuperAgent]);
+  }, [baseUrl, isSuperAgent, t]);
 
   return (
     <div className="flex flex-col gap-3 text-sm text-white">
       <div className={appMutedPanelClass}>
         <div className="flex flex-col gap-1">
-          <span className={appKickerClass}>Links</span>
-          <span className={appTitleClass}>Generated links</span>
-          <span className={appSubtitleClass}>Reuse or share your invite links directly from Telegram.</span>
+          <span className={appKickerClass}>{t('frens.links.kicker')}</span>
+          <span className={appTitleClass}>{t('frens.links.title')}</span>
+          <span className={appSubtitleClass}>{t('frens.links.subtitle')}</span>
         </div>
       </div>
       <div className={`${appTableHeaderClass} hidden md:grid md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto]`}>
@@ -84,14 +89,14 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
       </div>
       {
         (linksList.length > 0 ? linksList.map((link, index: number) => (
-          <div className={`${appTableRowClass} grid gap-3 p-4 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] md:items-center`} key={index}>
+          <div className={`${appTableRowClass} grid gap-3 px-4 py-4 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] md:items-center`} key={index}>
             <div className="space-y-1">
               <div className={`${appKickerClass} md:hidden`}>{ t('frens.links.created_at') }</div>
               <div>{ (new Date(link.created_at)).toLocaleString() }</div>
             </div>
             { !isSuperAgent ? <div className="space-y-1"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.rakeback') }</div><div>{link.rakeback}</div></div> : null }
             { isSuperAgent ? <div className="space-y-1"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.commission') }</div><div>{link.commission}</div></div> : null }
-            { !isSuperAgent ? <div className="space-y-1"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.reusable') }</div><div>{link.reusable ? 'Yes' : 'No'}</div></div> : null }
+            { !isSuperAgent ? <div className="space-y-1"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.reusable') }</div><div>{link.reusable ? t('common.yes') : t('common.no')}</div></div> : null }
             <div className="flex items-center justify-end gap-2">
               <button className={appActionIconButtonClass} type="button" onClick={() => handleShare(urlsList[index])}>
                 <ReactSVG className="h-5 w-5" src={shareIcon}></ReactSVG>
@@ -103,7 +108,7 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
           </div>
         )) : <span className={appEmptyStateClass}>{ t('frens.links.empty') }</span>)
       }
-      {message ? <span className={message.includes('Failed') ? appStatusWarningClass : appStatusSuccessClass}>{message}</span> : null}
+      {message ? <span className={messageTone === 'warning' ? appStatusWarningClass : appStatusSuccessClass}>{message}</span> : null}
     </div>
   );
 };

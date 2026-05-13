@@ -11,7 +11,7 @@ import youtubeIcon from '@/assets/images/tasks/youtube.svg';
 import doneIcon from '@/assets/images/tasks/done.svg';
 import type { TaskDto } from '@/services/Tasks.ts';
 import { getTelegramWebApp } from '@/utils/telegram';
-import { appEmptyStateClass } from '@/ui/app-styles';
+import { appAccentTextClass, appDenseTextClass, appEmptyStateClass } from '@/ui/app-styles';
 // import coinIcon from '@/assets/images/tasks/coin.svg';
 // import coinIcon from '@/assets/images/wallet/dollar.svg';
 
@@ -68,15 +68,15 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
 
   return (
     <div id="tasks-list" className="flex flex-col gap-3">
-      {!tasksList.length ? <div className={appEmptyStateClass}>No promo tasks available right now.</div> : null}
+      {!tasksList.length ? <div className={appEmptyStateClass}>{t('tasks.empty')}</div> : null}
       {tasksList.map((task, index) => (
         <div className="flex items-center gap-3 rounded-3xl bg-[#082032] px-4 py-4 text-white" key={task.id}>
           <ReactSVG src={icons[task.type]} className="h-12 w-12 shrink-0" />
 
           <div className="min-w-0 flex-1">
-            <div className="truncate text-base font-medium">{task.name}</div>
+            <div className={`truncate ${appAccentTextClass}`}>{task.name}</div>
             <div className="mt-1 flex items-center gap-1 text-sm text-[#ffd166]">
-              <span className="text-base">$</span>
+              <span className={appAccentTextClass}>$</span>
               <div>+ {task.reward}</div>
             </div>
           </div>
@@ -88,11 +88,11 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
               />
             </div>
           ) : !tasksInProgress.includes(index) ? (
-            <button className="min-w-[80px] rounded-2xl bg-[#3b92bb] px-3 py-3 text-sm font-semibold text-white transition hover:bg-[#4ea5cd]" type="button" onClick={() => startTask(index)}>
+            <button className={`min-w-[80px] rounded-2xl bg-[#3b92bb] px-3 py-3 text-white transition hover:bg-[#4ea5cd] ${appDenseTextClass}`} type="button" onClick={() => startTask(index)}>
               {t('tasks.start')}
             </button>
           ) : (
-            <button className="min-w-[80px] rounded-2xl bg-[#ffd166] px-3 py-3 text-sm font-semibold text-[#082032] transition hover:bg-[#ffe08d]" type="button" onClick={() => claimTask(index)}>
+            <button className={`min-w-[80px] rounded-2xl bg-[#ffd166] px-3 py-3 text-[#082032] transition hover:bg-[#ffe08d] ${appDenseTextClass}`} type="button" onClick={() => claimTask(index)}>
               {t('tasks.complete')}
             </button>
           )}

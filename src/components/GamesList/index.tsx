@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {useNavigate} from "react-router-dom";
 
@@ -22,6 +23,7 @@ const gameIconsById: Record<number, string> = {
 
 
 const GamesList = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const [gamesList, setGamesList] = useState<GameDto[]>([]);
@@ -35,12 +37,12 @@ const GamesList = () => {
         setGamesList(list);
       } catch (error) {
         console.error('Failed to load games list:', error);
-        setLoadError(isApiError(error) ? error.message : 'Failed to load games.');
+        setLoadError(isApiError(error) ? error.message : t('games.errors.load_failed'));
       }
     };
 
     void fetchData();
-  }, []);
+  }, [t]);
 
   const startGame = function (id: number) {
     navigate({ pathname: 'game', search: '?id=' + id });

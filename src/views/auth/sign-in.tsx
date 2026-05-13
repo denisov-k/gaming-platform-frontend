@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { useAuth } from '@/hooks/use-auth'
 import { AppLoader } from '@/components/AppLoader'
+import { useTranslation } from 'react-i18next'
 import { z, ZodError } from 'zod'
 import { isApiError } from '@/services/ApiError'
 import { getTelegramWebApp } from '@/utils/telegram'
@@ -26,12 +27,8 @@ import {
   appLinkRowClass,
 } from '@/ui/app-styles'
 
-const signInSchema = z.object({
-  email: z.string().email('Invalid email address'),
-  password: z.string().min(1, 'Password is required')
-})
-
 export default function SignIn() {
+  const { t } = useTranslation();
   const telegramWebApp = getTelegramWebApp();
   const isTelegramClient = Boolean(telegramWebApp?.initData);
   const [formData, setFormData] = useState({
@@ -51,6 +48,11 @@ export default function SignIn() {
   const { user, signIn, telegramAuth } = useAuth()
   const redirect = searchParams.get('redirect');
   const telegramAutoAuthStartedRef = useRef(false)
+
+  const signInSchema = z.object({
+    email: z.string().email(t('auth.validation.email_invalid')),
+    password: z.string().min(1, t('auth.validation.password_required'))
+  })
 
   useEffect(() => {
     if (user) {
@@ -83,7 +85,7 @@ export default function SignIn() {
       } else if (isApiError(error)) {
         setErrors({ submit: error.message })
       } else {
-        setErrors({ submit: 'Failed to sign in. Please try again.' })
+        setErrors({ submit: t('auth.sign_in.errors.generic') })
       }
     } finally {
       setIsSubmitting(false)
@@ -103,7 +105,7 @@ export default function SignIn() {
     const data = telegramWebApp?.initData;
 
     if (!data) {
-      setErrors({ submit: 'Telegram session is not available.' });
+      setErrors({ submit: t('auth.sign_in.errors.telegram_unavailable') });
       setHasTelegramAutoAuthFailed(true);
       return Promise.resolve();
     }
@@ -116,7 +118,7 @@ export default function SignIn() {
       if (isApiError(error)) {
         setErrors({ submit: error.message });
       } else {
-        setErrors({ submit: 'Failed to sign in with Telegram. Please try again.' });
+        setErrors({ submit: t('auth.sign_in.errors.telegram_failed') });
       }
       setHasTelegramAutoAuthFailed(true);
     }).finally(() => {
@@ -140,13 +142,13 @@ export default function SignIn() {
       if (isApiError(error)) {
         setErrors({ submit: error.message });
       } else {
-        setErrors({ submit: 'Failed to sign in with Telegram. Please try again.' });
+        setErrors({ submit: t('auth.sign_in.errors.telegram_failed') });
       }
       setHasTelegramAutoAuthFailed(true);
     }).finally(() => {
       setIsTelegramSubmitting(false);
     });
-  }, [isTelegramClient, telegramAuth, telegramWebApp]);
+  }, [isTelegramClient, t, telegramAuth, telegramWebApp]);
 
   if (isTelegramClient && !hasTelegramAutoAuthFailed) {
     return (
@@ -166,10 +168,10 @@ export default function SignIn() {
       <div className="pointer-events-none absolute inset-x-10 top-8 h-28 rounded-full bg-[radial-gradient(circle,rgba(167,184,214,0.34),transparent_72%)] blur-3xl" />
       <div className="relative flex w-full flex-col gap-3 text-center">
         <div className="space-y-2">
-          <p className={appAuthEyebrowClass}>Welcome back</p>
-          <h1 className={appAuthTitleClass}>Sign in</h1>
+          <p className={appAuthEyebrowClass}>{t('auth.sign_in.eyebrow')}</p>
+          <h1 className={appAuthTitleClass}>{t('auth.sign_in.title')}</h1>
           <p className={appAuthSubtitleClass}>
-            Continue playing and manage your account.
+            {t('auth.sign_in.subtitle')}
           </p>
         </div>
       </div>
@@ -178,7 +180,7 @@ export default function SignIn() {
         handleSubmit(formData)
       }}>
         <div className="flex flex-col gap-1">
-          <span className={appAuthSectionTitleClass}>Authentication</span>
+          <span className={appAuthSectionTitleClass}>{t('auth.shared.section_title')}</span>
         </div>
         <div className={appFormFieldsClass}>
           <div className={appFieldGroupClass}>
@@ -189,7 +191,7 @@ export default function SignIn() {
               value={formData.email}
               onChange={handleChange}
               required
-              placeholder="Enter your email"
+              placeholder={t('auth.shared.email_placeholder')}
               className={appAuthInputClassName(errors.email ? 'border-red-500' : '')}
             />
             {errors.email && <p className={appErrorTextClass}>{errors.email}</p>}
@@ -202,7 +204,7 @@ export default function SignIn() {
               value={formData.password}
               onChange={handleChange}
               required
-              placeholder="Enter your password"
+              placeholder={t('auth.shared.password_placeholder')}
               className={appAuthInputClassName(errors.password ? 'border-red-500' : '')}
             />
             {errors.password && <p className={appErrorTextClass}>{errors.password}</p>}
@@ -215,7 +217,7 @@ export default function SignIn() {
             type="submit"
             disabled={isSubmitting || isTelegramSubmitting}
           >
-            {isSubmitting ? 'Entering...' : 'Enter'}
+            {isSubmitting ? t('auth.sign_in.actions.submitting') : t('auth.sign_in.actions.submit')}
           </button>
           {isTelegramClient ? (
             <>
@@ -227,9 +229,9 @@ export default function SignIn() {
                   void handleTelegramAuth();
                 }}
               >
-                {isTelegramSubmitting ? 'Connecting Telegram...' : 'Try Telegram login again'}
+                {isTelegramSubmitting ? t('auth.sign_in.actions.telegram_submitting') : t('auth.sign_in.actions.telegram_retry')}
               </button>
-              <p className={appAuthStatusInfoClass}>Telegram login uses the current Mini App session and signs you in without a password.</p>
+              <p className={appAuthStatusInfoClass}>{t('auth.sign_in.telegram_info')}</p>
             </>
           ) : null}
           <div className={`${appLinkRowClass} ${appAuthBodyTextClass}`}>
@@ -237,13 +239,13 @@ export default function SignIn() {
               to="/signup"
               className={appAuthLinkClass}
             >
-              Registration
+              {t('auth.sign_in.links.registration')}
             </Link>
 		    <Link
 			    to="/signup"
 			    className={appAuthLinkClass}
 			  >
-			    Need an account?
+			    {t('auth.sign_in.links.need_account')}
 			  </Link>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { FC, useMemo, useState, useEffect } from 'react';
+import { FC, useMemo, useState, useEffect, useCallback } from 'react';
 import { cn } from "@/lib/utils";
 
 import { useTranslation } from "react-i18next";
@@ -6,6 +6,7 @@ import { collect, getReferrals, getReferralsInfo, ReferralRow } from "@/services
 import { ShadowContainer } from "@/ui/shadow-container";
 import { useAuth } from "@/hooks/use-auth";
 import {
+  appAccentTextClass,
   appEmptyStateClass,
   appKickerClass,
   appMutedPanelClass,
@@ -33,12 +34,13 @@ export const InviteStats: FC = () => {
   const [lastCollection, setLastCollection] = useState('-');
   const [isCollecting, setIsCollecting] = useState(false);
   const [message, setMessage] = useState('');
+  const [messageTone, setMessageTone] = useState<'success' | 'warning'>('warning');
 
   const date = useMemo(() => new Date().toLocaleTimeString(), []);
 
   const [friendsList, setFriendsList] = useState<FriendRow[]>([]);
 
-  const loadFriends = () => {
+  const loadFriends = useCallback(() => {
     getReferrals().then((list: ReferralRow[]) => {
       setFriendsList(list.map((friend) => ({
         id: friend.id,
@@ -49,11 +51,12 @@ export const InviteStats: FC = () => {
     }).catch((error) => {
       console.error('Failed to load referrals:', error);
       setFriendsList([]);
-      setMessage('Failed to load referrals.');
+      setMessage(t('frens.rewards.messages.load_referrals_failed'));
+      setMessageTone('warning');
     });
-  };
+  }, [t]);
 
-  const loadStats = () => {
+  const loadStats = useCallback(() => {
     getReferralsInfo().then((stats) => {
       setUncollectedTotal(Number(stats.uncollectedTotal || 0));
       setLastCollection(stats.lastCollection || '-');
@@ -61,17 +64,18 @@ export const InviteStats: FC = () => {
       console.error('Failed to load referral stats:', error);
       setUncollectedTotal(0);
       setLastCollection('-');
-      setMessage('Failed to load referral stats.');
+      setMessage(t('frens.rewards.messages.load_stats_failed'));
+      setMessageTone('warning');
     });
-  };
+  }, [t]);
 
   useEffect(() => {
     loadFriends();
-  }, []);
+  }, [loadFriends]);
 
   useEffect(() => {
     loadStats();
-  }, []);
+  }, [loadStats]);
 
   const handleCollect = async () => {
     try {
@@ -80,10 +84,12 @@ export const InviteStats: FC = () => {
       await checkAuth();
       loadFriends();
       loadStats();
-      setMessage('Rewards collected successfully.');
+      setMessage(t('frens.rewards.messages.collect_success'));
+      setMessageTone('success');
     } catch (error) {
       console.error('Failed to collect rewards:', error);
-      setMessage('Failed to collect rewards.');
+      setMessage(t('frens.rewards.messages.collect_failed'));
+      setMessageTone('warning');
     } finally {
       setIsCollecting(false);
     }
@@ -93,11 +99,10 @@ export const InviteStats: FC = () => {
     <ShadowContainer>
       <div id="frens-collecting" className={appSectionClass}>
         <div className="flex flex-col gap-1">
-          <span className={appKickerClass}>Referrals</span>
           <span className={appTitleClass}>{ t('frens.navigation.collect') }</span>
         </div>
-        <div className={appMutedPanelClass}>
-          <p className={appSubtitleClass}>Review your referral earnings, see the latest collection state and collect available rewards.</p>
+        <div>
+          <p className={appSubtitleClass}>{t('frens.rewards.subtitle')}</p>
         </div>
         <div className="flex flex-col gap-3">
           <div className={`${appTableHeaderClass} hidden md:grid md:grid-cols-[110px_minmax(0,1fr)_120px]`}>
@@ -107,7 +112,7 @@ export const InviteStats: FC = () => {
           </div>
           {
             (friendsList.length > 0 ? friendsList.map((friend: FriendRow, index: number) => (
-              <div className={`${appTableRowClass} grid gap-3 p-4 md:grid-cols-[110px_minmax(0,1fr)_120px] md:items-center`} key={index}>
+              <div className={`${appTableRowClass} grid gap-3 px-4 py-4 md:grid-cols-[110px_minmax(0,1fr)_120px] md:items-center`} key={index}>
                 <div className="space-y-1"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.id') }</div><div>{friend.id}</div></div>
                 <div className="space-y-1"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.name') }</div><div>{friend.name}</div></div>
                 <div className="space-y-1"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.earnings') }</div><div>{friend.earnings.toFixed(2)}</div></div>
@@ -118,12 +123,12 @@ export const InviteStats: FC = () => {
         <div className={`${appMutedPanelClass} grid gap-2 text-sm text-[var(--color-text)]`}>
           <span className={appKickerClass}>{ t('frens.rewards.date') } {date}</span>
           <span>{ t('frens.rewards.last_collect') } {lastCollection}</span>
-          <span className='text-base font-semibold text-white'>{ t('frens.rewards.total') } ${uncollectedTotal.toFixed(2)}</span>
+          <span className={`${appAccentTextClass} text-white`}>{ t('frens.rewards.total') } ${uncollectedTotal.toFixed(2)}</span>
         </div>
         <button className={appPrimaryButtonClassName()} disabled={isCollecting} type="button" onClick={() => void handleCollect()}>
-          <span>{ isCollecting ? 'Processing...' : t('frens.rewards.collect') }</span>
+          <span>{ isCollecting ? t('common.processing') : t('frens.rewards.collect') }</span>
         </button>
-        {message ? <span className={message.includes('successfully') ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
+        {message ? <span className={messageTone === 'success' ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
       </div>
     </ShadowContainer>
   );

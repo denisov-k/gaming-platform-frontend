@@ -42,21 +42,21 @@ export default function Profile() {
   return (
     <div id='profile' className={appSectionClass}>
       <div className="flex flex-col gap-1">
-        <span className={appKickerClass}>Account</span>
-        <span className={appTitleClass}>Profile</span>
+        <span className={appKickerClass}>{t('profile.kicker')}</span>
+        <span className={appTitleClass}>{t('profile.title')}</span>
       </div>
       <div className={appMutedPanelClass}>
-        <p className={appSubtitleClass}>Review your account details, current balance and change the interface language.</p>
+        <p className={appSubtitleClass}>{t('profile.subtitle')}</p>
       </div>
       <div className='flex w-full flex-col gap-3'>
         <ProfileRow label={t('profile.id')} value={String(user?.id ?? '-')} />
         <ProfileRow label={t('profile.role')} value={String(user?.role ?? '-')} />
-        <ProfileRow label="Email" value={user?.email || '-'} />
-        <ProfileRow label="Balance" value={typeof user?.balance === 'number' ? user.balance.toFixed(2) : '0.00'} />
+        <ProfileRow label={t('profile.email')} value={user?.email || '-'} />
+        <ProfileRow label={t('profile.balance')} value={typeof user?.balance === 'number' ? user.balance.toFixed(2) : '0.00'} />
         <LanguageSwitcher></LanguageSwitcher>
       </div>
       <button className={appOutlineButtonClassName("mt-2")} type="button" onClick={() => void handleSignOut()}>
-        { isSigningOut ? 'Signing out...' : t('profile.sign_out') }
+        { isSigningOut ? t('profile.signing_out') : t('profile.sign_out') }
       </button>
     </div>
   );

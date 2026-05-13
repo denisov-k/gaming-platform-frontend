@@ -18,6 +18,7 @@ import {
   appSectionClass,
   appStatusInfoClass,
   appStatusSuccessClass,
+  appSubtitleClass,
   appTitleClass,
 } from "@/ui/app-styles";
 
@@ -50,11 +51,11 @@ export const InviteFriends: FC<InviteClipboardProps> = () => {
       <div id="invite-friends" className={appSectionClass}>
         <span className={appTitleClass}>{ t('frens.navigation.invite_friends') }</span>
         <div className={appMutedPanelClass}>
-          <p className="text-sm leading-6 text-[#d8eff9]">{ t('frens.invite_friends.description') }</p>
+          <p className={appSubtitleClass}>{ t('frens.invite_friends.description') }</p>
         </div>
         <div onClick={handleCopy}>
           <div className="mb-2">
-            <span className={appFieldLabelClass}>Referral link</span>
+            <span className={appFieldLabelClass}>{t('frens.invite_friends.referral_label')}</span>
           </div>
           <input className={appInputClassName()} readOnly value={referralUrl} />
         </div>
@@ -69,7 +70,7 @@ export const InviteFriends: FC<InviteClipboardProps> = () => {
           </button>
         </div>
         {copied ? <span className={appStatusSuccessClass}>{t('frens.invite_friends.copied')}</span> : null}
-        {!telegramWebApp ? <span className={appStatusInfoClass}>Telegram sharing is available only inside the Mini App.</span> : null}
+        {!telegramWebApp ? <span className={appStatusInfoClass}>{t('frens.invite_friends.telegram_only')}</span> : null}
       </div>
     </ShadowContainer>
   );

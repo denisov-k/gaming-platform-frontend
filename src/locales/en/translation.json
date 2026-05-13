@@ -1,4 +1,9 @@
 {
+  "common": {
+    "yes": "Yes",
+    "no": "No",
+    "processing": "Processing..."
+  },
   "navigation": {
     "play": "Play",
     "wallet": "Wallet",
@@ -6,31 +11,168 @@
     "items": "Items",
     "promo": "Promo"
   },
+  "auth": {
+    "validation": {
+      "email_invalid": "Enter a valid email address",
+      "password_required": "Password is required",
+      "password_min": "Password must be at least 8 characters",
+      "password_uppercase": "Password must include an uppercase letter",
+      "password_lowercase": "Password must include a lowercase letter",
+      "password_number": "Password must include a number"
+    },
+    "shared": {
+      "section_title": "Account",
+      "email_placeholder": "Email",
+      "password_placeholder": "Password"
+    },
+    "sign_in": {
+      "eyebrow": "Welcome back",
+      "title": "Sign in",
+      "subtitle": "Use your email and password or continue with Telegram inside the mini app.",
+      "telegram_info": "Telegram sign-in is available when the mini app is opened inside Telegram.",
+      "errors": {
+        "generic": "Failed to sign in. Please try again.",
+        "telegram_unavailable": "Telegram auth is unavailable in this browser.",
+        "telegram_failed": "Telegram sign-in failed. Please try again."
+      },
+      "actions": {
+        "submit": "Sign in",
+        "submitting": "Signing in...",
+        "telegram_submitting": "Connecting to Telegram...",
+        "telegram_retry": "Sign in with Telegram"
+      },
+      "links": {
+        "registration": "Create account",
+        "need_account": "Need an account?"
+      }
+    },
+    "sign_up": {
+      "eyebrow": "Join the platform",
+      "title": "Create account",
+      "subtitle": "Set up your profile to access games, wallet, and referral tools.",
+      "section_title": "Profile",
+      "password_placeholder": "Create password",
+      "name_placeholder": "Display name",
+      "errors": {
+        "generic": "Failed to create account. Please try again."
+      },
+      "actions": {
+        "submit": "Create account",
+        "submitting": "Creating account..."
+      },
+      "links": {
+        "have_account": "Already have an account?",
+        "login": "Sign in"
+      }
+    }
+  },
   "profile": {
-    "id": "ID:",
-    "language": "Language:",
-    "role": "Role:",
-    "sign_out": "Sign out"
+    "title": "Profile",
+    "subtitle": "Manage your account details and preferred language.",
+    "kicker": "Account",
+    "avatar_kicker": "Player",
+    "avatar_alt": "User avatar",
+    "id": "ID",
+    "language": "Language",
+    "role": "Role",
+    "email": "Email",
+    "balance": "Balance",
+    "sign_out": "Sign out",
+    "signing_out": "Signing out..."
+  },
+  "games": {
+    "errors": {
+      "load_failed": "Failed to load games list."
+    }
   },
   "tasks": {
-    "complete": "Complete",
-    "start": "Start"
+    "complete": "Claim",
+    "start": "Start",
+    "empty": "No promo tasks are available right now."
   },
   "wallet": {
+    "shared": {
+      "kicker": "Wallet",
+      "processing": "Processing..."
+    },
     "deposit": {
-      "deposit": "Deposit"
+      "deposit": "Deposit",
+      "title": "Top up balance",
+      "connect_wallet": "Connect wallet",
+      "methods": {
+        "stars": "Stars",
+        "wallet": "TON wallet",
+        "cryptobot": "Crypto Bot"
+      },
+      "fields": {
+        "balance_amount": "Balance amount",
+        "loading_quote": "Loading quote...",
+        "pay_amount": "You will pay"
+      },
+      "info": {
+        "stars_available": "Telegram Stars payment is available in the Telegram mini app.",
+        "stars_unavailable": "Open the mini app in Telegram to pay with Stars.",
+        "wallet_connected": "Connected wallet: {{address}}",
+        "wallet_disconnected": "Connect a TON wallet to pay directly from your wallet.",
+        "cryptobot": "Open Crypto Bot to complete the payment in your selected asset."
+      },
+      "hints": {
+        "stars": "Stars payments are confirmed through Telegram invoices.",
+        "preview": "The quote updates automatically so you can review the payment amount before sending it."
+      },
+      "messages": {
+        "telegram_only": "This payment method is only available in Telegram.",
+        "payment_received": "Payment received. Your balance will update shortly.",
+        "payment_cancelled": "Payment was cancelled.",
+        "payment_failed": "Payment failed. Please try again.",
+        "invoice_status": "Invoice status: {{status}}",
+        "invoice_opened": "Invoice opened. Complete the payment to continue.",
+        "invoice_failed": "Failed to create invoice.",
+        "cryptobot_opened": "Crypto Bot invoice opened for {{asset}}.",
+        "cryptobot_failed": "Failed to open Crypto Bot invoice.",
+        "wallet_sent": "Transaction request sent to your wallet.",
+        "wallet_failed": "Failed to send the wallet transaction."
+      }
     },
     "withdraw": {
-      "withdraw": "Withdraw"
+      "withdraw": "Withdraw",
+      "title": "Withdraw funds",
+      "subtitle": "Send funds to your external wallet. Withdrawals are reviewed before completion.",
+      "fields": {
+        "address": "Payout address",
+        "amount": "Amount"
+      },
+      "actions": {
+        "submit": "Send withdrawal request"
+      },
+      "messages": {
+        "sent": "Withdrawal request sent for moderation."
+      },
+      "errors": {
+        "invalid_address": "Enter a valid payout address",
+        "min_amount": "Minimum withdrawal amount is 0.01",
+        "exceeds_balance": "Withdrawal amount exceeds your balance.",
+        "generic": "Failed to submit withdrawal request."
+      }
     },
     "transfer": {
       "transfer": "Transfer"
     },
     "history": {
+      "title": "Transaction history",
       "date": "Date",
       "amount": "Amount",
       "reason": "Reason",
-      "status": "Status"
+      "status": "Status",
+      "empty": "No transactions yet.",
+      "errors": {
+        "load_failed": "Failed to load transaction history."
+      },
+      "statuses": {
+        "completed": "Completed",
+        "rejected": "Rejected",
+        "pending": "Pending"
+      }
     },
     "navigation": {
       "deposit": "Deposit",
@@ -51,24 +193,32 @@
       "share": "Share",
       "copy": "Copy",
       "copied": "Copied",
-      "description": "Invite friends and earn 10% of their wins. Simply send the invitation link to someone who hasn't played in our room yet"
+      "referral_label": "Referral link",
+      "telegram_only": "Sharing works best inside Telegram.",
+      "description": "Invite friends and earn 10% of their winnings. Send the invitation link to someone who has not played in your room yet."
     },
     "invite_players": {
-      "description": "Invite players and earn percentage of their wins. Simply send the invitation link to someone who hasn't played in our room yet"
+      "description": "Invite players and earn a share of their winnings. Send the invitation link to someone who has not played in your room yet."
     },
     "invite_agents": {
-      "description": "Invite agents and earn part of their commission"
+      "description": "Invite agents and earn a share of their commission."
     },
     "create_link": {
       "create": "Create link",
-      "onetime": "Onetime",
+      "onetime": "One-time",
       "reusable": "Reusable",
-      "rakeback": "Percentage of winnings",
-      "rakeback_limit": "Max. percentage of winnings",
-      "commission": "Percentage of commission",
-      "commission_limit": "Max. percentage of commission"
+      "rakeback": "Winning percentage",
+      "rakeback_limit": "Max winning percentage",
+      "commission": "Commission percentage",
+      "commission_limit": "Max commission percentage",
+      "descriptions": {
+        "agent": "Generate an invite link for a partner agent.",
+        "player": "Generate an invite link for a player referral."
+      }
     },
     "rewards": {
+      "kicker": "Rewards",
+      "subtitle": "Track referral earnings and collect the amount available to you.",
       "collect": "Collect",
       "date": "Updated:",
       "last_collect": "Last collection:",
@@ -76,19 +226,40 @@
       "id": "ID",
       "name": "Name",
       "earnings": "Earnings",
-      "empty": "No referrals"
+      "empty": "No referrals yet.",
+      "messages": {
+        "load_referrals_failed": "Failed to load referrals.",
+        "load_stats_failed": "Failed to load reward stats.",
+        "collect_success": "Rewards collected successfully.",
+        "collect_failed": "Failed to collect rewards."
+      }
     },
     "links": {
-      "empty": "No links",
+      "kicker": "Links",
+      "title": "Referral links",
+      "subtitle": "Use, share, and manage your active referral links.",
+      "empty": "No links yet.",
       "id": "ID",
       "rakeback": "Rakeback",
       "commission": "Commission",
       "actions": "Actions",
       "created_at": "Created at",
-      "reusable": "Reusable"
+      "reusable": "Reusable",
+      "messages": {
+        "copied": "Link copied to clipboard.",
+        "telegram_only": "Open the mini app in Telegram to share links directly.",
+        "share_opened": "Telegram share dialog opened.",
+        "load_failed": "Failed to load referral links."
+      }
     }
   },
   "items": {
+    "kicker": "Collection",
     "your_collection": "Your collection"
+  },
+  "promo": {
+    "kicker": "Campaigns",
+    "title": "Promo tasks",
+    "subtitle": "Complete social and community tasks to earn extra balance on your account."
   }
 }

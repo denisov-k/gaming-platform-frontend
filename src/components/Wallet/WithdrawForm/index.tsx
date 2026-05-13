@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from "@/hooks/use-auth"
 
 import TransactionsService from '@/services/Transactions'
@@ -23,17 +24,19 @@ import {
   appTitleClass,
 } from "@/ui/app-styles";
 
-const withdrawSchema = z.object({
-  payoutAddress: z.string().trim().min(16, 'Enter a valid TON wallet address.'),
-  withdrawValue: z.number().min(0.01, 'Minimum withdraw amount is 0.01 TON'),
-});
-
 export function WithdrawForm() {
+  const { t } = useTranslation();
   const { user, checkAuth } = useAuth();
   const [withdrawValue, setWithdrawValue] = useState(0.01);
   const [payoutAddress, setPayoutAddress] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState('');
+  const [messageTone, setMessageTone] = useState<'success' | 'warning'>('warning');
+
+  const withdrawSchema = z.object({
+    payoutAddress: z.string().trim().min(16, t('wallet.withdraw.errors.invalid_address')),
+    withdrawValue: z.number().min(0.01, t('wallet.withdraw.errors.min_amount')),
+  });
 
   const onWithdrawClick = async () => {
     try {
@@ -45,17 +48,20 @@ export function WithdrawForm() {
       });
 
       if (user?.balance && validatedInput.withdrawValue > user.balance) {
-        setMessage('Withdraw amount exceeds your available balance.');
+        setMessage(t('wallet.withdraw.errors.exceeds_balance'));
+        setMessageTone('warning');
         return;
       }
 
       await TransactionsService.withdraw(validatedInput.withdrawValue, validatedInput.payoutAddress);
       await checkAuth();
       window.dispatchEvent(new CustomEvent('wallet:history-updated'));
-      setMessage('Withdraw request sent to moderation.');
+      setMessage(t('wallet.withdraw.messages.sent'));
+      setMessageTone('success');
     } catch (error) {
       console.error('Failed to withdraw:', error);
-      setMessage(isApiError(error) ? error.message : 'Failed to create withdraw request.');
+      setMessage(isApiError(error) ? error.message : t('wallet.withdraw.errors.generic'));
+      setMessageTone('warning');
     } finally {
       setIsSubmitting(false);
     }
@@ -66,17 +72,17 @@ export function WithdrawForm() {
       <div id="withdraw-form" className={appSectionClass}>
         <div className="flex flex-col items-center gap-2">
           <ReactSVG src={TonIcon} className="my-1" />
-          <span className={appKickerClass}>Wallet</span>
-          <span className={`${appTitleClass} flex py-1`}>TON withdrawal</span>
+          <span className={appKickerClass}>{t('wallet.shared.kicker')}</span>
+          <span className={`${appTitleClass} flex py-1`}>{t('wallet.withdraw.title')}</span>
         </div>
         <div className={appMutedPanelClass}>
-          <span className={appSubtitleClass}>Submit a payout request with your TON address. The request will go through moderation before processing.</span>
+          <span className={appSubtitleClass}>{t('wallet.withdraw.subtitle')}</span>
         </div>
         <div className={appFormFieldsClass}>
           <input
             className={appInputClassName()}
             type="text"
-            placeholder="TON wallet address"
+            placeholder={t('wallet.withdraw.fields.address')}
             value={payoutAddress}
             onChange={(e) => setPayoutAddress(e.target.value)}
           />
@@ -84,7 +90,7 @@ export function WithdrawForm() {
             className={appInputClassName(appInputWithIconClass)}
             style={{ backgroundImage: `url(${dollarIcon})` }}
             type="number" min="0.01" max={user?.balance} step="0.01"
-            placeholder="Number of coins"
+            placeholder={t('wallet.withdraw.fields.amount')}
             value={withdrawValue}
             onChange={(e) => setWithdrawValue(Number(e.target.value))}
           />
@@ -95,9 +101,9 @@ export function WithdrawForm() {
             type="button"
             onClick={() => void onWithdrawClick()}
           >
-            {isSubmitting ? 'Processing...' : 'Request withdrawal'}
+            {isSubmitting ? t('wallet.shared.processing') : t('wallet.withdraw.actions.submit')}
           </button>
-          {message ? <span className={message.includes('moderation') ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
+          {message ? <span className={messageTone === 'success' ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
         </div>
       </div>
     </ShadowContainer>

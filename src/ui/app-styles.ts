@@ -73,6 +73,7 @@ export const appShellButtonIdleClass = "text-[var(--color-primary)] [&_g]:fill-[
 export const appShellButtonDisabledClass = "cursor-not-allowed border-[rgba(91,111,123,0.28)] bg-[rgba(11,20,28,0.9)] text-[var(--color-disabled)] opacity-60 [&_g]:fill-[var(--color-disabled)] [&_path]:fill-[var(--color-disabled)]";
 export const appMetaCapsClass = "text-xs font-semibold uppercase tracking-[0.08em]";
 export const appDenseTextClass = "text-sm font-semibold";
+export const appAccentTextClass = "text-base font-semibold";
 
 export function appInputClassName(className?: string) {
   return cn(appInputBaseClass, className);

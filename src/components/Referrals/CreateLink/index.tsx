@@ -50,8 +50,8 @@ export const CreateLink: FC<IInviteRakeback> = ({ isAgent = false, onCreated }) 
       <div className={appMutedPanelClass}>
         <p className={appSubtitleClass}>
           {isAgent
-            ? 'Set the commission level for the agent invite link.'
-            : 'Create one-time or reusable links for player referrals.'}
+            ? t('frens.create_link.descriptions.agent')
+            : t('frens.create_link.descriptions.player')}
         </p>
       </div>
       <div className={appFormFieldsClass}>

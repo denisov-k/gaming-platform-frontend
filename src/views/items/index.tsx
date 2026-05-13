@@ -10,7 +10,7 @@ export default function Index() {
     <div id='items-view' className={appPageInsetClass}>
       <div className={appSectionClass}>
       <div className="flex flex-col gap-1">
-        <span className={appKickerClass}>Collection</span>
+        <span className={appKickerClass}>{t('items.kicker')}</span>
         <span className={appTitleClass}>{ t('items.your_collection') }</span>
       </div>
       <Items></Items>

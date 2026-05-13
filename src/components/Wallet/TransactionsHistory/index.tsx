@@ -12,15 +12,15 @@ import {
   appTitleClass,
 } from "@/ui/app-styles";
 
-function formatTransactionStatus(status: TransactionDto['status']) {
+function formatTransactionStatus(status: TransactionDto['status'], t: ReturnType<typeof useTranslation>['t']) {
   switch (status) {
     case 'completed':
-      return 'Completed';
+      return t('wallet.history.statuses.completed');
     case 'rejected':
-      return 'Rejected';
+      return t('wallet.history.statuses.rejected');
     case 'pending':
     default:
-      return 'Pending moderation';
+      return t('wallet.history.statuses.pending');
   }
 }
 
@@ -38,7 +38,7 @@ export function TransactionsHistory() {
       }).catch((error) => {
         console.error('Failed to get history:', error)
         setTransactions([]);
-        setErrorMessage('Failed to load transaction history.');
+        setErrorMessage(t('wallet.history.errors.load_failed'));
       });
     };
 
@@ -53,12 +53,12 @@ export function TransactionsHistory() {
     return () => {
       window.removeEventListener('wallet:history-updated', handleRefresh);
     };
-  }, []);
+  }, [t]);
 
   return (
     <ShadowContainer className="mx-auto">
       <div id="transactions-list" className={appSectionClass}>
-        <span className={appTitleClass}>Transaction history</span>
+        <span className={appTitleClass}>{t('wallet.history.title')}</span>
 
         <div className={appTableHeaderClass}>
           <div>{t('wallet.history.date')}</div>
@@ -72,10 +72,10 @@ export function TransactionsHistory() {
             <div>{(new Date(transaction.createdAt)).toLocaleString()}</div>
             <div>{transaction.type === 'increase' ? '+' : '-'}{transaction.amount}</div>
             <div>{transaction.reason}</div>
-            <div>{formatTransactionStatus(transaction.status)}</div>
+            <div>{formatTransactionStatus(transaction.status, t)}</div>
           </div>
         ))}
-        {!transactions.length && !errorMessage ? <span className={appEmptyStateClass}>No transactions yet.</span> : null}
+        {!transactions.length && !errorMessage ? <span className={appEmptyStateClass}>{t('wallet.history.empty')}</span> : null}
       </div>
     </ShadowContainer>
   );
