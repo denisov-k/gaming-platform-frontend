@@ -55,7 +55,7 @@ export const appMessageTextClass = "text-sm font-medium text-white";
 
 export const appLinkRowClass = "flex items-center justify-between gap-3 text-sm text-[var(--color-muted)]";
 export const appMutedPanelClass = "rounded-[22px] border border-[rgba(125,184,211,0.12)] bg-[linear-gradient(180deg,rgba(16,37,53,0.92),rgba(11,26,38,0.92))] px-4 py-3";
-export const appActionIconButtonClass = "flex h-10 w-10 items-center justify-center rounded-[16px] border border-[rgba(125,184,211,0.14)] bg-[rgba(13,38,54,0.92)] text-[var(--color-primary-strong)] transition hover:bg-[rgba(19,52,73,0.96)] hover:border-[rgba(122,207,234,0.26)]";
+export const appActionIconButtonClass = "flex h-10 w-10 items-center justify-center rounded-[16px] border border-[rgba(125,184,211,0.14)] bg-[rgba(13,38,54,0.92)] text-[var(--color-primary-strong)] transition hover:bg-[rgba(19,52,73,0.96)] hover:border-[rgba(122,207,234,0.26)] [&>svg]:fill-none [&>svg]:stroke-current";
 export const appSegmentedClass = "grid gap-2 rounded-[22px] border border-[rgba(125,184,211,0.12)] bg-[rgba(12,27,39,0.88)] p-1";
 export const appSegmentButtonBaseClass = "min-h-[48px] rounded-[16px] px-3 py-2 text-sm font-semibold transition-colors";
 export const appSegmentButtonIdleClass = "text-[var(--color-muted)] hover:bg-[rgba(91,184,215,0.12)]";
@@ -68,10 +68,10 @@ export const appStatusSuccessClass = "rounded-[22px] border border-[rgba(122,207
 export const appStatusWarningClass = "rounded-[22px] border border-[rgba(255,217,138,0.18)] bg-[rgba(61,42,18,0.92)] px-4 py-3 text-sm leading-6 text-[#ffe0a1]";
 export const appEmptyStateClass = "rounded-[22px] border border-[rgba(125,184,211,0.08)] bg-[rgba(18,38,54,0.86)] px-4 py-6 text-center text-sm text-[var(--color-muted)]";
 export const appShellButtonClass = "flex min-h-[62px] flex-1 flex-col items-center justify-center rounded-[24px] border border-[rgba(125,184,211,0.18)] bg-[linear-gradient(180deg,rgba(19,39,55,0.95),rgba(12,24,35,0.98))] px-2 py-2 text-center shadow-[0_8px_20px_rgba(0,0,0,0.16)] transition-colors";
-export const appShellButtonActiveClass = "border-[rgba(122,207,234,0.4)] bg-[linear-gradient(180deg,var(--color-primary-strong),var(--color-primary))] text-[#0a1c29] shadow-[0_10px_22px_rgba(91,184,215,0.28)] [&_g]:fill-[#0a1c29] [&_path]:fill-[#0a1c29]";
-export const appShellButtonIdleClass = "text-[var(--color-primary)] [&_g]:fill-[var(--color-primary)] [&_path]:fill-[var(--color-primary)]";
-export const appShellButtonDisabledClass = "cursor-not-allowed border-[rgba(91,111,123,0.28)] bg-[rgba(11,20,28,0.9)] text-[var(--color-disabled)] opacity-60 [&_g]:fill-[var(--color-disabled)] [&_path]:fill-[var(--color-disabled)]";
-export const appMetaCapsClass = "text-xs font-semibold uppercase tracking-[0.08em]";
+export const appShellButtonActiveClass = "border-[rgba(122,207,234,0.4)] bg-[linear-gradient(180deg,var(--color-primary-strong),var(--color-primary))] text-[#0a1c29] shadow-[0_10px_22px_rgba(91,184,215,0.28)] [&>svg]:fill-none [&>svg]:stroke-current";
+export const appShellButtonIdleClass = "text-[var(--color-primary)] [&>svg]:fill-none [&>svg]:stroke-current";
+export const appShellButtonDisabledClass = "cursor-not-allowed border-[rgba(91,111,123,0.28)] bg-[rgba(11,20,28,0.9)] text-[var(--color-disabled)] opacity-60 [&>svg]:fill-none [&>svg]:stroke-current";
+export const appMetaCapsClass = "text-xs font-semibold uppercase";
 export const appDenseTextClass = "text-sm font-semibold";
 export const appAccentTextClass = "text-base font-semibold";
 

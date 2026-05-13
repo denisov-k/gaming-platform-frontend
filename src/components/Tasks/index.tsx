@@ -1,29 +1,25 @@
 import { useState, useEffect } from 'react';
-import {ReactSVG} from "react-svg";
+import { Check, Instagram, Send, Twitter, Youtube } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import Service from '@/services/Tasks.ts';
 import { useTranslation } from 'react-i18next';
-
-import xIcon from '@/assets/images/tasks/x.svg';
-import telegramIcon from '@/assets/images/tasks/telegram.svg';
-import instagramIcon from '@/assets/images/tasks/instagram.svg';
-import youtubeIcon from '@/assets/images/tasks/youtube.svg';
-
-import doneIcon from '@/assets/images/tasks/done.svg';
 import type { TaskDto } from '@/services/Tasks.ts';
 import { getTelegramWebApp } from '@/utils/telegram';
-import { appAccentTextClass, appDenseTextClass, appEmptyStateClass } from '@/ui/app-styles';
+import {
+  appAccentTextClass,
+  appDenseTextClass,
+  appEmptyStateClass,
+  appOutlineButtonClassName,
+  appPrimaryButtonClassName,
+} from '@/ui/app-styles';
 // import coinIcon from '@/assets/images/tasks/coin.svg';
 // import coinIcon from '@/assets/images/wallet/dollar.svg';
 
-interface IconListType {
-  [key: string]: string; // Allows any string as a key, with values of type 'any'
-}
-
-const icons: IconListType = {
-  x: xIcon,
-  telegram: telegramIcon,
-  instagram: instagramIcon,
-  youtube: youtubeIcon,
+const icons: Record<string, React.ComponentType<{ className?: string }>> = {
+  x: Twitter,
+  telegram: Send,
+  instagram: Instagram,
+  youtube: Youtube,
 };
 
 interface MyComponentProps {
@@ -69,9 +65,17 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
   return (
     <div id="tasks-list" className="flex flex-col gap-3">
       {!tasksList.length ? <div className={appEmptyStateClass}>{t('tasks.empty')}</div> : null}
-      {tasksList.map((task, index) => (
-        <div className="flex items-center gap-3 rounded-3xl bg-[#082032] px-4 py-4 text-white" key={task.id}>
-          <ReactSVG src={icons[task.type]} className="h-12 w-12 shrink-0" />
+      {tasksList.map((task, index) => {
+        const TaskIcon = icons[task.type] || Send;
+
+        return (
+        <div
+          className="flex items-center gap-3 rounded-3xl border border-[rgba(125,184,211,0.16)] bg-[linear-gradient(180deg,rgba(17,40,57,0.96),rgba(10,25,37,0.98))] px-4 py-4 text-white shadow-[0_14px_30px_rgba(0,0,0,0.18)]"
+          key={task.id}
+        >
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#0d3553] text-[#9cc8de]">
+            <TaskIcon className="h-5 w-5" />
+          </div>
 
           <div className="min-w-0 flex-1">
             <div className={`truncate ${appAccentTextClass}`}>{task.name}</div>
@@ -82,22 +86,28 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
           </div>
           {task.completed ? (
             <div className="flex h-11 min-w-[80px] px-3 items-center justify-center rounded-2xl bg-[#0d3553]">
-              <ReactSVG
-                src={doneIcon}
-                className="h-5 w-5"
-              />
+              <Check className="h-5 w-5 text-[#9cc8de]" />
             </div>
           ) : !tasksInProgress.includes(index) ? (
-            <button className={`min-w-[80px] rounded-2xl bg-[#3b92bb] px-3 py-3 text-white transition hover:bg-[#4ea5cd] ${appDenseTextClass}`} type="button" onClick={() => startTask(index)}>
+            <button
+              className={cn(appPrimaryButtonClassName("min-w-[96px] px-3"), appDenseTextClass)}
+              type="button"
+              onClick={() => startTask(index)}
+            >
               {t('tasks.start')}
             </button>
           ) : (
-            <button className={`min-w-[80px] rounded-2xl bg-[#ffd166] px-3 py-3 text-[#082032] transition hover:bg-[#ffe08d] ${appDenseTextClass}`} type="button" onClick={() => claimTask(index)}>
+            <button
+              className={cn(appOutlineButtonClassName("min-w-[96px] px-3"), appDenseTextClass)}
+              type="button"
+              onClick={() => claimTask(index)}
+            >
               {t('tasks.complete')}
             </button>
           )}
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 };

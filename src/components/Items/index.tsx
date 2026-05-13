@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
-import { ReactSVG } from 'react-svg';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 import ItemsService, { ItemDto } from '@/services/Items';
-
-import arrowLeftIcon from '@/assets/images/items/arrow-left.svg';
-import arrowRightIcon from '@/assets/images/items/arrow-right.svg';
 
 export function Items() {
   const [items, setItems] = useState<ItemDto[]>([]);
@@ -34,8 +31,8 @@ export function Items() {
         ))}
       </div>
       <div className="flex items-center justify-center gap-4 px-4">
-        <ReactSVG src={arrowLeftIcon} className="h-10 w-10 rounded-full bg-[#082032] p-2" title="Previous page" />
-        <ReactSVG src={arrowRightIcon} className="h-10 w-10 rounded-full bg-[#082032] p-2" title="Next page" />
+        <ChevronLeft className="h-10 w-10 rounded-full bg-[#082032] p-2 text-[#9cc8de]" aria-label="Previous page" />
+        <ChevronRight className="h-10 w-10 rounded-full bg-[#082032] p-2 text-[#9cc8de]" aria-label="Next page" />
       </div>
     </div>
   );

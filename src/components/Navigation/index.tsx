@@ -1,11 +1,7 @@
 import {useNavigate, useLocation} from "react-router-dom";
-import { ReactSVG } from 'react-svg';
+import type { ComponentType } from 'react';
+import { Megaphone, Users, Wallet } from 'lucide-react';
 import { cn } from "@/lib/utils";
-
-import walletIcon from '@/assets/images/navigation/wallet.svg';
-import frensIcon from '@/assets/images/navigation/frens.svg';
-import promoIcon from '@/assets/images/navigation/promo.svg';
-// import itemsIcon from '@/assets/images/wallet/items.svg';
 import {useTranslation} from "react-i18next";
 import {
   appMetaCapsClass,
@@ -24,12 +20,12 @@ const Navigation = () => {
   const location = useLocation();
   const { pathname } = location;
 
-  const routes: Array<{ path: string; title: string; icon: string | null; disabled?: boolean }> = [
+  const routes: Array<{ path: string; title: string; icon: ComponentType<{ className?: string }> | null; disabled?: boolean }> = [
     { path: '/', title: t('navigation.play'), icon: null },
-    { path: '/wallet', title: t('navigation.wallet'), icon: walletIcon },
-    { path: '/frens', title: t('navigation.frens'), icon: frensIcon },
+    { path: '/wallet', title: t('navigation.wallet'), icon: Wallet },
+    { path: '/frens', title: t('navigation.frens'), icon: Users },
     /*{ path: '/items', title: t('navigation.items'), icon: itemsIcon },*/
-    { path: '/promo', title: t('navigation.promo'), icon: promoIcon },
+    { path: '/promo', title: t('navigation.promo'), icon: Megaphone },
   ]
 
   const onClick = (path: string) => {
@@ -39,7 +35,10 @@ const Navigation = () => {
 
   return (
     <div id="navigation" className={`flex w-full justify-around gap-2 text-[var(--color-primary)] ${appMetaCapsClass}`}>
-      {routes.map(route => (
+      {routes.map(route => {
+        const Icon = route.icon;
+
+        return (
         <button key={route.path}
              type="button"
              disabled={route.disabled}
@@ -49,12 +48,11 @@ const Navigation = () => {
                pathname === route.path ? appShellButtonActiveClass : appShellButtonIdleClass,
                route.disabled && appShellButtonDisabledClass
              )}>
-          { route.icon &&
-            <ReactSVG src={route.icon} className="[&_div]:flex [&_div]:h-[18px] [&_div]:items-center" />
-          }
+          {Icon ? <Icon className="h-[18px] w-[18px] shrink-0" /> : null}
           <span>{route.title}</span>
         </button>
-      ))}
+        );
+      })}
     </div>
   );
 }

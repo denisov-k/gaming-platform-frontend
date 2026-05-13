@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ReactSVG } from "react-svg";
 import { beginCell } from '@ton/core';
 import { useTonAddress, useTonConnectUI, useTonWallet } from '@tonconnect/ui-react';
+import { Coins } from 'lucide-react';
 
 import TransactionsService, { type DepositQuoteResponse } from '@/services/Transactions';
-import TonIcon from "@/assets/images/wallet/ton.svg";
 import { useTranslation } from "react-i18next";
 import { ShadowContainer } from "@/ui/shadow-container";
 import { useAuth } from "@/hooks/use-auth";
@@ -14,12 +13,10 @@ import {
   appAltSegmentButtonClassName,
   appFieldGroupClass,
   appFieldLabelClass,
-  appHintTextClass,
   appInfoTextClass,
   appInputClassName,
   appInputReadonlyClass,
   appKickerClass,
-  appMutedPanelClass,
   appPrimaryButtonClassName,
   appSegmentButtonClassName,
   appSegmentedClass,
@@ -249,7 +246,7 @@ export function DepositForm() {
     <ShadowContainer className="mx-auto">
       <div id="deposit-form" className={appSectionClass}>
         <div className="flex items-center gap-3">
-          <ReactSVG src={TonIcon} className="h-8 w-8 shrink-0" />
+          <Coins className="h-8 w-8 shrink-0 text-[var(--color-primary-strong)]" />
           <div className="flex flex-col gap-1">
             <span className={appKickerClass}>{t('wallet.shared.kicker')}</span>
             <span className={appTitleClass}>{t('wallet.deposit.title')}</span>

@@ -1,13 +1,10 @@
 import { FC, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ReactSVG } from 'react-svg';
+import { Copy, Send } from 'lucide-react';
 
 import Config from "@/services/Config.ts";
 import { getLinks, LinkType, ReferralLinkRow } from "@/services/Refs.ts";
 import { getTelegramWebApp } from "@/utils/telegram";
-
-import copyIcon from '@/assets/images/referrals/copy.svg';
-import shareIcon from '@/assets/images/referrals/share.svg';
 import {
   appActionIconButtonClass,
   appEmptyStateClass,
@@ -99,10 +96,10 @@ export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
             { !isSuperAgent ? <div className="space-y-1"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.reusable') }</div><div>{link.reusable ? t('common.yes') : t('common.no')}</div></div> : null }
             <div className="flex items-center justify-end gap-2">
               <button className={appActionIconButtonClass} type="button" onClick={() => handleShare(urlsList[index])}>
-                <ReactSVG className="h-5 w-5" src={shareIcon}></ReactSVG>
+                <Send className="h-5 w-5 text-white" />
               </button>
               <button className={appActionIconButtonClass} type="button" onClick={() => handleCopy(urlsList[index])}>
-                <ReactSVG className="h-5 w-5" src={copyIcon}></ReactSVG>
+                <Copy className="h-5 w-5 text-white" />
               </button>
             </div>
           </div>

@@ -1,12 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from "@/hooks/use-auth"
+import { BadgeDollarSign, Coins } from 'lucide-react';
 
 import TransactionsService from '@/services/Transactions'
 import {ShadowContainer} from "@/ui/shadow-container";
-import {ReactSVG} from "react-svg";
-import TonIcon from "@/assets/images/wallet/ton.svg";
-import dollarIcon from "@/assets/images/wallet/dollar.svg";
 import { isApiError } from '@/services/ApiError';
 import { z } from 'zod';
 import {
@@ -71,7 +69,7 @@ export function WithdrawForm() {
     <ShadowContainer className="mx-auto">
       <div id="withdraw-form" className={appSectionClass}>
         <div className="flex flex-col items-center gap-2">
-          <ReactSVG src={TonIcon} className="my-1" />
+          <Coins className="my-1 h-8 w-8 text-[var(--color-primary-strong)]" />
           <span className={appKickerClass}>{t('wallet.shared.kicker')}</span>
           <span className={`${appTitleClass} flex py-1`}>{t('wallet.withdraw.title')}</span>
         </div>
@@ -86,14 +84,16 @@ export function WithdrawForm() {
             value={payoutAddress}
             onChange={(e) => setPayoutAddress(e.target.value)}
           />
-          <input
-            className={appInputClassName(appInputWithIconClass)}
-            style={{ backgroundImage: `url(${dollarIcon})` }}
-            type="number" min="0.01" max={user?.balance} step="0.01"
-            placeholder={t('wallet.withdraw.fields.amount')}
-            value={withdrawValue}
-            onChange={(e) => setWithdrawValue(Number(e.target.value))}
-          />
+          <div className="relative">
+            <BadgeDollarSign className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-[var(--color-muted)]" />
+            <input
+              className={appInputClassName(appInputWithIconClass)}
+              type="number" min="0.01" max={user?.balance} step="0.01"
+              placeholder={t('wallet.withdraw.fields.amount')}
+              value={withdrawValue}
+              onChange={(e) => setWithdrawValue(Number(e.target.value))}
+            />
+          </div>
         </div>
         <div className={appFormActionsClass}>
           <button

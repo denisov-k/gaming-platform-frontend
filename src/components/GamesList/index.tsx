@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {useNavigate} from "react-router-dom";
+import { Play } from 'lucide-react';
 
 import Service from '@/services/Games.ts';
 import { isApiError } from '@/services/ApiError';
@@ -10,8 +11,6 @@ import crashIcon from '@/assets/images/games/crash.jpg';
 import capsIcon from '@/assets/images/games/caps.png';
 import ticTacToeIcon from '@/assets/images/games/tic-tac-toe.webp';
 import auctionIcon from '@/assets/images/games/auction.webp';
-import playIcon from "@/assets/images/games/play.svg";
-import {ReactSVG} from "react-svg";
 import type { GameDto } from "@/services/Games.ts";
 
 const gameIconsById: Record<number, string> = {
@@ -61,10 +60,7 @@ const GamesList = () => {
             <span className="mt-1 block text-sm text-[#9cc8de]">{game.description}</span>
           </div>
           <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#3b92bb]">
-            <ReactSVG
-              src={playIcon}
-              className="h-4 w-4"
-            />
+            <Play className="h-4 w-4 text-[#0a1c29]" strokeWidth={2.4} />
           </div>
         </button>
       ))}

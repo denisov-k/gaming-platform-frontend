@@ -1,12 +1,11 @@
 import { FC, ReactNode, useState } from 'react';
-import {ReactSVG} from "react-svg";
 import { cn } from '@/lib/utils';
 import { appMetaCapsClass, appShellButtonActiveClass, appShellButtonClass, appShellButtonIdleClass } from "@/ui/app-styles";
 
 export interface TabItem {
   title: string;
   content: ReactNode;
-  icon?: string;
+  icon?: ReactNode;
   isAvailable?: boolean;
 }
 
@@ -41,12 +40,10 @@ const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
                className={cn(
                  appShellButtonClass,
                  appShellButtonIdleClass,
-                 '[&_div]:grid [&_div]:h-4 [&_div]:w-4 [&_div]:place-items-center [&>*]:m-px',
+                 '[&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0',
                  activeIndex === index && appShellButtonActiveClass
                )}>
-            {tab.icon &&
-              <ReactSVG src={tab.icon}/>
-            }
+            {tab.icon ?? null}
             <span>{tab.title}</span>
           </button>
         ))}

@@ -1,10 +1,7 @@
 import { FC, useMemo, useState } from 'react';
-import { ReactSVG } from 'react-svg';
+import { Copy, Send } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/hooks/use-auth';
-
-import copyIcon from '@/assets/images/referrals/copy.svg';
-import telegramIcon from '@/assets/images/referrals/share.svg';
 
 import Config from "@/services/Config.ts";
 import { getTelegramWebApp } from "@/utils/telegram";
@@ -60,12 +57,12 @@ export const InviteFriends: FC<InviteClipboardProps> = () => {
           <input className={appInputClassName()} readOnly value={referralUrl} />
         </div>
         <div className="grid gap-3 md:grid-cols-2">
-          <button onClick={handleShare} className={`${appPrimaryButtonClassName('bg-[#24a1de] hover:bg-[#36ade6]')} flex items-center justify-center gap-2`} type="button">
-            <ReactSVG src={telegramIcon} className="h-5 w-5" />
+          <button onClick={handleShare} className={`${appPrimaryButtonClassName('bg-[#24a1de] text-[#0a1c29] hover:bg-[#36ade6]')} flex items-center justify-center gap-2`} type="button">
+            <Send className="h-5 w-5 text-current" />
             <span>{ t('frens.invite_friends.share') }</span>
           </button>
           <button onClick={handleCopy} className={`${appPrimaryButtonClassName()} flex items-center justify-center gap-2`} type="button">
-            <ReactSVG src={copyIcon} className="h-5 w-5" />
+            <Copy className="h-5 w-5 text-current" />
             <span>{ copied ? t('frens.invite_friends.copied') : t('frens.invite_friends.copy') }</span>
           </button>
         </div>

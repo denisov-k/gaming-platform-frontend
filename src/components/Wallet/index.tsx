@@ -1,9 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
-
-import depositIcon from '@/assets/images/wallet/deposit.svg';
-import withdrawIcon from '@/assets/images/wallet/withdraw.svg';
-import historyIcon from '@/assets/images/wallet/history.svg';
+import { ArrowDownToLine, ArrowUpFromLine, History } from 'lucide-react';
 
 import {Tabs} from "@/ui/tabs";
 import { AppLoader } from '@/components/AppLoader';
@@ -31,19 +28,19 @@ const Wallet = () => {
     {
       title: t('wallet.navigation.deposit'),
       content: lazyContent(<DepositForm />),
-      icon: depositIcon,
+      icon: <ArrowDownToLine />,
       isAvailable: true,
     },
     {
       title: t('wallet.navigation.withdraw'),
       content: lazyContent(<WithdrawForm />),
-      icon: withdrawIcon,
+      icon: <ArrowUpFromLine />,
       isAvailable: true,
     },
     {
       title: t('wallet.navigation.history'),
       content: lazyContent(<TransactionsHistory />),
-      icon: historyIcon,
+      icon: <History />,
       isAvailable: true,
     },
   ]
