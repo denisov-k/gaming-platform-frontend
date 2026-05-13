@@ -56,26 +56,34 @@ export function TransactionsHistory() {
   }, [t]);
 
   return (
-    <ShadowContainer className="mx-auto">
-      <div id="transactions-list" className={appSectionClass}>
+    <ShadowContainer
+      className="mx-auto flex h-full min-h-0 flex-1"
+      innerClassName="min-h-0 overflow-hidden"
+    >
+      <div id="transactions-list" className={`${appSectionClass} min-h-0 flex-1`}>
         <span className={appTitleClass}>{t('wallet.history.title')}</span>
 
-        <div className={appTableHeaderClass}>
-          <div>{t('wallet.history.date')}</div>
-          <div>{t('wallet.history.amount')}</div>
-          <div>{t('wallet.history.reason')}</div>
-          <div>{t('wallet.history.status')}</div>
-        </div>
-        {errorMessage ? <span className={appStatusWarningClass}>{errorMessage}</span> : null}
-        {transactions.map((transaction) => (
-          <div key={transaction.id} className={`${appTableRowClass} ${transaction.status === 'completed' ? 'text-[var(--color-primary)]' : ''}`}>
-            <div>{(new Date(transaction.createdAt)).toLocaleString()}</div>
-            <div>{transaction.type === 'increase' ? '+' : '-'}{transaction.amount}</div>
-            <div>{transaction.reason}</div>
-            <div>{formatTransactionStatus(transaction.status, t)}</div>
+        <div className="flex min-h-0 flex-1 flex-col gap-0 overflow-hidden">
+          <div className={appTableHeaderClass}>
+            <div>{t('wallet.history.date')}</div>
+            <div>{t('wallet.history.amount')}</div>
+            <div>{t('wallet.history.reason')}</div>
+            <div>{t('wallet.history.status')}</div>
           </div>
-        ))}
-        {!transactions.length && !errorMessage ? <span className={appEmptyStateClass}>{t('wallet.history.empty')}</span> : null}
+
+          <div className="min-h-0 flex-1 overflow-y-auto">
+            {errorMessage ? <span className={appStatusWarningClass}>{errorMessage}</span> : null}
+            {transactions.map((transaction) => (
+              <div key={transaction.id} className={`${appTableRowClass} ${transaction.status === 'completed' ? 'text-[var(--color-primary)]' : ''}`}>
+                <div>{(new Date(transaction.createdAt)).toLocaleString()}</div>
+                <div>{transaction.type === 'increase' ? '+' : '-'}{transaction.amount}</div>
+                <div>{transaction.reason}</div>
+                <div>{formatTransactionStatus(transaction.status, t)}</div>
+              </div>
+            ))}
+            {!transactions.length && !errorMessage ? <span className={appEmptyStateClass}>{t('wallet.history.empty')}</span> : null}
+          </div>
+        </div>
       </div>
     </ShadowContainer>
   );

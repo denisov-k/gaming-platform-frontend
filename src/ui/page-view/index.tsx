@@ -25,7 +25,7 @@ export function PageView({
 }: PageViewProps) {
   return (
     <div
-      className={cn(appPageInsetClass, fullHeight && 'flex flex-1 flex-col', className)}
+      className={cn(appPageInsetClass, fullHeight && 'flex min-h-0 flex-1 flex-col', className)}
       {...props}
     >
       {children}

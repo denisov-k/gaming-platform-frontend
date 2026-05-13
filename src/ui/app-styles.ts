@@ -14,7 +14,7 @@ export const appFormCardClass = "flex w-full flex-col gap-4 rounded-[var(--radiu
 
 export const appTitleClass = "text-lg font-semibold text-white";
 export const appSubtitleClass = "text-sm leading-6 text-[var(--color-text)]";
-export const appKickerClass = "text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-muted)]";
+export const appKickerClass = "text-xs font-semibold uppercase text-[var(--color-muted)]";
 
 export const appFieldGroupClass = "flex flex-col gap-2";
 export const appFormFieldsClass = "flex flex-col gap-4";
@@ -37,8 +37,8 @@ export const appAuthStatusInfoClass = "rounded-[20px] border border-[rgba(126,14
 export const appAuthLinkClass = "text-[#556d93] transition hover:text-[#172132]";
 export const appAuthTitleClass = "text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] text-[#172132]";
 export const appAuthSubtitleClass = "mx-auto max-w-[320px] text-sm leading-6 text-[#55647d]";
-export const appAuthEyebrowClass = "text-xs font-semibold uppercase tracking-[0.12em] text-[#6e7f9d]";
-export const appAuthSectionTitleClass = "text-xs font-semibold uppercase tracking-[0.12em] text-[#6e7f9d]";
+export const appAuthEyebrowClass = "text-xs font-semibold uppercase text-[#6e7f9d]";
+export const appAuthSectionTitleClass = "text-xs font-semibold uppercase text-[#6e7f9d]";
 export const appAuthBodyTextClass = "text-[#172132]";
 
 export const appOutlineButtonClass = "h-12 rounded-[var(--radius-control)] border border-[rgba(0,0,0,0.85)] bg-[rgba(29,32,36,0.96)] px-4 text-sm font-semibold text-[var(--color-text)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] disabled:cursor-not-allowed disabled:opacity-70";

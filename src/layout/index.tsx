@@ -16,7 +16,7 @@ export default function Layout({ children, header, footer }: LayoutProps): React
   return (
     <div
       className={cn(
-        'relative flex flex-1 flex-col overflow-hidden',
+        'relative flex min-h-0 flex-1 flex-col overflow-hidden',
         isTelegramFullscreen() && 'max-md:[&>#header]:mt-[90px] max-md:[&>#footer]:mb-[30px]'
       )}
     >
