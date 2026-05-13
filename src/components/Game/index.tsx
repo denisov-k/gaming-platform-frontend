@@ -77,7 +77,7 @@ const Game: FC<GameProps> = ({ id }) => {
   }, [telegramWebApp])
 
   return (
-    <iframe className="h-full min-h-[calc(100vh-180px)] w-full border-0 bg-[#082032]" id="game" src={link} ref={ref}></iframe>
+    <iframe className="h-full min-h-[calc(100vh-180px)] w-full border-0" id="game" src={link} ref={ref}></iframe>
   );
 }
 

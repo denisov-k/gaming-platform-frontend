@@ -1,10 +1,10 @@
-import { lazy, Suspense } from 'react';
-import { Tabs, TabItem } from '@//ui/tabs/';
+import { lazy } from 'react';
 
 import { UserRole } from '@/types';
 import {useTranslation} from "react-i18next";
 import {useAuth} from "@/hooks/use-auth.tsx";
 import { AppLoader } from '@/components/AppLoader';
+import { FeatureTabs, FeatureTabItem } from '@/ui/feature-tabs';
 // import InviteRake from '@/components/InviteRake';
 
 const InviteFriends = lazy(() => import('../InviteFriends').then((module) => ({ default: module.InviteFriends })));
@@ -16,47 +16,39 @@ function ReferralsSectionFallback() {
   return <AppLoader />;
 }
 
-function lazyContent(node: React.ReactNode) {
-  return (
-    <Suspense fallback={<ReferralsSectionFallback />}>
-      {node}
-    </Suspense>
-  );
-}
-
 export default function RefTabs() {
   const { t } = useTranslation();
   const { user } = useAuth();
 
 
-  const tabs: TabItem[] = [
+  const tabs: FeatureTabItem[] = [
     {
       title: t('frens.navigation.invite_friends'),
-      content: lazyContent(<InviteFriends />),
+      content: <InviteFriends />,
       icon: '',
       isAvailable: user?.role === UserRole.User
     },
     {
       title: t('frens.navigation.invite_players'),
-      content: lazyContent(<InvitePlayers />),
+      content: <InvitePlayers />,
       isAvailable: user?.role === UserRole.Agent ||
         user?.role === UserRole.SuperAgent || user?.role === UserRole.Admin
     },
     {
       title: t('frens.navigation.invite_agents'),
-      content: lazyContent(<InviteAgents />),
+      content: <InviteAgents />,
       isAvailable: user?.role === UserRole.SuperAgent || user?.role === UserRole.Admin
     },
     {
       title: t('frens.navigation.collect'),
-      content: lazyContent(<InviteStats />),
+      content: <InviteStats />,
       isAvailable: true,
     }
   ];
 
   return (
     <div className="flex h-full min-h-0 w-full flex-1 flex-col">
-      <Tabs items={tabs} defaultIndex={0} />
+      <FeatureTabs items={tabs} fallback={<ReferralsSectionFallback />} defaultIndex={0} />
     </div>
   );
 }

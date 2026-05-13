@@ -1,12 +1,10 @@
 import Profile from '@/components/Profile';
-import { appPageInsetClass } from '@/ui/app-styles';
-
+import { PageView } from '@/ui/page-view';
 
 export default function Index() {
-
   return (
-    <div id='profile-view' className={appPageInsetClass}>
-      <Profile></Profile>
-    </div>
+    <PageView id="profile-view">
+      <Profile />
+    </PageView>
   );
 }

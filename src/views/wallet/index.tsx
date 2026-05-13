@@ -1,12 +1,10 @@
 import Wallet from '@/components/Wallet/index.tsx';
-import { appPageInsetClass } from '@/ui/app-styles';
-
+import { PageView } from '@/ui/page-view';
 
 export default function Index() {
-
   return (
-    <div id='wallet-view' className={`${appPageInsetClass} flex flex-1 flex-col`}>
-      <Wallet></Wallet>
-    </div>
+    <PageView id="wallet-view" fullHeight>
+      <Wallet />
+    </PageView>
   );
 }
