@@ -97,25 +97,22 @@ export const InviteStats: FC = () => {
   return (
     <ShadowContainer>
       <div id="frens-collecting" className={appSectionClass}>
-        <div className="flex flex-col gap-1">
-          <span className={appKickerClass}>{t('frens.rewards.kicker')}</span>
-          <span className={appTitleClass}>{ t('frens.navigation.collect') }</span>
-        </div>
+        <span className={appTitleClass}>{ t('frens.navigation.collect') }</span>
         <div className="border-b border-[rgba(43,48,55,0.95)] pb-2">
           <p className={appSubtitleClass}>{t('frens.rewards.subtitle')}</p>
         </div>
         <div className="flex flex-col gap-3">
-          <div className={`${appTableHeaderClass} hidden md:grid md:grid-cols-[110px_minmax(0,1fr)_120px]`}>
+          <div className={cn(appTableHeaderClass, "grid-cols-[56px_minmax(0,1fr)_96px] [&>div:last-child]:text-right")}>
             <div>{ t('frens.rewards.id') }</div>
             <div>{ t('frens.rewards.name') }</div>
             <div>{ t('frens.rewards.earnings') }</div>
           </div>
           {
             (friendsList.length > 0 ? friendsList.map((friend: FriendRow) => (
-              <div className={`${appTableRowClass} grid gap-2 px-1.5 py-2 md:grid-cols-[110px_minmax(0,1fr)_120px] md:items-center`} key={friend.id}>
-                <div className="space-y-0.5"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.id') }</div><div>{friend.id}</div></div>
-                <div className="space-y-0.5"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.name') }</div><div>{friend.name}</div></div>
-                <div className="space-y-0.5"><div className={cn(appKickerClass, "md:hidden")}>{ t('frens.rewards.earnings') }</div><div>{friend.earnings.toFixed(2)}</div></div>
+              <div className={cn(appTableRowClass, "grid-cols-[56px_minmax(0,1fr)_96px] items-center py-2")} key={friend.id}>
+                <div>{friend.id}</div>
+                <div>{friend.name}</div>
+                <div className="text-right">{friend.earnings.toFixed(2)}</div>
               </div>
             )) : <span className={appEmptyStateClass}>{ t('frens.rewards.empty') }</span>)
           }
