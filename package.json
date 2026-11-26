@@ -10,12 +10,14 @@
     "start": "vite preview --host 0.0.0.0 --port 3000"
   },
   "dependencies": {
+    "@fontsource-variable/onest": "^5.3.1",
     "@radix-ui/react-slot": "^1.1.0",
     "@shadcn/ui": "^0.0.4",
     "@ton/core": "^0.63.1",
-    "@tonconnect/ui-react": "^2.4.4",
+    "@tonconnect/ui-react": "^5.0.3",
     "@twa-dev/sdk": "^8.0.2",
     "axios": "1.15.2",
+    "buffer": "6.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "i18next": "^25.5.2",

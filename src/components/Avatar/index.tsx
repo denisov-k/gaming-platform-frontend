@@ -25,7 +25,7 @@ export default function Avatar() {
         </div>
       </div>
       <div className="flex items-center">
-        <div className="rounded-[8px] border border-[rgba(0,0,0,0.82)] bg-[rgba(24,26,30,0.98)] px-3 py-1 text-sm font-semibold text-[var(--color-text)]">
+        <div className="rounded-[8px] bg-[rgba(24,26,30,0.98)] px-3 py-1 text-sm font-semibold text-[var(--color-text)]">
           {user?.balance?.toFixed(2)} <span>$</span>
         </div>
       </div>

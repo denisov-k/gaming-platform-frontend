@@ -2,9 +2,9 @@
 
 import Game from "@/components/Game";
 
-export default function Index() {
+export default function Index({ active = true }: { active?: boolean }) {
   return (
-    <Game id={1}></Game>
+    <Game id={1} active={active}></Game>
     /*<div id='home-view'>
       <div className="greetings">
         <div className="logo">

@@ -21,7 +21,7 @@
   --radius-control: 8px;
 
   height: 100%;
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'Onest Variable', system-ui, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
@@ -66,21 +66,23 @@ button:focus-visible {
   box-shadow: none;
 }
 
-@font-face {
-  font-family: 'Montserrat';
-  src: url('@/assets/fonts/Montserrat-VariableFont_wght.ttf');
-}
+/* Onest: made with Cyrillic as a main alphabet, compact. Served from our
+   own files (@fontsource-variable/onest, woff2): a browser loads only the
+   alphabets a page uses. */
 
 #root {
   max-width: 450px;
   width: 100vw;
   height: 100%;
+  box-sizing: border-box;
   display: flex;
   flex: 1;
   flex-direction: column;
   justify-content: space-between;
   font-size: 14px;
-  font-family: Montserrat, serif;
+  font-family: 'Onest Variable', system-ui, sans-serif;
+  /* Digits of one width: a growing multiplier or a balance does not jitter. */
+  font-variant-numeric: tabular-nums;
   background: var(--color-background);
   color: var(--color-text);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
@@ -103,4 +105,31 @@ button:focus-visible {
     -webkit-appearance: none;
     margin: 0;
   }
+}
+
+/* Telegram mini app safe area: the status bar and Telegram's own buttons at
+   the top, the home indicator at the bottom. Computed by utils/safeArea.ts
+   from Telegram's values; outside Telegram both are 0. */
+.app-safe-area {
+  padding-top: var(--app-safe-top, 0px);
+  padding-bottom: var(--app-safe-bottom, 0px);
+}
+
+.app-safe-bottom {
+  padding-bottom: var(--app-safe-bottom, 0px);
+}
+
+/* While the on-screen keyboard is open (utils/keyboard.ts), the bottom menu
+   gives its space to the field being edited. */
+.keyboard-open #footer,
+.frame-keyboard-open #footer {
+  display: none;
+}
+
+/* Buttons and fields take the page's digits (one width) too. */
+button,
+input,
+select,
+textarea {
+  font-variant-numeric: inherit;
 }

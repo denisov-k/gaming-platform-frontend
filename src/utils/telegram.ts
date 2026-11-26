@@ -1,6 +1,8 @@
 export interface TelegramWebApp {
   initData?: string;
   isFullscreen?: boolean;
+  onEvent?: (eventType: string, callback: () => void) => void;
+  offEvent?: (eventType: string, callback: () => void) => void;
   openTelegramLink: (url: string) => void;
   openLink: (url: string) => void;
   openInvoice?: (url: string, callback?: (status: 'paid' | 'cancelled' | 'failed' | 'pending' | string) => void) => void;

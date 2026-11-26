@@ -25,7 +25,7 @@ export function Items() {
     <div className="flex flex-col gap-4 text-white">
       <div className="grid grid-cols-3 gap-2.5">
         {[...Array(9)].map((_item, index) => (
-          <div key={index} className="min-h-[116px] rounded-[10px] border border-[rgba(0,0,0,0.82)] bg-[rgba(24,26,30,0.98)] px-3 py-2.5">
+          <div key={index} className="min-h-[116px] rounded-[10px] bg-[rgba(24,26,30,0.98)] px-3 py-2.5">
             {items[index] ? (
               <div className="flex h-full flex-col gap-2 text-sm">
                 <div className="font-semibold text-white">{items[index].name}</div>

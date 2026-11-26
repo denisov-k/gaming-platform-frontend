@@ -48,9 +48,20 @@ const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
           </button>
         ))}
       </div>
-      {tabs[activeIndex]?.content ? <div className='flex flex-1 min-h-0 w-full flex-col overflow-auto pt-1'>
-        {tabs[activeIndex]?.content}
-      </div> : null}
+      {/* Every tab is mounted at once and stays mounted; inactive ones are
+          only hidden. Their code and data load in the background as soon as
+          the page opens, so switching is instant even over a slow network,
+          and a tab keeps its state (entered amount, scroll) when you return. */}
+      {tabs.map((tab, index) => (
+        tab.content ? (
+          <div
+            key={`${tab.title}-${index}`}
+            className={cn('flex min-h-0 w-full flex-1 flex-col overflow-auto pt-1', activeIndex !== index && 'hidden')}
+          >
+            {tab.content}
+          </div>
+        ) : null
+      ))}
     </div>
   );
 };
