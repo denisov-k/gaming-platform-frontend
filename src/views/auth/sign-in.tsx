@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { z, ZodError } from 'zod'
 import { isApiError } from '@/services/ApiError'
 import { getTelegramWebApp } from '@/utils/telegram'
+import Config, { isEmailSignUpOpen } from '@/services/Config'
 import {
   appAuthBodyTextClass,
   appAuthCardClass,
@@ -48,6 +49,12 @@ export default function SignIn() {
   const { user, signIn, telegramAuth } = useAuth()
   const redirect = searchParams.get('redirect');
   const telegramAutoAuthStartedRef = useRef(false)
+  // Players can only get an account through Telegram (email sign-up closed):
+  // a visitor in a browser is sent there. The password form for staff
+  // accounts opens only at /signin?staff, which is linked from nowhere.
+  const isStaffSignIn = searchParams.has('staff')
+  const isTelegramOnly = !isEmailSignUpOpen() && !isTelegramClient && !isStaffSignIn
+  const telegramAppUrl = Config.data?.api.telegram.twaURL || ''
 
   const signInSchema = z.object({
     email: z.string().email(t('auth.validation.email_invalid')),
@@ -162,11 +169,40 @@ export default function SignIn() {
     )
   }
 
-  return (
-    <div id="sign-in" className={`${appContentWidthClass} relative flex min-h-full flex-col items-center justify-center overflow-hidden px-4 py-8`}>
+  const background = (
+    <>
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(17,20,24,0.98),rgba(24,26,30,1))]" />
       <div className="pointer-events-none absolute inset-x-8 top-8 h-28 rounded-full bg-[radial-gradient(circle,rgba(59,146,187,0.18),transparent_72%)] blur-3xl" />
       <div className="pointer-events-none absolute inset-x-12 bottom-8 h-24 rounded-full bg-[radial-gradient(circle,rgba(59,146,187,0.1),transparent_70%)] blur-3xl" />
+    </>
+  )
+
+  if (isTelegramOnly) {
+    return (
+      <div id="sign-in" className={`${appContentWidthClass} relative flex min-h-full flex-col items-center justify-center overflow-hidden px-4 py-8`}>
+        {background}
+        <div className="relative flex w-full flex-col gap-3 text-center">
+          <div className="space-y-2">
+            <p className={appAuthEyebrowClass}>{t('auth.sign_in.telegram_only.eyebrow')}</p>
+            <h1 className={appAuthTitleClass}>{t('auth.sign_in.telegram_only.title')}</h1>
+            <p className={appAuthSubtitleClass}>{t('auth.sign_in.telegram_only.subtitle')}</p>
+          </div>
+        </div>
+        {telegramAppUrl ? (
+          <a
+            href={telegramAppUrl}
+            className={`${appAuthPrimaryButtonClassName(appAuthTelegramButtonClass)} relative mt-6 flex w-full items-center justify-center`}
+          >
+            {t('auth.sign_in.telegram_only.open')}
+          </a>
+        ) : null}
+      </div>
+    )
+  }
+
+  return (
+    <div id="sign-in" className={`${appContentWidthClass} relative flex min-h-full flex-col items-center justify-center overflow-hidden px-4 py-8`}>
+      {background}
       <div className="relative flex w-full flex-col gap-3 text-center">
         <div className="space-y-2">
           <p className={appAuthEyebrowClass}>{t('auth.sign_in.eyebrow')}</p>
@@ -235,12 +271,14 @@ export default function SignIn() {
               <p className={appAuthStatusInfoClass}>{t('auth.sign_in.telegram_info')}</p>
             </>
           ) : null}
-          <div className={`${appLinkRowClass} ${appAuthBodyTextClass}`}>
-            <span>{t('auth.sign_in.links.need_account')}</span>
-            <Link to="/signup" className={appAuthLinkClass}>
-              {t('auth.sign_in.links.registration')}
-            </Link>
-          </div>
+          {isEmailSignUpOpen() ? (
+            <div className={`${appLinkRowClass} ${appAuthBodyTextClass}`}>
+              <span>{t('auth.sign_in.links.need_account')}</span>
+              <Link to="/signup" className={appAuthLinkClass}>
+                {t('auth.sign_in.links.registration')}
+              </Link>
+            </div>
+          ) : null}
         </div>
       </form>
     </div>

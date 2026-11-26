@@ -18,6 +18,11 @@ interface ConfigInterface {
             ton: {
                 manifestURL: string
             }
+        },
+        auth?: {
+            // Sign-up by email; the backend's EMAIL_SIGN_UP must match.
+            // Missing means open.
+            emailSignUp?: boolean
         }
     };
     init(): Promise<unknown>;
@@ -59,4 +64,6 @@ const Config: ConfigInterface = {
         });
     }
 };
+export const isEmailSignUpOpen = () => Config.data?.auth?.emailSignUp !== false;
+
 export default Config;

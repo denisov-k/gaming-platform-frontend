@@ -9,5 +9,8 @@
         "ton": {
             "manifestURL": "https://x.testtty.ru/tonconnect-manifest.json"
         }
+    },
+    "auth": {
+        "emailSignUp": false
     }
 }

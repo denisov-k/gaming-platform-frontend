@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 
 import { useAuth } from '@/hooks/use-auth'
+import { isEmailSignUpOpen } from '@/services/Config'
 
 import { useTranslation } from 'react-i18next'
 import { z, ZodError } from 'zod'
@@ -94,6 +95,11 @@ export default function SignUp() {
     if (errors[name as keyof typeof errors]) {
       setErrors(prev => ({ ...prev, [name]: undefined }))
     }
+  }
+
+  // Closed in production: players come through Telegram.
+  if (!isEmailSignUpOpen()) {
+    return <Navigate to="/signin" replace />
   }
 
   return (
