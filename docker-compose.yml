@@ -1,12 +1,10 @@
-version: '3.9'
-
 services:
   platform-frontend:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: platform-frontend
-    working_dir: /app
+    # Only for the host's nginx, which proxies "/" here.
     ports:
-      - "8080:3000"
-    restart: always
+      - "127.0.0.1:8080:8080"
+    restart: unless-stopped
