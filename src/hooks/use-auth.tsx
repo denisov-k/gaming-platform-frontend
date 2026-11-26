@@ -3,6 +3,7 @@ import { createContext, useContext, useState, useEffect } from 'react'
 import { User } from '@/types'
 import ServiceTransport from '@/services/Transport'
 import AuthService from '@/services/Auth'
+import { isApiError } from '@/services/ApiError'
 
 export type AuthStatus = 'checking' | 'authenticated' | 'guest'
 
@@ -49,8 +50,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setAuthStatus(nextUser ? 'authenticated' : 'guest')
     } catch (error) {
       console.error('Failed to check auth status:', error)
-      setUser(null)
-      setAuthStatus('guest')
+
+      // Only "not signed in" signs the user out. A server error or a network
+      // hiccup keeps the current session; before, it bounced the user to the
+      // sign-in screen (and in Telegram straight back to the home page).
+      if (isApiError(error) && error.status === 401) {
+        setUser(null)
+        setAuthStatus('guest')
+      } else {
+        setAuthStatus((current) => (current === 'checking' ? 'guest' : current))
+      }
     } finally {
       setIsLoading(false)
     }

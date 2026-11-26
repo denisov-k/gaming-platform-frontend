@@ -1,22 +1,28 @@
 import { useEffect, useState } from 'react';
 import { beginCell } from '@ton/core';
 import { useTonAddress, useTonConnectUI, useTonWallet } from '@tonconnect/ui-react';
-import { Coins } from 'lucide-react';
+import { Star } from 'lucide-react';
 
-import TransactionsService, { type DepositQuoteResponse } from '@/services/Transactions';
+import TransactionsService, {
+  type DepositQuoteResponse,
+  type GiftDepositInfo,
+  type PlayerDepositGifts,
+  type PlayerGift,
+} from '@/services/Transactions';
+import Config from '@/services/Config';
 import { useTranslation } from "react-i18next";
 import { ShadowContainer } from "@/ui/shadow-container";
+import { AmountInput } from "@/ui/amount-input";
 import { useAuth } from "@/hooks/use-auth";
 import { getTelegramWebApp } from "@/utils/telegram";
 import { isApiError } from "@/services/ApiError";
 import {
-  appAltSegmentButtonClassName,
+  appCompactSegmentButtonClassName,
   appFieldGroupClass,
   appFieldLabelClass,
   appInfoTextClass,
   appInputClassName,
   appInputReadonlyClass,
-  appKickerClass,
   appPrimaryButtonClassName,
   appSegmentButtonClassName,
   appSegmentedClass,
@@ -38,22 +44,63 @@ function scheduleWalletRefresh(checkAuth: () => Promise<void>) {
   window.setTimeout(refresh, 9000);
 }
 
-type DepositMethod = 'stars' | 'wallet' | 'cryptobot';
+type DepositMethod = 'stars' | 'wallet' | 'cryptobot' | 'gift';
 type CryptoAsset = 'TON' | 'USDT' | 'TRX';
 
-const cryptoAssets: CryptoAsset[] = ['TON', 'USDT', 'TRX'];
+// USDT first: a stable price, the most common way to top up.
+const cryptoAssets: CryptoAsset[] = ['USDT', 'TON', 'TRX'];
 
 export function DepositForm() {
   const { t } = useTranslation();
   const { user, checkAuth } = useAuth();
 
   const [balanceAmount, setBalanceAmount] = useState(50);
-  const [method, setMethod] = useState<DepositMethod>('stars');
-  const [cryptoAsset, setCryptoAsset] = useState<CryptoAsset>('TON');
+  // Crypto Bot is the main way to top up: first in the list and open by default.
+  const [method, setMethod] = useState<DepositMethod>('cryptobot');
+  const [cryptoAsset, setCryptoAsset] = useState<CryptoAsset>('USDT');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [message, setMessage] = useState('');
+  const [message, setMessageText] = useState('');
+  const [messageTone, setMessageTone] = useState<'success' | 'warning'>('warning');
+  // Good news (payment received, invoice opened) in the calm style, problems
+  // in the warning one - whatever the payment method.
+  const setMessage = (text: string, tone: 'success' | 'warning' = 'warning') => {
+    setMessageText(text);
+    setMessageTone(tone);
+  };
   const [quote, setQuote] = useState<DepositQuoteResponse | null>(null);
-  const [isQuoteLoading, setIsQuoteLoading] = useState(false);
+  // True until the first price arrives: "rate unavailable" only after a failed request.
+  const [isQuoteLoading, setIsQuoteLoading] = useState(true);
+  // Deposit by gift: shown only when the gift account is set up and accepts
+  // some collection.
+  const [giftInfo, setGiftInfo] = useState<GiftDepositInfo | null>(null);
+  // The player's own gifts: slower to read, loaded alongside (null: loading).
+  const [playerGifts, setPlayerGifts] = useState<PlayerDepositGifts | null>(null);
+  const canDepositGift = Boolean(giftInfo?.available && giftInfo.account);
+
+  useEffect(() => {
+    let isCurrent = true;
+
+    // Both at once: the tab appears as soon as the quick answer is in, and
+    // the gifts are usually there by the time it is opened.
+    TransactionsService.getGiftDepositInfo()
+      .then((info) => {
+        if (isCurrent) setGiftInfo(info);
+      })
+      .catch((error) => console.error('Failed to load gift deposit info:', error));
+
+    TransactionsService.getPlayerDepositGifts()
+      .then((gifts) => {
+        if (isCurrent) setPlayerGifts(gifts);
+      })
+      .catch((error) => {
+        console.error('Failed to load player gifts:', error);
+        if (isCurrent) setPlayerGifts({ gifts: [], gifts_visible: false });
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, []);
 
   const [tonConnectUI] = useTonConnectUI();
   const tonWallet = useTonWallet();
@@ -62,24 +109,44 @@ export function DepositForm() {
   const canUseInvoice = Boolean(telegramWebApp?.openInvoice);
   const canUseTonWallet = Boolean(tonWallet);
   const paymentPreview = getPaymentPreview(method, balanceAmount, cryptoAsset, quote, t);
+  const infoText = method === 'stars'
+    ? (canUseInvoice ? '' : t('wallet.deposit.info.stars_unavailable'))
+    : method === 'wallet'
+      ? (canUseTonWallet
+        ? t('wallet.deposit.info.wallet_connected', { address: shortenAddress(tonAddress || user?.wallet?.address || '') })
+        : t('wallet.deposit.info.wallet_disconnected'))
+      : '';
 
   useEffect(() => {
+    let isCurrent = true;
+
+    // "Loading" from the moment the amount changes (and on first open), so the
+    // old price or "rate unavailable" is never shown while a new one is coming.
+    setIsQuoteLoading(true);
+
     const timeoutId = window.setTimeout(() => {
-      setIsQuoteLoading(true);
       TransactionsService.getDepositQuote(balanceAmount)
         .then((nextQuote) => {
-          setQuote(nextQuote);
+          if (isCurrent) {
+            setQuote(nextQuote);
+          }
         })
         .catch((error) => {
           console.error('Failed to load deposit quote:', error);
-          setQuote(null);
+          if (isCurrent) {
+            setQuote(null);
+          }
         })
         .finally(() => {
-          setIsQuoteLoading(false);
+          // A newer amount owns the loading state; an older answer must not end it.
+          if (isCurrent) {
+            setIsQuoteLoading(false);
+          }
         });
     }, 250);
 
     return () => {
+      isCurrent = false;
       window.clearTimeout(timeoutId);
     };
   }, [balanceAmount]);
@@ -113,7 +180,7 @@ export function DepositForm() {
       if (telegramWebApp?.openInvoice) {
         telegramWebApp.openInvoice(invoice.invoiceUrl, (status) => {
           if (status === 'paid' || status === 'pending') {
-            setMessage(t('wallet.deposit.messages.payment_received'));
+            setMessage(t('wallet.deposit.messages.payment_received'), 'success');
             scheduleWalletRefresh(checkAuth);
             return;
           }
@@ -139,7 +206,7 @@ export function DepositForm() {
         openUrl(invoice.invoiceUrl);
       }
 
-      setMessage(t('wallet.deposit.messages.invoice_opened'));
+      setMessage(t('wallet.deposit.messages.invoice_opened'), 'success');
     } catch (error) {
       if (isApiError(error)) {
         setMessage(error.message);
@@ -168,7 +235,7 @@ export function DepositForm() {
       }
 
       openUrl(invoiceUrl);
-      setMessage(t('wallet.deposit.messages.cryptobot_opened', { asset: cryptoAsset }));
+      setMessage(t('wallet.deposit.messages.cryptobot_opened', { asset: cryptoAsset }), 'success');
       scheduleWalletRefresh(checkAuth);
     } catch (error) {
       if (isApiError(error)) {
@@ -191,7 +258,8 @@ export function DepositForm() {
       setIsSubmitting(true);
       setMessage('');
 
-      if (!user?.wallet && tonWallet.account) {
+      // Link the connected wallet if none is saved or another one was saved.
+      if (tonWallet.account && user?.wallet?.address !== tonWallet.account.address) {
         await TransactionsService.connectWallet({
           address: tonWallet.account.address,
           chain: Number(tonWallet.account.chain),
@@ -215,7 +283,7 @@ export function DepositForm() {
         ]
       });
 
-      setMessage(t('wallet.deposit.messages.wallet_sent'));
+      setMessage(t('wallet.deposit.messages.wallet_sent'), 'success');
       scheduleWalletRefresh(checkAuth);
     } catch (error) {
       if (isApiError(error)) {
@@ -245,25 +313,96 @@ export function DepositForm() {
   return (
     <ShadowContainer className="mx-auto">
       <div id="deposit-form" className={appSectionClass}>
-        <div className="flex items-center gap-3">
-          <Coins className="h-6 w-6 shrink-0 text-[var(--color-primary)]" />
-          <div className="flex flex-col gap-1">
-            <span className={appKickerClass}>{t('wallet.shared.kicker')}</span>
-            <span className={appTitleClass}>{t('wallet.deposit.title')}</span>
-          </div>
-        </div>
-        <div className={`${appSegmentedClass} grid-cols-3`}>
+        <span className={appTitleClass}>{t('wallet.deposit.title')}</span>
+        <div className={`${appSegmentedClass} grid-cols-4`}>
+          <button className={appSegmentButtonClassName(method === 'cryptobot')} type="button" onClick={() => setMethod('cryptobot')}>{t('wallet.deposit.methods.cryptobot')}</button>
           <button className={appSegmentButtonClassName(method === 'stars')} type="button" onClick={() => setMethod('stars')}>{t('wallet.deposit.methods.stars')}</button>
           <button className={appSegmentButtonClassName(method === 'wallet')} type="button" onClick={() => setMethod('wallet')}>{t('wallet.deposit.methods.wallet')}</button>
-          <button className={appSegmentButtonClassName(method === 'cryptobot')} type="button" onClick={() => setMethod('cryptobot')}>{t('wallet.deposit.methods.cryptobot')}</button>
+          <button className={appSegmentButtonClassName(method === 'gift')} type="button" onClick={() => setMethod('gift')}>{t('wallet.deposit.methods.gift')}</button>
         </div>
+        {method === 'gift' && !canDepositGift ? (
+          // Always a tab, as the other methods; says so when it cannot be used.
+          <span className={appInfoTextClass}>
+            {giftInfo === null ? t('wallet.deposit.gift.loading') : t('wallet.deposit.gift.unavailable')}
+          </span>
+        ) : method === 'gift' && giftInfo?.account ? (
+          <div className="flex flex-col gap-4">
+            {/* 1. The player's gifts: tap one to open it in Telegram and pass it on. */}
+            <div className="flex flex-col gap-1.5">
+              <span className={appFieldLabelClass}>{t('wallet.deposit.gift.yours')}</span>
+              {playerGifts === null ? (
+                <div className="rounded-[10px] bg-[rgba(24,26,30,0.98)] px-3.5 py-3 text-sm text-[var(--color-muted)]">
+                  {t('wallet.deposit.gift.yours_loading')}
+                </div>
+              ) : !playerGifts.gifts_visible || playerGifts.gifts.length === 0 ? (
+                <div className="rounded-[10px] bg-[rgba(24,26,30,0.98)] px-3.5 py-3 text-sm text-[var(--color-text)]">
+                  {playerGifts.gifts_visible ? t('wallet.deposit.gift.yours_empty') : t('wallet.deposit.gift.yours_failed')}
+                  <span className="mt-1 block text-xs text-[var(--color-muted)]">{t('wallet.deposit.gift.yours_hint')}</span>
+                </div>
+              ) : (
+                playerGifts.gifts.map((gift) => (
+                  <a
+                    key={gift.slug}
+                    href={`https://t.me/nft/${gift.slug}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      openUrl(`https://t.me/nft/${gift.slug}`);
+                    }}
+                    className="flex items-center justify-between gap-3 rounded-[10px] bg-[rgba(24,26,30,0.98)] px-3.5 py-2.5 text-sm"
+                  >
+                    <span className="flex min-w-0 items-center gap-3">
+                      <PlayerGiftPicture gift={gift} />
+                      <span className="flex min-w-0 flex-col">
+                        <span className="truncate text-white">{gift.title}</span>
+                        {gift.model ? <span className="truncate text-xs text-[var(--color-muted)]">{gift.model}</span> : null}
+                      </span>
+                    </span>
+                    <span className="flex shrink-0 flex-col items-end">
+                      {gift.status === 'accepted' && gift.credit !== null ? (
+                        <span className="font-semibold text-white">{t('wallet.deposit.gift.credit', { amount: gift.credit.toFixed(2) })}</span>
+                      ) : gift.status === 'review' ? (
+                        <>
+                          {gift.estimate !== null ? (
+                            <span className="font-semibold text-white">{t('wallet.deposit.gift.estimate', { amount: gift.estimate.toFixed(2) })}</span>
+                          ) : null}
+                          <span className="text-xs text-[var(--color-muted)]">{t('wallet.deposit.gift.review')}</span>
+                        </>
+                      ) : (
+                        <span className="text-xs text-[var(--color-muted)]">{t('wallet.deposit.gift.not_accepted')}</span>
+                      )}
+                    </span>
+                  </a>
+                ))
+              )}
+            </div>
+
+            {/* 2. How: three short steps. */}
+            <div className="flex flex-col gap-1.5">
+              <span className={appFieldLabelClass}>{t('wallet.deposit.gift.how_title')}</span>
+              <ol className="flex flex-col gap-2 rounded-[10px] bg-[rgba(24,26,30,0.98)] px-3.5 py-3 text-sm text-[var(--color-text)]">
+                {[
+                  t('wallet.deposit.gift.step_open'),
+                  t('wallet.deposit.gift.step_transfer', { account: giftInfo.account }),
+                  t('wallet.deposit.gift.step_credit'),
+                ].map((step, index) => (
+                  <li key={index} className="flex gap-2.5">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[rgba(59,146,187,0.16)] text-xs font-semibold text-[var(--color-primary)]">
+                      {index + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        ) : (
         <div className="flex flex-col gap-3">
           {method === 'cryptobot' ? (
-            <div className="grid grid-cols-3 gap-1.5">
+            <div className={`${appSegmentedClass} grid-cols-3`}>
               {cryptoAssets.map((asset) => (
                 <button
                   key={asset}
-                  className={appAltSegmentButtonClassName(cryptoAsset === asset)}
+                  className={appCompactSegmentButtonClassName(cryptoAsset === asset)}
                   type="button"
                   onClick={() => setCryptoAsset(asset)}
                 >
@@ -275,25 +414,40 @@ export function DepositForm() {
           <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
             <label className={appFieldGroupClass}>
               <span className={appFieldLabelClass}>{t('wallet.deposit.fields.balance_amount')}</span>
-              <input
-                className={appInputClassName()}
-                type="number"
-                min="1"
-                max="100000"
-                step="1"
-                placeholder={t('wallet.deposit.fields.balance_amount')}
-                value={balanceAmount}
-                onChange={(e) => setBalanceAmount(normalizeBalanceAmount(e.target.value))}
-              />
+              <div className="relative">
+                <AmountInput
+                  className={appInputClassName('pr-9')}
+                  decimals={0}
+                  placeholder={t('wallet.deposit.fields.balance_amount')}
+                  value={balanceAmount}
+                  onValueChange={(value) => setBalanceAmount(normalizeBalanceAmount(String(value)))}
+                />
+                {/* Same sign and position as the balance in the header ("100.10 $"). */}
+                <span
+                  className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-sm text-[rgba(148,154,162,0.9)]"
+                  aria-hidden="true"
+                >
+                  $
+                </span>
+              </div>
             </label>
             <label className={appFieldGroupClass}>
               <span className={appFieldLabelClass}>{paymentPreview.label}</span>
-              <input
-                className={appInputClassName(appInputReadonlyClass)}
-                type="text"
-                value={isQuoteLoading ? t('wallet.deposit.fields.loading_quote') : paymentPreview.displayValue}
-                readOnly
-              />
+              {paymentPreview.isStars && !isQuoteLoading ? (
+                // Stars amount: a star icon stands in for the "XTR" code.
+                <div className={appInputClassName(`${appInputReadonlyClass} flex items-center gap-1.5`)}>
+                  <span>{paymentPreview.displayValue}</span>
+                  <Star className="h-4 w-4 shrink-0 fill-[#f5b400] text-[#f5b400]" aria-hidden="true" />
+                  <span className="sr-only">Telegram Stars</span>
+                </div>
+              ) : (
+                <input
+                  className={appInputClassName(appInputReadonlyClass)}
+                  type="text"
+                  value={isQuoteLoading ? t('wallet.deposit.fields.loading_quote') : paymentPreview.displayValue}
+                  readOnly
+                />
+              )}
             </label>
           </div>
           <button
@@ -302,30 +456,52 @@ export function DepositForm() {
             type="button"
             onClick={() => void handleDeposit()}
           >
-            {isSubmitting ? t('wallet.shared.processing') : t('wallet.deposit.deposit')}
+            {isSubmitting
+              ? t('wallet.shared.processing')
+              : method === 'wallet' && !tonWallet
+                ? t('wallet.shared.connect_ton')
+                : t('wallet.deposit.deposit')}
           </button>
         </div>
-        <div className="border-t border-[rgba(43,48,55,0.95)] pt-2">
-        <span className={appInfoTextClass}>
-            {method === 'stars' && canUseInvoice
-              ? t('wallet.deposit.info.stars_available')
-              : null}
-          {method === 'stars' && !canUseInvoice
-            ? t('wallet.deposit.info.stars_unavailable')
-            : null}
-          {method === 'wallet'
-            ? canUseTonWallet
-              ? t('wallet.deposit.info.wallet_connected', { address: shortenAddress(tonAddress || user?.wallet?.address || '') })
-              : t('wallet.deposit.info.wallet_disconnected')
-            : null}
-          {method === 'cryptobot'
-            ? t('wallet.deposit.info.cryptobot')
-            : null}
-          </span>
-        </div>
-        {message ? <span className={method === 'stars' ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
+        )}
+        {/* A note only where the player has something to do or should know:
+            Stars outside Telegram, and which TON wallet is connected. */}
+        {infoText ? (
+          <div className="border-t border-[rgba(43,48,55,0.95)] pt-2">
+            <span className={appInfoTextClass}>{infoText}</span>
+          </div>
+        ) : null}
+        {message ? <span className={messageTone === 'success' ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
       </div>
     </ShadowContainer>
+  );
+}
+
+// The gift's model on its backdrop, as Telegram draws it. Falls back to an
+// emoji if the picture is missing or fails to load.
+function PlayerGiftPicture({ gift }: { gift: PlayerGift }) {
+  const [failed, setFailed] = useState(false);
+  const center = gift.backdrop_colors?.center;
+  const edge = gift.backdrop_colors?.edge;
+
+  return (
+    <span
+      className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-[rgba(255,255,255,0.04)]"
+      style={center && edge ? { background: `radial-gradient(circle, ${center} 0%, ${edge} 100%)` } : undefined}
+      aria-hidden="true"
+    >
+      {gift.image && !failed ? (
+        <img
+          className="h-9 w-9 object-contain"
+          src={`${Config.data.api.http.baseURL.replace(/\/$/, '')}/${gift.image}`}
+          alt=""
+          loading="lazy"
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <span className="text-xl leading-none">{'\u{1F381}'}</span>
+      )}
+    </span>
   );
 }
 
@@ -345,54 +521,44 @@ function getPaymentPreview(
   cryptoAsset: CryptoAsset,
   quote: DepositQuoteResponse | null,
   t: (key: string, options?: Record<string, unknown>) => string
-) {
+): { requestAmount: number; displayValue: string; label: string; isStars?: boolean } {
   if (quote) {
     if (method === 'wallet') {
+      const walletQuote = quote.methods.wallet;
+
       return {
         requestAmount: quote.balanceAmount,
-        displayValue: `${formatDisplayAmount(quote.methods.wallet.amount)} ${quote.methods.wallet.currency}`,
+        displayValue: walletQuote
+          ? `${formatDisplayAmount(walletQuote.amount)} ${walletQuote.currency}`
+          : t('wallet.deposit.fields.quote_unavailable'),
         label: t('wallet.deposit.fields.pay_amount'),
       };
     }
 
     if (method === 'cryptobot') {
-      const cryptoQuote = quote.methods.cryptobot[cryptoAsset];
+      const cryptoQuote = quote.methods.cryptobot?.[cryptoAsset];
 
       return {
         requestAmount: quote.balanceAmount,
-        displayValue: `${formatDisplayAmount(cryptoQuote.amount)} ${cryptoQuote.currency}`,
+        displayValue: cryptoQuote
+          ? `${formatDisplayAmount(cryptoQuote.amount)} ${cryptoQuote.currency}`
+          : t('wallet.deposit.fields.quote_unavailable'),
         label: t('wallet.deposit.fields.pay_amount'),
       };
     }
 
     return {
       requestAmount: quote.balanceAmount,
-      displayValue: `${quote.methods.stars.amount} ${quote.methods.stars.currency}`,
+      displayValue: String(quote.methods.stars.amount),
+      isStars: true,
       label: t('wallet.deposit.fields.pay_amount'),
     };
   }
 
-  const normalizedAmount = normalizeBalanceAmount(String(balanceAmount));
-
-  if (method === 'wallet') {
-    return {
-      requestAmount: normalizedAmount,
-      displayValue: `${formatDisplayAmount(normalizedAmount)} TON`,
-      label: t('wallet.deposit.fields.pay_amount'),
-    };
-  }
-
-  if (method === 'cryptobot') {
-    return {
-      requestAmount: normalizedAmount,
-      displayValue: `${formatDisplayAmount(normalizedAmount)} ${cryptoAsset}`,
-      label: t('wallet.deposit.fields.pay_amount'),
-    };
-  }
-
+  // No quote loaded: the real price is unknown, so none is shown.
   return {
-    requestAmount: normalizedAmount,
-    displayValue: `${normalizedAmount} XTR`,
+    requestAmount: normalizeBalanceAmount(String(balanceAmount)),
+    displayValue: t('wallet.deposit.fields.quote_unavailable'),
     label: t('wallet.deposit.fields.pay_amount'),
   };
 }
