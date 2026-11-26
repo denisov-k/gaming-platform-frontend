@@ -44,6 +44,12 @@
       "links": {
         "registration": "Create account",
         "need_account": "Need an account?"
+      },
+      "telegram_only": {
+        "eyebrow": "Welcome",
+        "title": "Gaming Platform",
+        "subtitle": "Your account is created automatically when you open the app in Telegram.",
+        "open": "Open in Telegram"
       }
     },
     "sign_up": {
@@ -78,7 +84,12 @@
     "email": "Email",
     "balance": "Balance",
     "sign_out": "Sign out",
-    "signing_out": "Signing out..."
+    "signing_out": "Signing out...",
+    "documents": "Documents",
+    "legal": {
+      "terms": "Terms of Use",
+      "privacy": "Privacy Policy"
+    }
   },
   "games": {
     "errors": {
@@ -87,13 +98,28 @@
   },
   "tasks": {
     "complete": "Claim",
+    "checking": "Checking…",
+    "loading": "Loading tasks",
+    "names": {
+      "telegram": "Subscribe to the channel",
+      "youtube": "Subscribe to the YouTube channel",
+      "instagram": "Follow on Instagram",
+      "x": "Follow on X"
+    },
     "start": "Start",
-    "empty": "No promo tasks are available right now."
+    "empty": "No promo tasks available right now.",
+    "errors": {
+      "not_subscribed": "Subscription not found. Subscribe to the channel and press Claim again.",
+      "telegram_required": "This task is available only when signed in through Telegram.",
+      "verification_unavailable": "The subscription could not be checked. Please try again later.",
+      "generic": "Could not claim the reward. Please try again."
+    }
   },
   "wallet": {
     "shared": {
       "kicker": "Wallet",
-      "processing": "Processing..."
+      "processing": "Processing...",
+      "connect_ton": "Connect TON wallet"
     },
     "deposit": {
       "deposit": "Deposit",
@@ -102,19 +128,19 @@
       "methods": {
         "stars": "Stars",
         "wallet": "TON wallet",
-        "cryptobot": "Crypto Bot"
+        "cryptobot": "Crypto Bot",
+        "gift": "Gift"
       },
       "fields": {
         "balance_amount": "Balance amount",
         "loading_quote": "Loading quote...",
+        "quote_unavailable": "Rate unavailable",
         "pay_amount": "You will pay"
       },
       "info": {
-        "stars_available": "Telegram Stars payment is available in the Telegram mini app.",
         "stars_unavailable": "Open the mini app in Telegram to pay with Stars.",
         "wallet_connected": "Connected wallet: {{address}}",
-        "wallet_disconnected": "Connect a TON wallet to pay directly from your wallet.",
-        "cryptobot": "Open Crypto Bot to complete the payment in your selected asset."
+        "wallet_disconnected": "Connect a TON wallet to pay directly from your wallet."
       },
       "hints": {
         "stars": "Stars payments are confirmed through Telegram invoices.",
@@ -132,27 +158,71 @@
         "cryptobot_failed": "Failed to open Crypto Bot invoice.",
         "wallet_sent": "Transaction request sent to your wallet.",
         "wallet_failed": "Failed to send the wallet transaction."
+      },
+      "gift": {
+        "credit": "{{amount}} $",
+        "loading": "Loading the gift list…",
+        "unavailable": "Deposits by gift are not available right now.",
+        "yours": "Your gifts",
+        "yours_hint": "We only see gifts shown on your Telegram profile.",
+        "yours_empty": "There are no collectible gifts on your Telegram profile.",
+        "yours_failed": "Failed to load your gifts.",
+        "estimate": "≈ {{amount}} $",
+        "review": "a moderator prices it",
+        "not_accepted": "not accepted",
+        "how_title": "How to deposit",
+        "step_open": "Open the gift on your Telegram profile",
+        "step_transfer": "Tap “Transfer” and choose @{{account}}",
+        "step_credit": "Your balance is topped up automatically, usually within a minute",
+        "yours_loading": "Loading your gifts…"
       }
     },
     "withdraw": {
       "withdraw": "Withdraw",
       "title": "Withdraw funds",
-      "subtitle": "Send funds to your external wallet. Withdrawals are reviewed before completion.",
+      "subtitle": "Send funds to your external TON wallet. Withdrawals are reviewed first; the amount is paid in TON at the rate at the time of approval.",
+      "methods": {
+        "cryptobot": "USDT",
+        "ton": "TON wallet",
+        "gift": "Gift"
+      },
+      "info": {
+        "cryptobot": "USDT arrives in @CryptoBot on your Telegram account, no address needed. Requests are reviewed first; the amount is fixed at the rate at the time of approval.",
+        "ton": "Transfer to your TON wallet. Requests are reviewed first; the TON amount is fixed at the rate at the time of approval.",
+        "gift_empty": "Telegram has no gifts that can be upgraded and sold right now. They appear as limited releases — check back later or choose USDT or TON.",
+        "telegram_required": "This method is only available to accounts signed in through Telegram.",
+        "unavailable": "This withdrawal method is currently unavailable.",
+        "wager": "A deposit by gift has to be bet once: bet {{amount}} $ more. You can withdraw up to {{available}} $ now."
+      },
+      "estimate": "You will receive about {{amount}} {{currency}}",
+      "estimate_unavailable": "The rate is unavailable right now; the amount will be calculated on approval",
+      "payout_to": "Payout to wallet {{address}}",
+      "loading": "Loading withdrawal methods…",
       "fields": {
         "address": "Payout address",
         "amount": "Amount"
       },
       "actions": {
-        "submit": "Send withdrawal request"
+        "submit": "Withdraw",
+        "write_to": "Message @{{account}}"
       },
       "messages": {
-        "sent": "Withdrawal request sent for moderation."
+        "sent": "Withdrawal request sent for moderation.",
+        "sent_market": "Request sent. To receive the gift, send @{{account}} any message — otherwise Telegram will not let it be passed to you."
       },
       "errors": {
         "invalid_address": "Enter a valid payout address",
-        "min_amount": "Minimum withdrawal amount is 0.01",
+        "min_amount": "Minimum withdrawal amount is {{min}} $",
+        "select_gift": "Choose a gift",
         "exceeds_balance": "Withdrawal amount exceeds your balance.",
-        "generic": "Failed to submit withdrawal request."
+        "generic": "Failed to submit withdrawal request.",
+        "wager": "Bet {{amount}} $ more first: a deposit by gift has to be bet once."
+      },
+      "gift": {
+        "back": "Collections",
+        "loading": "Loading models…",
+        "empty_collection": "No gifts of this collection at an acceptable price right now.",
+        "from": "from {{amount}} $"
       }
     },
     "transfer": {
@@ -171,7 +241,28 @@
       "statuses": {
         "completed": "Completed",
         "rejected": "Rejected",
+        "expired": "Expired",
         "pending": "Pending"
+      },
+      "reasons": {
+        "registration": "Sign-up bonus",
+        "purchase": "Bet",
+        "win": "Win",
+        "return": "Bet refund",
+        "rake": "Game fee",
+        "rakeback": "Rakeback",
+        "agency": "Agency income",
+        "transfer_in": "Transfer from player",
+        "transfer_out": "Transfer to player",
+        "task": "Task reward",
+        "deposit": "Stars deposit",
+        "deposit_wallet": "TON deposit",
+        "deposit_cryptobot": "Crypto Bot deposit",
+        "withdraw_ton": "TON withdrawal",
+        "withdraw_cryptobot": "USDT withdrawal",
+        "withdraw_gift": "Gift withdrawal",
+        "withdraw_refund": "Withdrawal refund",
+        "deposit_gift": "Gift deposit"
       }
     },
     "navigation": {
@@ -261,5 +352,113 @@
     "kicker": "Campaigns",
     "title": "Promo tasks",
     "subtitle": "Complete social and community tasks to earn extra balance on your account."
+  },
+  "admin": {
+    "forbidden": "This page is for administrators only.",
+    "traffic": {
+      "title": "Traffic sources",
+      "hint": "Players who signed up in the period, by the tag of the link they came from. Enter a tag to get a link for your ads.",
+      "tag_placeholder": "Tag, e.g. tgads-nov",
+      "tag_invalid": "Letters, digits, \"-\" and \"_\" only, up to 64 characters.",
+      "link_copied": "Link copied.",
+      "link_copy_failed": "Could not copy: select the link by hand.",
+      "period_one": "{{count}} day",
+      "period_other": "{{count}} days",
+      "loading": "Loading the report…",
+      "empty": "No sign-ups in this period.",
+      "load_failed": "Could not load the report.",
+      "total": "Total",
+      "source_none": "No tag",
+      "source_referral": "Invited by a player",
+      "signups": "Sign-ups",
+      "players": "Played",
+      "depositors": "Deposited",
+      "deposited": "Deposits",
+      "withdrawn": "Withdrawn",
+      "net_deposits": "Deposits − withdrawals",
+      "wagered": "Wagered",
+      "game_revenue": "Game revenue",
+      "deposited_per_signup": "Per sign-up"
+    },
+    "withdrawals": {
+      "title": "Withdrawal requests",
+      "statuses": {
+        "pending": "Waiting",
+        "processing": "Stuck",
+        "completed": "Paid",
+        "rejected": "Rejected"
+      },
+      "processing_hint": "These payouts may have left, but their outcome is unknown. Check first: TON is looked up on chain by the \"Withdrawal #id\" comment, Crypto Bot and gifts by hand. Then record the outcome. Such requests are never sent again.",
+      "loading": "Loading requests…",
+      "empty": "No requests.",
+      "load_failed": "Could not load the requests.",
+      "action_failed": "failed",
+      "gift": "Gift",
+      "paid": "Paid: {{amount}} {{currency}}",
+      "error": "Payout error: {{error}}",
+      "check": "Check",
+      "check_found": "The payout is on chain — mark it as paid.",
+      "check_not_found": "No such payout on chain (latest wallet transactions).",
+      "check_manual": "This method is checked by hand: Crypto Bot or the player's Telegram profile.",
+      "approve": "Approve",
+      "approve_confirm": "Pay out now?",
+      "sending": "Sending…",
+      "reject": "Reject",
+      "reject_confirm": "Refund to balance?",
+      "mark_sent": "Paid",
+      "mark_sent_confirm": "Sure it arrived?",
+      "mark_not_sent": "Not sent",
+      "mark_not_sent_confirm": "Sure it did not leave?",
+      "approved": "Request #{{id}} paid.",
+      "rejected": "Request #{{id}} rejected, the money is back on the balance.",
+      "resolved": "Outcome of request #{{id}} recorded.",
+      "market": "Market: {{floor}} ⭐ at the request, at most {{max}} ⭐ on approval",
+      "delivered_stock": "Deposited gift {{gift}} passed on (transfer {{stars}} ⭐)",
+      "delivered_market": "Bought {{gift}} on the market for {{stars}} ⭐"
+    },
+    "gift_market": {
+      "title": "Gifts: Telegram market",
+      "not_set_up": "The market account is not connected. Setup: backend README, “Gift market” (npm run gift_market_login).",
+      "account": "Account @{{username}} · {{stars}} ⭐ on balance",
+      "no_username": "The account has no username: players cannot send gifts to it.",
+      "rates": "Rate: buy {{buy}} $, sell {{sell}} $ per ⭐ · withdrawal markup {{markup}}% · deposit discount {{discount}}% · price tolerance {{tolerance}}%",
+      "collections": "Collections",
+      "no_collections": "No collections yet. Add liquid ones, with thousands of listings.",
+      "floor": "from {{stars}} ⭐, payable in Stars from {{buy}} ⭐ · {{listings}} listings",
+      "no_floor": "no price",
+      "deposit_credit": "Deposit: {{amount}} $",
+      "withdraw_price": "Withdrawal: {{amount}} $",
+      "max_stars": "Cap, ⭐",
+      "save": "Save",
+      "add": "Add a collection",
+      "add_pick": "Pick a collection",
+      "add_option": "{{title}} — {{count}} listings, from {{stars}} ⭐",
+      "add_confirm": "Add",
+      "refresh": "Refresh prices",
+      "gifts": "Gifts received",
+      "no_gifts": "No gifts have arrived yet.",
+      "credit": "Credit",
+      "credit_confirm": "Credit it?",
+      "from": "from Telegram {{id}}",
+      "credited": "credited {{amount}} $",
+      "saved": "Saved",
+      "load_failed": "Failed to load the market data",
+      "status": {
+        "credited": "credited",
+        "held": "not credited",
+        "reserved": "being passed on",
+        "sent": "passed on",
+        "gone": "gone"
+      },
+      "hold": {
+        "unknown_sender": "sender not registered",
+        "collection_not_accepted": "collection not accepted",
+        "no_price": "no price",
+        "above_cap": "above the cap",
+        "rare_model": "rare model"
+      },
+      "enabled": "Accepted and given out",
+      "disabled": "Off — switch on"
+    }
   }
 }
