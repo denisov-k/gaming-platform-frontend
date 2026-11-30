@@ -3,6 +3,8 @@ import { initReactI18next } from 'react-i18next';
 
 import enTranslation from './locales/en/translation.json';
 import ruTranslation from './locales/ru/translation.json';
+import ukTranslation from './locales/uk/translation.json';
+import uzTranslation from './locales/uz/translation.json';
 
 const resources = {
   en: {
@@ -10,6 +12,12 @@ const resources = {
   },
   ru: {
     translation: ruTranslation,
+  },
+  uk: {
+    translation: ukTranslation,
+  },
+  uz: {
+    translation: uzTranslation,
   },
 };
 

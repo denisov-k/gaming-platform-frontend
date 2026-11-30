@@ -8,6 +8,8 @@ import { appFieldLabelClass, appInputClassName } from "@/ui/app-styles";
 const LANGUAGE_NAMES: Record<string, string> = {
   ru: "Русский",
   en: "English",
+  uk: "Українська",
+  uz: "Oʻzbekcha",
 };
 
 const LanguageSwitcher = () => {

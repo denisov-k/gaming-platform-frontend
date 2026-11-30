@@ -1,0 +1,653 @@
+{
+  "common": {
+    "yes": "Ha",
+    "no": "Yoʻq",
+    "processing": "Bajarilmoqda..."
+  },
+  "navigation": {
+    "play": "Oʻyin",
+    "wallet": "Hamyon",
+    "frens": "Doʻstlar",
+    "items": "Buyumlar",
+    "promo": "Promo"
+  },
+  "auth": {
+    "validation": {
+      "email_invalid": "Toʻgʻri email kiriting",
+      "password_required": "Parolni kiriting",
+      "password_min": "Parol kamida 8 ta belgidan iborat boʻlishi kerak",
+      "password_uppercase": "Parolda bosh harf boʻlishi kerak",
+      "password_lowercase": "Parolda kichik harf boʻlishi kerak",
+      "password_number": "Parolda raqam boʻlishi kerak"
+    },
+    "shared": {
+      "section_title": "Akkaunt",
+      "email_placeholder": "Email",
+      "password_placeholder": "Parol"
+    },
+    "sign_in": {
+      "eyebrow": "Xush kelibsiz",
+      "title": "Kirish",
+      "subtitle": "Email va paroldan foydalaning yoki mini-ilova ichida Telegram orqali kiring.",
+      "telegram_info": "Telegram orqali kirish mini-ilova Telegram ichida ochilganda ishlaydi.",
+      "errors": {
+        "generic": "Kirib boʻlmadi. Qayta urinib koʻring.",
+        "telegram_unavailable": "Bu brauzerda Telegram orqali kirish ishlamaydi.",
+        "telegram_failed": "Telegram orqali kirib boʻlmadi. Qayta urinib koʻring."
+      },
+      "actions": {
+        "submit": "Kirish",
+        "submitting": "Kirilmoqda...",
+        "telegram_submitting": "Telegram ulanmoqda...",
+        "telegram_retry": "Telegram orqali kirish"
+      },
+      "links": {
+        "registration": "Akkaunt yaratish",
+        "need_account": "Akkaunt kerakmi?"
+      },
+      "telegram_only": {
+        "eyebrow": "Xush kelibsiz",
+        "title": "Podarix",
+        "subtitle": "Ilovani Telegramda ochganingizda akkaunt avtomatik yaratiladi.",
+        "open": "Telegramda ochish"
+      }
+    },
+    "sign_up": {
+      "eyebrow": "Bizga qoʻshiling",
+      "title": "Akkaunt yaratish",
+      "subtitle": "Oʻyinlar, hamyon va referal vositalaridan foydalanish uchun profilni sozlang.",
+      "section_title": "Profil",
+      "password_placeholder": "Parol oʻylab toping",
+      "name_placeholder": "Profil nomi",
+      "errors": {
+        "generic": "Akkaunt yaratib boʻlmadi. Qayta urinib koʻring."
+      },
+      "actions": {
+        "submit": "Akkaunt yaratish",
+        "submitting": "Akkaunt yaratilmoqda..."
+      },
+      "links": {
+        "have_account": "Akkauntingiz bormi?",
+        "login": "Kirish"
+      }
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "subtitle": "Akkaunt maʼlumotlari va interfeys tilini boshqaring.",
+    "kicker": "Akkaunt",
+    "avatar_kicker": "Oʻyinchi",
+    "avatar_alt": "Foydalanuvchi avatari",
+    "id": "ID",
+    "language": "Til",
+    "role": "Rol",
+    "email": "Email",
+    "balance": "Balans",
+    "sign_out": "Chiqish",
+    "signing_out": "Chiqilmoqda...",
+    "documents": "Hujjatlar",
+    "legal": {
+      "terms": "Foydalanish shartlari",
+      "privacy": "Maxfiylik siyosati"
+    }
+  },
+  "games": {
+    "errors": {
+      "load_failed": "Oʻyinlar roʻyxatini yuklab boʻlmadi."
+    }
+  },
+  "tasks": {
+    "complete": "Olish",
+    "checking": "Tekshirilmoqda…",
+    "loading": "Vazifalar yuklanmoqda",
+    "names": {
+      "telegram": "Kanalga obuna boʻlish",
+      "youtube": "YouTube-kanalga obuna boʻlish",
+      "instagram": "Instagramda obuna boʻlish",
+      "x": "X da obuna boʻlish"
+    },
+    "start": "Boshlash",
+    "empty": "Hozircha promo-vazifalar yoʻq.",
+    "errors": {
+      "not_subscribed": "Obuna topilmadi. Kanalga obuna boʻling va «Olish» tugmasini yana bosing.",
+      "telegram_required": "Vazifa faqat Telegram orqali kirganda ishlaydi.",
+      "verification_unavailable": "Obunani tekshirib boʻlmadi. Keyinroq urinib koʻring.",
+      "generic": "Mukofotni olib boʻlmadi. Qayta urinib koʻring."
+    }
+  },
+  "wallet": {
+    "shared": {
+      "kicker": "Hamyon",
+      "processing": "Bajarilmoqda...",
+      "connect_ton": "TON-hamyonni ulash"
+    },
+    "deposit": {
+      "deposit": "Toʻldirish",
+      "title": "Hisobni toʻldirish",
+      "connect_wallet": "Hamyonni ulash",
+      "methods": {
+        "stars": "Yulduzlar",
+        "wallet": "Hamyon",
+        "cryptobot": "Crypto Bot",
+        "gift": "Sovgʻa"
+      },
+      "fields": {
+        "balance_amount": "Toʻldirish summasi",
+        "loading_quote": "Hisoblanmoqda...",
+        "quote_unavailable": "Kurs mavjud emas",
+        "pay_amount": "Toʻlov summasi",
+        "quick_amounts": "Summani tez tanlash",
+        "for_bet": "tikish uchun",
+        "pay_amount_fee": "Toʻlov summasi · komissiya {{fee}}%"
+      },
+      "info": {
+        "stars_unavailable": "Yulduzlar bilan toʻlash uchun mini-ilovani Telegramda oching.",
+        "wallet_connected": "Ulangan hamyon: {{address}}",
+        "wallet_disconnected": "Toʻgʻridan-toʻgʻri toʻlash uchun TON-hamyonni ulang."
+      },
+      "hints": {
+        "stars": "Yulduzlar bilan toʻlovlar Telegram invoyslari orqali tasdiqlanadi",
+        "preview": "Toʻlov summasi avtomatik yangilanadi, yuborishdan oldin uni tekshirib olishingiz mumkin."
+      },
+      "messages": {
+        "telegram_only": "Bu toʻlov usuli faqat Telegramda ishlaydi",
+        "payment_received": "Toʻlov qabul qilindi. Balans tez orada yangilanadi.",
+        "payment_cancelled": "Toʻlov bekor qilindi",
+        "payment_failed": "Toʻlov oʻtmadi. Qayta urinib koʻring.",
+        "invoice_status": "Invoys holati: {{status}}",
+        "invoice_opened": "Invoys ochildi. Davom etish uchun toʻlovni yakunlang",
+        "invoice_failed": "Invoys yaratib boʻlmadi",
+        "cryptobot_opened": "{{asset}} uchun Crypto Bot invoysi ochildi",
+        "cryptobot_failed": "Crypto Bot invoysini ochib boʻlmadi",
+        "wallet_sent": "Tranzaksiya soʻrovi hamyonga yuborildi",
+        "wallet_failed": "Tranzaksiyani hamyonga yuborib boʻlmadi"
+      },
+      "gift": {
+        "credit": "{{amount}} $",
+        "loading": "Sovgʻalar roʻyxati yuklanmoqda…",
+        "unavailable": "Sovgʻa bilan toʻldirish hozircha ishlamaydi.",
+        "yours": "Sovgʻalaringiz",
+        "yours_hint": "Biz faqat Telegram profilingizda koʻrsatilgan sovgʻalarni koʻramiz.",
+        "yours_empty": "Profilingizda kolleksion sovgʻalar yoʻq.",
+        "yours_failed": "Sovgʻalaringizni yuklab boʻlmadi.",
+        "estimate": "≈ {{amount}} $",
+        "review": "moderator baholaydi",
+        "not_accepted": "qabul qilinmaydi",
+        "how_title": "Qanday toʻldiriladi",
+        "step_open": "Telegram profilingizda sovgʻani oching",
+        "step_transfer": "«Oʻtkazish» tugmasini bosing va @{{account}} ni tanlang",
+        "step_credit": "Balans oʻzi toʻladi, odatda bir daqiqada",
+        "yours_loading": "Sovgʻalaringiz yuklanmoqda…"
+      },
+      "chain": {
+        "asset_ton": "TON",
+        "asset_usdt": "USDT {{label}}",
+        "loading": "Manzilingiz olinmoqda…",
+        "failed": "Manzilni olib boʻlmadi. Qayta urinib koʻring.",
+        "address_title": "USDT manzilingiz · {{label}}",
+        "copy": "Nusxalash",
+        "copied": "Nusxalandi",
+        "terms": "{{min}} USDT dan · ~1 daq · 1 USDT = 1 $",
+        "terms_lost": "{{min}} USDT dan, kamrogʻi yoʻqoladi · 1 USDT = 1 $",
+        "coming_soon": "USDT {{label}} tez orada qoʻshiladi. Hozircha Crypto Bot yoki boshqa tarmoq orqali toʻldiring."
+      },
+      "currencies": {
+        "usdt": "USDT",
+        "ton": "TON",
+        "stars": "Yulduzlar",
+        "gift": "Sovgʻa"
+      },
+      "sources": {
+        "cryptobot": "Crypto Bot",
+        "ton_wallet": "TON-hamyon"
+      }
+    },
+    "withdraw": {
+      "withdraw": "Yechish",
+      "title": "Pul yechish",
+      "subtitle": "Mablagʻni tashqi TON-hamyonga yuboring. Pul yechish soʻrovlari moderatsiyadan oʻtadi; summa soʻrov tasdiqlangan paytdagi kurs boʻyicha TON da toʻlanadi.",
+      "methods": {
+        "cryptobot": "USDT",
+        "ton": "TON",
+        "gift": "Sovgʻa",
+        "stars": "Yulduzlar"
+      },
+      "info": {
+        "cryptobot": "USDT Telegram akkauntingizga @CryptoBot orqali keladi, manzil kerak emas. Soʻrov moderatsiyadan oʻtadi; summa tasdiqlangan paytdagi kurs boʻyicha belgilanadi.",
+        "ton": "TON-hamyoningizga oʻtkazma. Soʻrov moderatsiyadan oʻtadi; TON dagi summa tasdiqlangan paytdagi kurs boʻyicha belgilanadi.",
+        "gift_empty": "Hozir Telegramda yaxshilab, sotish mumkin boʻlgan sovgʻalar yoʻq. Ular cheklangan miqdorda chiqadi — keyinroq qarang yoki USDT yoxud TON ni tanlang.",
+        "telegram_required": "Bu usul faqat Telegram orqali kirgan akkauntlar uchun ishlaydi.",
+        "unavailable": "Bu yechish usuli hozircha ishlamaydi.",
+        "stars": "Yulduzlar @{{username}} akkauntingizga keladi. Ularni Telegramda sovgʻalar, obunalar, botlar va oʻyinlarga sarflash mumkin, lekin pulga aylantirib yechib boʻlmaydi. Soʻrov moderatsiyadan oʻtadi.",
+        "stars_username": "Yulduzlar @username boʻyicha yuboriladi, Telegram akkauntingizda esa u yoʻq. Telegram sozlamalarida username oʻrnating va ilovani qayta oching.",
+        "wager": "Sovgʻa bilan toʻldirilgan summani bir marta oʻynab chiqish kerak: yana {{amount}} $ lik tikish qiling. Hozir {{available}} $ gacha yechish mumkin.",
+        "stars_hold": "Yulduzlar bilan toʻldirilgan summani darhol tikish mumkin, yechish esa 21 kundan keyin: {{amount}} $ ni {{date}} dan yechish mumkin boʻladi. Hozir {{available}} $ gacha yechish mumkin."
+      },
+      "estimate": "Taxminan {{amount}} {{currency}} olasiz",
+      "estimate_unavailable": "Kurs hozir mavjud emas, summa tasdiqlash paytida hisoblanadi",
+      "payout_to": "Toʻlov {{address}} hamyoniga",
+      "loading": "Yechish usullari yuklanmoqda…",
+      "fields": {
+        "address": "Yechish manzili",
+        "amount": "Summa",
+        "stars": "Nechta yulduz"
+      },
+      "stars_cost": "{{amount}} $ yechiladi (bir yulduz {{per}} $)",
+      "actions": {
+        "submit": "Yechish",
+        "write_to": "@{{account}} ga yozish"
+      },
+      "messages": {
+        "sent": "Pul yechish soʻrovi moderatsiyaga yuborildi",
+        "sent_market": "Soʻrov yuborildi. Sovgʻani olish uchun @{{account}} ga istalgan xabar yozing — aks holda Telegram uni oʻtkazishga ruxsat bermaydi."
+      },
+      "errors": {
+        "invalid_address": "Toʻgʻri yechish manzilini kiriting",
+        "min_amount": "Minimal yechish summasi — {{min}} $",
+        "select_gift": "Sovgʻani tanlang",
+        "stars_range": "{{min}} dan {{max}} tagacha yulduz yechish mumkin",
+        "exceeds_balance": "Yechish summasi balansingizdan koʻp",
+        "generic": "Pul yechish soʻrovini yuborib boʻlmadi",
+        "wager": "Avval yana {{amount}} $ lik tikish qiling: sovgʻa bilan toʻldirilgan summani bir marta oʻynab chiqish kerak.",
+        "stars_hold": "Yulduzlar bilan toʻldirilgan summani faqat 21 kundan keyin yechish mumkin: hozir {{available}} $ gacha yechsa boʻladi."
+      },
+      "gift": {
+        "back": "Kolleksiyalar",
+        "loading": "Modellar yuklanmoqda…",
+        "empty_collection": "Hozir bu kolleksiyada mos narxdagi sovgʻalar yoʻq.",
+        "from": "{{amount}} $ dan"
+      }
+    },
+    "transfer": {
+      "transfer": "Oʻtkazish"
+    },
+    "history": {
+      "title": "Tranzaksiyalar tarixi",
+      "date": "Sana",
+      "amount": "Summa",
+      "reason": "Sabab",
+      "status": "Holat",
+      "empty": "Hozircha tranzaksiyalar yoʻq.",
+      "errors": {
+        "load_failed": "Tranzaksiyalar tarixini yuklab boʻlmadi"
+      },
+      "statuses": {
+        "completed": "Bajarildi",
+        "rejected": "Rad etildi",
+        "expired": "Muddati oʻtdi",
+        "pending": "Jarayonda"
+      },
+      "reasons": {
+        "registration": "Roʻyxatdan oʻtish bonusi",
+        "purchase": "Tikish",
+        "win": "Yutuq",
+        "return": "Tikish qaytarildi",
+        "rake": "Oʻyin komissiyasi",
+        "rakeback": "Reykbek",
+        "agency": "Agentlik daromadi",
+        "transfer_in": "Oʻyinchidan oʻtkazma",
+        "transfer_out": "Oʻyinchiga oʻtkazma",
+        "task": "Vazifa mukofoti",
+        "deposit": "Yulduzlar bilan toʻldirish",
+        "deposit_wallet": "TON bilan toʻldirish",
+        "deposit_cryptobot": "Crypto Bot orqali toʻldirish",
+        "withdraw_ton": "TON ga yechish",
+        "withdraw_cryptobot": "USDT yechish",
+        "withdraw_gift": "Sovgʻa bilan yechish",
+        "withdraw_refund": "Yechish qaytarildi",
+        "deposit_gift": "Sovgʻa bilan toʻldirish",
+        "withdraw_stars": "Yulduzlar bilan yechish",
+        "deposit_refund": "Yulduzli toʻlov qaytarildi",
+        "deposit_chain": "USDT bilan toʻldirish"
+      }
+    },
+    "navigation": {
+      "deposit": "Toʻldirish",
+      "withdraw": "Yechish",
+      "transfer": "Oʻtkazma",
+      "history": "Tarix",
+      "items": "Buyumlar"
+    }
+  },
+  "frens": {
+    "navigation": {
+      "invite_friends": "Doʻstlarni taklif qilish",
+      "invite_players": "Oʻyinchilarni taklif qilish",
+      "invite_agents": "Agentlarni taklif qilish",
+      "collect": "Mukofotlar"
+    },
+    "invite_friends": {
+      "share": "Ulashish",
+      "copy": "Nusxalash",
+      "copied": "Nusxalandi",
+      "referral_label": "Referal havola",
+      "telegram_only": "Ulashish Telegram ichida eng yaxshi ishlaydi",
+      "description": "Doʻstlarni taklif qiling va ularning yutuqlaridan 10% oling. Havolani xonangizda hali oʻynamagan odamga yuboring"
+    },
+    "invite_players": {
+      "description": "Havola orqali kelgan oʻyinchi sizga biriktiriladi, siz esa uning yutuqlaridan foiz olasiz.",
+      "title": "Oʻyinchi uchun havola"
+    },
+    "invite_agents": {
+      "description": "Havola orqali kelgan agent sizga biriktiriladi, siz esa uning komissiyasidan ulush olasiz.",
+      "title": "Agent uchun havola"
+    },
+    "create_link": {
+      "create": "Havola yaratish",
+      "onetime": "Bir martalik",
+      "reusable": "Koʻp martalik",
+      "rakeback": "Reykbek, %",
+      "rakeback_limit": "Yutuqdan maks. foiz",
+      "commission": "Komissiya, %",
+      "commission_limit": "Komissiyadan maks. foiz",
+      "descriptions": {
+        "agent": "Hamkor-agent uchun taklif havolasini yarating",
+        "player": "Oʻyinchini taklif qilish uchun havola yarating"
+      },
+      "up_to": "{{max}}% gacha",
+      "reusable_hint": "Havola orqali istalgancha oʻyinchi taklif qilish mumkin",
+      "onetime_hint": "Havola bir marta ishlaydi",
+      "out_of_range": "0 dan {{max}} gacha foiz kiriting",
+      "failed": "Havola yaratib boʻlmadi"
+    },
+    "rewards": {
+      "kicker": "Mukofotlar",
+      "subtitle": "Referallardan daromadni kuzating va mavjud mukofotlarni yigʻib oling",
+      "collect": "Yigʻish",
+      "date": "Yangilandi:",
+      "last_collect": "Oxirgi yigʻish:",
+      "total": "Jami mukofotlar:",
+      "id": "ID",
+      "name": "Ism",
+      "earnings": "Ishlab topildi",
+      "empty": "Hozircha referallar yoʻq",
+      "messages": {
+        "load_referrals_failed": "Referallar roʻyxatini yuklab boʻlmadi",
+        "load_stats_failed": "Mukofotlar statistikasini yuklab boʻlmadi",
+        "collect_success": "Mukofotlar yigʻib olindi",
+        "collect_failed": "Mukofotlarni yigʻib boʻlmadi"
+      }
+    },
+    "links": {
+      "kicker": "Havolalar",
+      "title": "Havolalarim",
+      "subtitle": "Faol havolalaringizdan foydalaning, ularni yuboring va boshqaring",
+      "empty": "Hozircha havolalar yoʻq",
+      "id": "ID",
+      "rakeback": "Reykbek",
+      "commission": "Komissiya",
+      "actions": "Amallar",
+      "created_at": "Yaratilgan",
+      "reusable": "Koʻp martalik",
+      "messages": {
+        "copied": "Havola nusxalandi.",
+        "telegram_only": "Havolalarni toʻgʻridan-toʻgʻri ulashish uchun mini-ilovani Telegramda oching",
+        "share_opened": "Telegramda ulashish oynasi ochildi",
+        "load_failed": "Referal havolalarni yuklab boʻlmadi"
+      },
+      "rakeback_value": "Reykbek {{value}}%",
+      "commission_value": "Komissiya {{value}}%",
+      "reusable_short": "koʻp martalik",
+      "onetime_short": "bir martalik",
+      "activations_one": "{{count}} ta oʻtish",
+      "activations_other": "{{count}} ta oʻtish",
+      "share": "Ulashish",
+      "copy": "Nusxalash"
+    }
+  },
+  "items": {
+    "kicker": "Kolleksiya",
+    "your_collection": "Kolleksiyangiz"
+  },
+  "promo": {
+    "kicker": "Kampaniyalar",
+    "title": "Vazifalar",
+    "subtitle": "Vazifalarni bajaring va balansga bonus oling."
+  },
+  "admin": {
+    "forbidden": "Sahifa faqat administratorlar uchun.",
+    "traffic": {
+      "title": "Trafik manbalari",
+      "hint": "Davr ichida roʻyxatdan oʻtgan oʻyinchilar — ular kelgan havola yorligʻi boʻyicha. Reklama uchun havola olish uchun yorliqni kiriting.",
+      "tag_placeholder": "Yorliq, masalan tgads-nov",
+      "tag_invalid": "Faqat lotin harflari, raqamlar, «-» va «_», 64 ta belgigacha.",
+      "link_copied": "Havola nusxalandi.",
+      "link_copy_failed": "Nusxalab boʻlmadi: havolani qoʻlda belgilang.",
+      "period_one": "{{count}} kun",
+      "period_other": "{{count}} kun",
+      "loading": "Hisobot yuklanmoqda…",
+      "empty": "Bu davrda roʻyxatdan oʻtganlar yoʻq.",
+      "load_failed": "Hisobotni yuklab boʻlmadi.",
+      "total": "Jami",
+      "source_none": "Yorliqsiz",
+      "source_referral": "Oʻyinchi taklifi bilan",
+      "signups": "Roʻyxatdan oʻtganlar",
+      "players": "Oʻynaganlar",
+      "depositors": "Toʻldirganlar",
+      "deposited": "Toʻldirildi",
+      "withdrawn": "Yechildi",
+      "net_deposits": "Toʻldirildi − yechildi",
+      "wagered": "Tikildi",
+      "game_revenue": "Oʻyinlar daromadi",
+      "deposited_per_signup": "Bir roʻyxatga"
+    },
+    "withdrawals": {
+      "title": "Pul yechish soʻrovlari",
+      "statuses": {
+        "pending": "Kutmoqda",
+        "processing": "Osilib qolgan",
+        "completed": "Toʻlangan",
+        "rejected": "Rad etilgan"
+      },
+      "processing_hint": "Bu soʻrovlar boʻyicha toʻlov ketgan boʻlishi mumkin, lekin natija nomaʼlum. Avval tekshiring: TON blokcheynda «Withdrawal #raqam» izohi boʻyicha qidiriladi, Crypto Bot va sovgʻalar — qoʻlda. Soʻng natijani belgilang. Bunday soʻrovlar qayta yuborilmaydi.",
+      "loading": "Soʻrovlar yuklanmoqda…",
+      "empty": "Soʻrovlar yoʻq.",
+      "load_failed": "Soʻrovlarni yuklab boʻlmadi.",
+      "action_failed": "amalga oshmadi",
+      "gift": "Sovgʻa",
+      "paid": "Toʻlandi: {{amount}} {{currency}}",
+      "error": "Toʻlov xatosi: {{error}}",
+      "check": "Tekshirish",
+      "check_found": "Toʻlov blokcheynda topildi — «Toʻlandi» deb belgilang.",
+      "check_not_found": "Blokcheynda toʻlov yoʻq (hamyonning oxirgi tranzaksiyalari).",
+      "check_manual": "Bu usul qoʻlda tekshiriladi: Crypto Bot yoki oʻyinchining Telegram profili.",
+      "approve": "Tasdiqlash",
+      "approve_confirm": "Aniq toʻlansinmi?",
+      "sending": "Yuborilmoqda…",
+      "reject": "Rad etish",
+      "reject_confirm": "Pul balansga qaytarilsinmi?",
+      "mark_sent": "Toʻlandi",
+      "mark_sent_confirm": "Aniq yetib bordimi?",
+      "mark_not_sent": "Ketmadi",
+      "mark_not_sent_confirm": "Aniq ketmadimi?",
+      "approved": "#{{id}} soʻrov toʻlandi.",
+      "rejected": "#{{id}} soʻrov rad etildi, pul balansga qaytarildi.",
+      "resolved": "#{{id}} soʻrov natijasi yozib qoʻyildi.",
+      "market": "Market: soʻrov paytidagi narx {{floor}} ⭐, tasdiqlashda {{max}} ⭐ dan qimmat emas",
+      "delivered_stock": "Kirimdan kelgan {{gift}} sovgʻasi berildi (oʻtkazish {{stars}} ⭐)",
+      "delivered_market": "Marketdan {{gift}} {{stars}} ⭐ ga sotib olindi",
+      "prize": "Oʻyin sovrini: platforma toʻlaydi, rad etilganda hech narsa qaytarilmaydi",
+      "stars": "Yulduzlar: {{stars}} ⭐ → @{{username}}"
+    },
+    "gift_market": {
+      "title": "Sovgʻalar: Telegram marketi",
+      "not_set_up": "Market akkaunti ulanmagan. Sozlash — backend README faylida, «Gift market» boʻlimi (npm run gift_market_login).",
+      "account": "@{{username}} akkaunti · balansda {{stars}} ⭐",
+      "no_username": "Akkauntda foydalanuvchi nomi yoʻq: oʻyinchilar unga sovgʻa yubora olmaydi.",
+      "rates": "Kurs: sotib olish {{buy}} $, sotish {{sell}} $ / ⭐ · yechishga ustama {{markup}}% · kirimga chegirma {{discount}}% · narx farqi chegarasi {{tolerance}}%",
+      "collections": "Kolleksiyalar",
+      "no_collections": "Hozircha kolleksiyalar yoʻq. Xaridorgirlarini qoʻshing — marketda minglab lotlari borlarini.",
+      "floor": "{{stars}} ⭐ dan, yulduzlarga {{buy}} ⭐ dan · {{listings}} ta lot",
+      "no_floor": "narx yoʻq",
+      "deposit_credit": "Kirim: {{amount}} $",
+      "withdraw_price": "Yechish: {{amount}} $",
+      "max_stars": "Yuqori chegara, ⭐",
+      "save": "Saqlash",
+      "add": "Kolleksiya qoʻshish",
+      "add_pick": "Kolleksiyani tanlang",
+      "add_option": "{{title}} — {{count}} ta lot, {{stars}} ⭐ dan",
+      "add_confirm": "Qoʻshish",
+      "refresh": "Narxlarni yangilash",
+      "gifts": "Olingan sovgʻalar",
+      "no_gifts": "Hozircha sovgʻalar kelmagan.",
+      "credit": "Hisobga oʻtkazish",
+      "credit_confirm": "Aniq oʻtkazilsinmi?",
+      "from": "Telegram {{id}} dan",
+      "credited": "{{amount}} $ hisobga oʻtkazildi",
+      "saved": "Saqlandi",
+      "load_failed": "Market maʼlumotlarini yuklab boʻlmadi",
+      "status": {
+        "credited": "hisobga oʻtkazilgan",
+        "held": "hisobga oʻtkazilmagan",
+        "reserved": "berilmoqda",
+        "sent": "berilgan",
+        "gone": "ketgan"
+      },
+      "hold": {
+        "unknown_sender": "yuboruvchi roʻyxatdan oʻtmagan",
+        "collection_not_accepted": "kolleksiya qabul qilinmaydi",
+        "no_price": "narx yoʻq",
+        "above_cap": "chegaradan qimmat",
+        "rare_model": "noyob model"
+      },
+      "enabled": "Qabul qilamiz va beramiz",
+      "disabled": "Oʻchirilgan — yoqish"
+    },
+    "analytics": {
+      "title": "Analitika",
+      "hint": "Faollik, qaytishlar, birinchi depozitgacha yoʻl va kunlar boʻyicha pul. Hodisalar oʻzimizda saqlanadi, tashqi xizmatlarsiz.",
+      "period": "{{days}} kun",
+      "loading": "Hisoblanmoqda…",
+      "load_failed": "Analitikani yuklab boʻlmadi.",
+      "empty": "Hozircha maʼlumot yoʻq.",
+      "activity": "Faollik",
+      "activity_hint": "Faol oʻyinchi — ilovani ochgan yoki haqiqiy pulga tikish qilgan.",
+      "stickiness": "DAU / MAU",
+      "stickiness_hint": "Oylik auditoriyaning qancha qismi har kuni kiradi.",
+      "day1": "Qaytish D1",
+      "day7": "Qaytish D7",
+      "funnel": "Depozitgacha yoʻl",
+      "funnel_hint": "Oxirgi {{days}} kunda yaratilgan akkauntlar: har bir bosqichga nechtasi yetib kelgan.",
+      "steps": {
+        "signed_up": "Roʻyxatdan oʻtdi",
+        "opened": "Ilovani ochdi",
+        "onboarding": "Taʼlimni oʻtdi yoki yopdi",
+        "played_demo": "Demoda oʻynadi",
+        "deposit_opened": "Toʻldirishni ochdi",
+        "deposit_submitted": "«Toʻldirish»ni bosdi",
+        "deposited": "Toʻldirdi",
+        "bet_real": "Haqiqiy pul tikdi",
+        "deposited_twice": "Qayta toʻldirdi"
+      },
+      "money": "Davr ichidagi pul",
+      "deposited": "Toʻldirishlar",
+      "withdrawn": "Yechishlar",
+      "wagered": "Tikishlar",
+      "game_revenue": "Oʻyinlar daromadi",
+      "game_revenue_hint": "Tikishlar minus yutuqlar va qaytarishlar.",
+      "prizes": "Yechishlardan — oʻyin sovrinlari: {{value}}.",
+      "by_day": "Kunlar boʻyicha",
+      "day": "Kun",
+      "signups": "Roʻyxatdan oʻtganlar",
+      "depositors": "Toʻldirganlar",
+      "retention": "Roʻyxatdan oʻtish haftalari boʻyicha qaytishlar",
+      "retention_hint": "Hafta oʻyinchilarining roʻyxatdan oʻtgandan keyin 1-, 2-, 3- va 4-haftada qaytgan ulushi.",
+      "week": "Hafta",
+      "players": "Oʻyinchilar",
+      "bot": "Bot xabarlari",
+      "bot_hint": "Yetkazilmadi — oʻyinchi botni ishga tushirmagan yoki bloklagan. Ochdi — xabardagi tugma orqali ilovaga kirgan.",
+      "message": "Xabar",
+      "delivered": "Yetkazildi",
+      "refused": "Yetkazilmadi",
+      "opened": "Ochdi",
+      "messages": {
+        "raffle_ticket": "Yangi chipta",
+        "raffle_reminder": "Oʻyin haqida eslatma",
+        "raffle_won": "Oʻyinda gʻalaba",
+        "raffle_lost": "Oʻyin natijalari",
+        "raffle_rolled_over": "Oʻyin koʻchirildi",
+        "withdraw_done": "Yechish bajarildi",
+        "withdraw_rejected": "Yechish rad etildi",
+        "balance_reminder": "Balans haqida eslatma"
+      },
+      "events": "Hodisalar",
+      "event": "Hodisa",
+      "count": "Marta"
+    },
+    "stars": {
+      "title": "Market akkaunti yulduzlari",
+      "hint": "Sovgʻa berish uchun yulduzlar Fragment API orqali gʻaznadagi GRAM evaziga sotib olinadi. Avval narx, keyin toʻlov — pul faqat «Toʻlash» tugmasi bosilganda ketadi.",
+      "hint_stars_api": "Sovgʻa berish uchun yulduzlar Fragment Stars API orqali sotib olinadi: gʻazna buyurtma summasini alohida toʻlov hamyoniga oʻtkazadi, xizmat oʻsha hamyondan toʻlaydi, qoldiq gʻaznaga qaytadi. Avval narx, keyin toʻlov — pul faqat «Toʻlash» tugmasi bosilganda ketadi.",
+      "load_failed": "Yulduzlar holatini yuklab boʻlmadi.",
+      "failed": "Amalga oshmadi. Qayta urinib koʻring.",
+      "balance": "Akkauntdagi yulduzlar",
+      "needed_one": "Kutayotgan {{count}} ta yechish uchun kerak",
+      "needed_other": "Kutayotgan {{count}} ta yechish uchun kerak",
+      "treasury": "Gʻazna ({{version}})",
+      "treasury_usdt": "Gʻazna, USDT",
+      "payer": "Toʻlov hamyoni ({{version}}): {{address}} · {{gram}} · {{usdt}}. Uning seed iborasi xizmatga beriladi, shuning uchun unda faqat joriy buyurtma summasi turadi.",
+      "spent_today": "Bir sutkada sarflandi",
+      "wallet": "Gʻazna hamyoni: {{address}}. Yulduzlarni {{recipient}} oladi.",
+      "watched": "Depozitlar qabul qilinadigan manzillar: {{list}}.",
+      "amount": "Nechta yulduz",
+      "get_quote": "Narxni bilish",
+      "limits": "{{min}} ta yulduzdan; bir buyurtmaga {{order}} GRAM dan koʻp emas, komissiya {{fee}}% dan yuqori emas.",
+      "quote": "{{stars}} ⭐ — {{ton}} (bir yulduz {{per}} GRAM, komissiya {{fee}}%).",
+      "quote_usdt": "{{stars}} ⭐ — {{usdt}} USDT + {{fee_gram}} GRAM komissiya (bir yulduz {{per}} USDT, komissiya {{fee}}%).",
+      "valid_until": "Narx {{time}} gacha amal qiladi.",
+      "pay": "Toʻlash {{ton}}",
+      "confirm": "@{{recipient}} uchun {{stars}} ta yulduz gʻaznadan {{ton}} ga sotib olinsinmi?",
+      "paid": "Toʻlandi: {{stars}} ta yulduz akkauntga bir-ikki daqiqada keladi.",
+      "check": "Tekshirish",
+      "statuses": {
+        "quoted": "narx olindi",
+        "paying": "toʻlanmoqda",
+        "success": "toʻlandi",
+        "failed": "oʻtmadi",
+        "unknown": "natija noaniq — qayta toʻlamang",
+        "expired": "narx muddati oʻtdi"
+      }
+    },
+    "sections": {
+      "label": "Admin panel boʻlimlari",
+      "withdrawals": "Yechishlar",
+      "stars": "Yulduzlar",
+      "market": "Market",
+      "analytics": "Analitika",
+      "traffic": "Trafik"
+    }
+  },
+  "raffle": {
+    "loading": "Sovrinli oʻyin yuklanmoqda",
+    "kicker": "Hafta sovrini",
+    "prize_fallback": "Telegram sovgʻasi",
+    "value": "Telegram sovgʻasi ≈ {{value}} $",
+    "invite": "Doʻstni taklif qilish",
+    "copy": "Havolani nusxalash",
+    "copied": "Havola nusxalandi",
+    "share_text": "Men bilan oʻynashga kiring: har hafta Telegramda sovgʻa oʻynaymiz!",
+    "rolled_over": "Oʻtgan hafta chiptalar yetarli boʻlmadi, shuning uchun sovrin va barcha chiptalar shu sovrinli oʻyinga oʻtdi.",
+    "how": {
+      "title": "Chiptani qanday olish mumkin",
+      "invite": "Doʻstingizni oʻz havolangiz orqali taklif qiling.",
+      "play": "Doʻstingiz Telegram orqali kiradi, hisobni toʻldiradi va oʻyinlarda {{amount}} $ dan tikadi.",
+      "draw": "Siz chipta olasiz: 1 doʻst — 1 chipta. Chipta qancha koʻp boʻlsa, imkoniyat shuncha yuqori. Gʻolib Telegramda sovgʻa oladi.",
+      "rollover": "Kamida {{min}} ta chipta yigʻilsa, sovrinli oʻyin oʻtkaziladi. Aks holda sovrin va barcha chiptalar keyingi haftaga oʻtadi.",
+      "close": "Tushunarli"
+    },
+    "pending_one": "Yana {{count}} ta taklif qilingan doʻstingiz hali {{amount}} $ tikmadi: tikkanida chipta paydo boʻladi.",
+    "pending_other": "Yana {{count}} ta taklif qilingan doʻstingiz hali {{amount}} $ tikmadi: tikishganida chiptalar paydo boʻladi.",
+    "last": {
+      "winner": "Oʻtgan sovrinli oʻyin: {{prize}} sovrinini {{name}} yutdi.",
+      "you_won": "Oʻtgan sovrinli oʻyinda siz yutdingiz: {{prize}}! Sovgʻa tekshiruvdan soʻng Telegramga keladi.",
+      "rolled_over": "Oʻtgan sovrinli oʻyin koʻchirildi: chiptalar soni {{count}} ta edi."
+    },
+    "schedule": "{{date}} · {{left}} qoldi",
+    "left_days": "{{days}} kun {{hours}} soat",
+    "left_hours": "{{hours}} soat {{minutes}} daq",
+    "first_ticket": "1 ta taklif qilingan doʻst = 1 ta chipta. Birinchisini taklif qiling!",
+    "my_tickets_one": "{{count}} ta chipta",
+    "my_tickets_other": "{{count}} ta chipta",
+    "chance": "Imkoniyat {{chance}}%"
+  }
+}
