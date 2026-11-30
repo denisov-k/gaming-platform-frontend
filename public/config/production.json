@@ -1,13 +1,13 @@
 {
     "api": {
         "http": {
-            "baseURL": "https://x.testtty.ru/"
+            "baseURL": "/api/"
         },
         "telegram": {
-            "twaURL": "https://t.me/gg_platform_bot/start"
+            "twaURL": "https://t.me/podarix_game_bot"
         },
         "ton": {
-            "manifestURL": "https://x.testtty.ru/tonconnect-manifest.json"
+            "manifestURL": "https://podarix.tech/tonconnect-manifest.json"
         }
     },
     "auth": {

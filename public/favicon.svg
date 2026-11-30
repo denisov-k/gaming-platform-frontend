@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Podarix bot avatar: a rocket taking off over a night sky, in the
+       game's colours (white body, red fins, blue accent). Telegram crops
+       it to a circle, so everything important sits inside r=220. -->
+  <defs>
+    <radialGradient id="sky" cx="35%" cy="30%" r="85%">
+      <stop offset="0" stop-color="#1f4f8f"/>
+      <stop offset="0.55" stop-color="#0f2449"/>
+      <stop offset="1" stop-color="#070d1c"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#e9eef5"/>
+      <stop offset="1" stop-color="#b9c4d3"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4d5e"/>
+      <stop offset="1" stop-color="#b3122a"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6c2"/>
+      <stop offset="0.35" stop-color="#ffc23d"/>
+      <stop offset="1" stop-color="#ff6a00" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="window" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#9fe0ff"/>
+      <stop offset="0.5" stop-color="#3ea6d9"/>
+      <stop offset="1" stop-color="#14456b"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#sky)"/>
+
+  <!-- stars -->
+  <g fill="#ffffff">
+    <circle cx="110" cy="120" r="3" opacity="0.9"/>
+    <circle cx="160" cy="70" r="2" opacity="0.6"/>
+    <circle cx="395" cy="105" r="2.5" opacity="0.8"/>
+    <circle cx="430" cy="190" r="2" opacity="0.6"/>
+    <circle cx="90" cy="250" r="2" opacity="0.7"/>
+    <circle cx="140" cy="380" r="2.5" opacity="0.5"/>
+    <circle cx="420" cy="330" r="3" opacity="0.7"/>
+    <circle cx="300" cy="60" r="2" opacity="0.6"/>
+    <circle cx="370" cy="420" r="2" opacity="0.5"/>
+  </g>
+  <!-- a four-point sparkle -->
+  <path d="M392 150 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6 z" fill="#ffffff" opacity="0.9"/>
+  <path d="M128 172 l4 10 l10 4 l-10 4 l-4 10 l-4 -10 l-10 -4 l10 -4 z" fill="#9fe0ff" opacity="0.8"/>
+
+  <!-- the rocket, tilted up and to the right -->
+  <g transform="rotate(38 256 270)">
+    <!-- engine glow and flame -->
+    <ellipse cx="256" cy="420" rx="80" ry="95" fill="url(#glow)"/>
+    <path d="M222 352 Q256 520 290 352 Z" fill="url(#flame)"/>
+    <path d="M236 352 Q256 450 276 352 Z" fill="#ffd24a"/>
+    <path d="M245 352 Q256 410 267 352 Z" fill="#fffbe6"/>
+
+    <!-- fins -->
+    <path d="M206 270 L160 350 L206 335 Z" fill="url(#fin)"/>
+    <path d="M306 270 L352 350 L306 335 Z" fill="url(#fin)"/>
+
+    <!-- body -->
+    <path d="M256 92 C300 140 312 210 308 270 L306 340 L206 340 L204 270 C200 210 212 140 256 92 Z" fill="url(#body)"/>
+    <!-- nose cone -->
+    <path d="M256 92 C280 118 292 140 298 160 L214 160 C220 140 232 118 256 92 Z" fill="url(#fin)"/>
+    <!-- nozzle -->
+    <path d="M222 340 L290 340 L282 360 L230 360 Z" fill="#5b6575"/>
+
+    <!-- window -->
+    <circle cx="256" cy="222" r="30" fill="#1b2433"/>
+    <circle cx="256" cy="222" r="23" fill="url(#window)"/>
+    <ellipse cx="248" cy="213" rx="8" ry="5" fill="#ffffff" opacity="0.7"/>
+  </g>
+</svg>
