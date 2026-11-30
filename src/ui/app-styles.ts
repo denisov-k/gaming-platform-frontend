@@ -69,7 +69,7 @@ export const appLinkRowClass = "flex items-center justify-between gap-3 text-sm 
 // No border: the darker background sets it apart from the card, like the
 // asset buttons below it.
 export const appSegmentedClass = "grid gap-1.5 rounded-[10px] bg-[rgba(24,26,30,0.98)] p-1";
-export const appSegmentButtonBaseClass = "min-h-[48px] rounded-[8px] px-3 py-2 text-sm font-semibold transition-colors";
+export const appSegmentButtonBaseClass = "min-h-[48px] min-w-0 rounded-[8px] px-1 py-2 text-center text-sm font-semibold transition-colors";
 export const appSegmentButtonIdleClass = "text-[var(--color-muted)] hover:bg-[rgba(59,146,187,0.08)]";
 export const appSegmentButtonActiveClass = "bg-[rgba(59,146,187,0.16)] text-[var(--color-primary)] shadow-none";
 // A second-level switch (a choice inside the selected option, e.g. the

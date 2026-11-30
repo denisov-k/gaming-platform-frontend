@@ -14,6 +14,7 @@ import {ShadowContainer} from "@/ui/shadow-container";
 import { AmountInput } from "@/ui/amount-input";
 import { isApiError } from '@/services/ApiError';
 import { getTelegramWebApp } from '@/utils/telegram';
+import { track } from '@/utils/analytics';
 import {
   appFieldGroupClass,
   appFieldLabelClass,
@@ -32,7 +33,7 @@ import {
   appTitleClass,
 } from "@/ui/app-styles";
 
-const methods: WithdrawMethod[] = ['cryptobot', 'ton', 'gift'];
+const methods: WithdrawMethod[] = ['cryptobot', 'ton', 'gift', 'stars'];
 
 // Telegram's own artwork for the gift, served through the platform API. Falls
 // back to the gift's emoji if the picture is missing or fails to load.
@@ -104,6 +105,11 @@ function getUnavailableReasonKey(method: WithdrawMethod, options: WithdrawOption
     return 'wallet.withdraw.info.telegram_required';
   }
 
+  // Stars go to a @username, and the player has none.
+  if (method === 'stars' && options.methods.stars.configured && !options.methods.stars.username) {
+    return 'wallet.withdraw.info.stars_username';
+  }
+
   // Telegram answered, but has nothing sellable on offer at the moment.
   if (method === 'gift' && options.methods.gift.configured && options.methods.gift.gifts.length === 0 && !(options.methods.gift.market_collections?.length)) {
     return 'wallet.withdraw.info.gift_empty';
@@ -113,6 +119,11 @@ function getUnavailableReasonKey(method: WithdrawMethod, options: WithdrawOption
 }
 
 export function WithdrawForm() {
+  // Analytics: the withdrawal form was opened.
+  useEffect(() => {
+    track('withdraw_open');
+  }, []);
+
   const { t } = useTranslation();
   const { user, checkAuth } = useAuth();
   const connectedTonAddress = useTonAddress();
@@ -124,6 +135,7 @@ export function WithdrawForm() {
   // The method the player picked; until then a default is shown at once.
   const [pickedMethod, setMethod] = useState<WithdrawMethod | null>(null);
   const [withdrawValue, setWithdrawValue] = useState(10);
+  const [starsValue, setStarsValue] = useState(100);
   const [selectedGiftId, setSelectedGiftId] = useState<string | null>(null);
   const [options, setOptions] = useState<WithdrawOptionsResponse | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -197,7 +209,10 @@ export function WithdrawForm() {
     setCollectionGifts(null);
     setSelectedGiftId(null);
   };
-  const amountMethod = method === null || method === 'gift' ? null : options?.methods[method] ?? null;
+  const amountMethod = method === null || method === 'gift' || method === 'stars' ? null : options?.methods[method] ?? null;
+  const starsMethod = options?.methods.stars ?? null;
+  // What the Stars cost, in dollars (rounded up to a cent, as the server does).
+  const starsCost = starsMethod ? Math.ceil(starsValue * starsMethod.usd_per_star * 100 - 1e-9) / 100 : 0;
   const minAmount = amountMethod?.min ?? 0.01;
   // Before the options arrive, TON and (for Telegram accounts) USDT are
   // assumed available so the form is usable at once; gifts need the list.
@@ -221,7 +236,22 @@ export function WithdrawForm() {
     setMessage('');
     setChatAccount(null);
 
-    if (method === 'gift') {
+    if (method === 'stars') {
+      if (!starsMethod || !Number.isInteger(starsValue) || starsValue < starsMethod.min || starsValue > starsMethod.max) {
+        showWarning(t('wallet.withdraw.errors.stars_range', { min: starsMethod?.min ?? 50, max: starsMethod?.max ?? 5000 }));
+        return;
+      }
+
+      if (user && starsCost > user.balance) {
+        showWarning(t('wallet.withdraw.errors.exceeds_balance'));
+        return;
+      }
+
+      if ((wagerRemaining > 0 || starsHold > 0) && starsCost > withdrawable) {
+        showWarning(holdWarning());
+        return;
+      }
+    } else if (method === 'gift') {
       if (!selectedGift) {
         showWarning(t('wallet.withdraw.errors.select_gift'));
         return;
@@ -232,8 +262,8 @@ export function WithdrawForm() {
         return;
       }
 
-      if (wagerRemaining > 0 && selectedGift.price > withdrawable) {
-        showWarning(t('wallet.withdraw.errors.wager', { amount: wagerRemaining.toFixed(2) }));
+      if ((wagerRemaining > 0 || starsHold > 0) && selectedGift.price > withdrawable) {
+        showWarning(holdWarning());
         return;
       }
     } else {
@@ -252,8 +282,8 @@ export function WithdrawForm() {
         return;
       }
 
-      if (wagerRemaining > 0 && withdrawValue > withdrawable) {
-        showWarning(t('wallet.withdraw.errors.wager', { amount: wagerRemaining.toFixed(2) }));
+      if ((wagerRemaining > 0 || starsHold > 0) && withdrawValue > withdrawable) {
+        showWarning(holdWarning());
         return;
       }
     }
@@ -261,7 +291,9 @@ export function WithdrawForm() {
     try {
       setIsSubmitting(true);
 
-      if (method === 'gift' && selectedGift) {
+      if (method === 'stars') {
+        await TransactionsService.withdraw({ method: 'stars', stars: starsValue });
+      } else if (method === 'gift' && selectedGift) {
         await TransactionsService.withdraw({ method: 'gift', giftId: selectedGift.id });
       } else if (method === 'cryptobot') {
         await TransactionsService.withdraw({ method: 'cryptobot', value: withdrawValue });
@@ -306,7 +338,14 @@ export function WithdrawForm() {
 
   // A deposit by gift is bet once before it can be withdrawn.
   const wagerRemaining = options?.wager_remaining ?? 0;
-  const withdrawable = Math.max((user?.balance ?? 0) - wagerRemaining, 0);
+  // Deposited in Stars recently: can be bet, not yet withdrawn.
+  const starsHold = options?.stars_hold?.amount ?? 0;
+  const starsHoldUntil = options?.stars_hold?.until ? new Date(options.stars_hold.until) : null;
+  const withdrawable = Math.max((user?.balance ?? 0) - wagerRemaining - starsHold, 0);
+  // Over what can leave now: the reason the player will see.
+  const holdWarning = () => (starsHold > 0
+    ? t('wallet.withdraw.errors.stars_hold', { available: withdrawable.toFixed(2) })
+    : t('wallet.withdraw.errors.wager', { amount: wagerRemaining.toFixed(2) }));
 
   // The gift grid speaks for itself; it only needs a note when it is unavailable.
   const infoText = method === null
@@ -315,7 +354,9 @@ export function WithdrawForm() {
     ? t(getUnavailableReasonKey(method, options))
     : method === 'gift'
       ? ''
-      : t(`wallet.withdraw.info.${method}`);
+      : method === 'stars'
+        ? t('wallet.withdraw.info.stars', { username: starsMethod?.username ?? '' })
+        : t(`wallet.withdraw.info.${method}`);
 
   const estimateText = amountMethod
     ? amountMethod.estimate !== null && amountMethod.estimate > 0
@@ -338,7 +379,7 @@ export function WithdrawForm() {
           <span className={appInfoTextClass}>{t('wallet.withdraw.loading')}</span>
         ) : (
         <>
-        <div className={`${appSegmentedClass} grid-cols-3`}>
+        <div className={`${appSegmentedClass} grid-cols-4`}>
           {methods.map((item) => (
             <button
               key={item}
@@ -350,6 +391,13 @@ export function WithdrawForm() {
             </button>
           ))}
         </div>
+        {starsHold > 0 && starsHoldUntil ? (
+          <div className={appMutedPanelClass}>
+            <span className={appSubtitleClass}>
+              {t('wallet.withdraw.info.stars_hold', { amount: starsHold.toFixed(2), date: starsHoldUntil.toLocaleDateString(), available: withdrawable.toFixed(2) })}
+            </span>
+          </div>
+        ) : null}
         {wagerRemaining > 0 ? (
           <div className={appMutedPanelClass}>
             <span className={appSubtitleClass}>
@@ -422,6 +470,28 @@ export function WithdrawForm() {
                   )}
                 </div>
               </div>
+            ) : method === 'stars' ? (
+              <label className={appFieldGroupClass}>
+                <span className={appFieldLabelClass}>{t('wallet.withdraw.fields.stars')}</span>
+                <div className="relative">
+                  <AmountInput
+                    className={appInputClassName('pr-9')}
+                    decimals={0}
+                    placeholder={t('wallet.withdraw.fields.stars')}
+                    value={starsValue}
+                    onValueChange={setStarsValue}
+                  />
+                  <span
+                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-sm"
+                    aria-hidden="true"
+                  >
+                    ⭐
+                  </span>
+                </div>
+                <span className={appInfoTextClass}>
+                  {starsMethod ? t('wallet.withdraw.stars_cost', { amount: starsCost.toFixed(2), per: starsMethod.usd_per_star }) : ''}
+                </span>
+              </label>
             ) : (
               <label className={appFieldGroupClass}>
                 <span className={appFieldLabelClass}>{t('wallet.withdraw.fields.amount')}</span>

@@ -15,8 +15,8 @@ import {
 // example ones an admin typed by hand) are shown as they are.
 const KNOWN_REASONS = new Set([
   'registration', 'purchase', 'win', 'return', 'rake', 'rakeback', 'agency',
-  'transfer', 'task', 'deposit', 'deposit_wallet', 'deposit_cryptobot', 'deposit_gift',
-  'withdraw', 'withdraw_refund',
+  'transfer', 'task', 'deposit', 'deposit_wallet', 'deposit_cryptobot', 'deposit_gift', 'deposit_chain',
+  'withdraw', 'withdraw_refund', 'deposit_refund',
 ]);
 
 function formatTransactionReason(transaction: TransactionDto, t: ReturnType<typeof useTranslation>['t']) {
@@ -28,7 +28,7 @@ function formatTransactionReason(transaction: TransactionDto, t: ReturnType<type
 
   if (reason === 'withdraw') {
     const method = transaction.reason_data?.method;
-    return t(`wallet.history.reasons.withdraw_${method === 'cryptobot' || method === 'gift' ? method : 'ton'}`);
+    return t(`wallet.history.reasons.withdraw_${method === 'cryptobot' || method === 'gift' || method === 'stars' ? method : 'ton'}`);
   }
 
   return KNOWN_REASONS.has(reason) ? t(`wallet.history.reasons.${reason}`) : reason;

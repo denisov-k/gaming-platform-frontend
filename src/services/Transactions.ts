@@ -29,6 +29,8 @@ export interface DepositQuoteResponse {
   usdAmount: number;
   updatedAt: string | null;
   ratesAvailable?: boolean;
+  // The share of the Crypto Bot amounts that is Crypto Pay's fee (paid by the player).
+  cryptobotFeePercent?: number;
   methods: {
     stars: {
       amount: number;
@@ -77,12 +79,13 @@ export interface WalletConnectPayload {
   walletStateInit: string;
 }
 
-export type WithdrawMethod = 'ton' | 'cryptobot' | 'gift';
+export type WithdrawMethod = 'ton' | 'cryptobot' | 'gift' | 'stars';
 
 export type WithdrawPayload =
   | { method: 'ton'; value: number; address: string }
   | { method: 'cryptobot'; value: number }
-  | { method: 'gift'; giftId: string };
+  | { method: 'gift'; giftId: string }
+  | { method: 'stars'; stars: number };
 
 export interface WithdrawGift {
   id: string;
@@ -124,6 +127,8 @@ export interface WithdrawOptionsResponse {
   // Still to be bet before the whole balance can be withdrawn (deposits by
   // gift are bet once first).
   wager_remaining?: number;
+  // Deposited in Stars recently: can be bet, withdrawn from `until`.
+  stars_hold?: { amount: number; until: string | null };
   methods: {
     ton: WithdrawAmountMethod;
     cryptobot: WithdrawAmountMethod & { configured: boolean };
@@ -137,6 +142,16 @@ export interface WithdrawOptionsResponse {
       // Collections on Telegram's market; their models are loaded with
       // getMarketGifts when the player opens one.
       market_collections?: MarketCollectionOption[];
+    };
+    // Stars bought on Fragment for the player's @username.
+    stars: {
+      available: boolean;
+      configured: boolean;
+      // Null: the player has no @username in Telegram.
+      username: string | null;
+      min: number;
+      max: number;
+      usd_per_star: number;
     };
   };
 }
@@ -239,7 +254,44 @@ const prefetchGiftDeposit = () => {
   getPlayerDepositGifts().catch(() => {});
 };
 
+// USDT straight to the player's own address (on-chain).
+export interface ChainDepositNetwork {
+  network: 'bsc' | 'tron';
+  token: string;
+  label: string;
+  title: string;
+  available: boolean;
+  // Switched on but not set up yet: shown, without an address.
+  coming_soon?: boolean;
+  confirmations: number | null;
+}
+
+export interface ChainDepositOptions {
+  min_usdt: number;
+  networks: ChainDepositNetwork[];
+}
+
+export interface ChainDepositAddress {
+  network: 'bsc' | 'tron';
+  token: string;
+  label: string;
+  title: string;
+  address: string;
+  min_usdt: number;
+  confirmations: number | null;
+  // Below the minimum a payment may be lost (a provider's rule), not just wait.
+  below_min_lost?: boolean;
+}
+
+const getChainDepositOptions = async (): Promise<ChainDepositOptions> =>
+  transport.request('/transactions/deposit/chain', {}, 'get').then((res) => res.data);
+
+const getChainDepositAddress = async (network: ChainDepositNetwork['network']): Promise<ChainDepositAddress> =>
+  transport.request('/transactions/deposit/chain/address', { network }, 'post').then((res) => res.data);
+
 const transactionsService = {
+  getChainDepositOptions,
+  getChainDepositAddress,
   createDepositInvoice,
   getGiftDepositInfo,
   getPlayerDepositGifts,

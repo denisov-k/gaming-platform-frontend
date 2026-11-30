@@ -2,8 +2,12 @@ import { useEffect, useState } from 'react';
 import { beginCell } from '@ton/core';
 import { useTonAddress, useTonConnectUI, useTonWallet } from '@tonconnect/ui-react';
 import { Star } from 'lucide-react';
+import { track } from '@/utils/analytics';
+import AuthService from '@/services/Auth';
 
 import TransactionsService, {
+  type ChainDepositAddress,
+  type ChainDepositNetwork,
   type DepositQuoteResponse,
   type GiftDepositInfo,
   type PlayerDepositGifts,
@@ -32,7 +36,15 @@ import {
   appTitleClass,
 } from "@/ui/app-styles";
 
-function scheduleWalletRefresh(checkAuth: () => Promise<void>) {
+// After a payment is started: refresh the balance and history now and a few
+// times soon, then keep checking the balance (cheap) every few seconds until
+// the money arrives. Paying in another app (Crypto Bot, a wallet) can take
+// minutes, and the server credits it only once the provider confirms it.
+const WATCH_EVERY_MS = 6000;
+const WATCH_FOR_MS = 10 * 60_000;
+let walletWatch: ReturnType<typeof setInterval> | null = null;
+
+function scheduleWalletRefresh(checkAuth: () => Promise<void>, startBalance?: number) {
   const refresh = () => {
     void checkAuth();
     window.dispatchEvent(new CustomEvent('wallet:history-updated'));
@@ -41,23 +53,136 @@ function scheduleWalletRefresh(checkAuth: () => Promise<void>) {
   refresh();
   window.setTimeout(refresh, 1500);
   window.setTimeout(refresh, 4000);
-  window.setTimeout(refresh, 9000);
+
+  if (walletWatch) clearInterval(walletWatch);
+  const until = Date.now() + WATCH_FOR_MS;
+  walletWatch = setInterval(() => {
+    if (Date.now() > until) {
+      if (walletWatch) clearInterval(walletWatch);
+      walletWatch = null;
+      return;
+    }
+    // While the app is in the background (paying in Crypto Bot) there is no
+    // one to show it to; coming back refreshes at once (see App).
+    if (document.visibilityState === 'hidden') return;
+
+    AuthService.refreshBalance()
+      .then((next) => {
+        if (next && startBalance !== undefined && next.balance > startBalance) {
+          refresh();
+          if (walletWatch) clearInterval(walletWatch);
+          walletWatch = null;
+        }
+      })
+      .catch(() => undefined);
+  }, WATCH_EVERY_MS);
 }
 
 type DepositMethod = 'stars' | 'wallet' | 'cryptobot' | 'gift';
 type CryptoAsset = 'TON' | 'USDT' | 'TRX';
 
 // USDT first: a stable price, the most common way to top up.
-const cryptoAssets: CryptoAsset[] = ['USDT', 'TON', 'TRX'];
 
-export function DepositForm() {
+interface DepositFormProps {
+  // What a bet in the game lacks: offered first and filled in.
+  suggestedAmount?: number | null;
+  // Where the window was opened from, for analytics ("wallet", "game_bet"...).
+  entry?: string;
+}
+
+export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: DepositFormProps = {}) {
   const { t } = useTranslation();
   const { user, checkAuth } = useAuth();
 
-  const [balanceAmount, setBalanceAmount] = useState(50);
+  // Analytics: where the window was opened from (the wallet, the game).
+  useEffect(() => {
+    track('deposit_open', { entry, suggested: suggestedAmount ?? undefined });
+    // Once per opening.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const chooseMethod = (next: DepositMethod) => {
+    if (next !== method) track('deposit_method', { method: next, entry });
+    setMethod(next);
+  };
+
+  // Opened from a bet that lacks money: that sum is filled in. No one-tap
+  // amounts: players took them for fixed prices.
+  const [balanceAmount, setBalanceAmount] = useState(suggestedAmount && suggestedAmount > 0 ? suggestedAmount : 50);
   // Crypto Bot is the main way to top up: first in the list and open by default.
   const [method, setMethod] = useState<DepositMethod>('cryptobot');
   const [cryptoAsset, setCryptoAsset] = useState<CryptoAsset>('USDT');
+  // The wallet tab: TON through TON Connect, or USDT to the player's own
+  // address in a network (only the networks the server offers).
+  const [walletAsset, setWalletAsset] = useState<'TON' | ChainDepositNetwork['network']>('TON');
+  const [chainNetworks, setChainNetworks] = useState<ChainDepositNetwork[]>([]);
+  const [chainAddress, setChainAddress] = useState<ChainDepositAddress | null>(null);
+  const [chainState, setChainState] = useState<'idle' | 'loading' | 'failed'>('idle');
+  const isChainDeposit = method === 'wallet' && walletAsset !== 'TON';
+  // The tabs: first the currency the player has, then where it is.
+  type Currency = 'USDT' | 'TON' | 'stars' | 'gift';
+  type UsdtSource = 'cryptobot' | ChainDepositNetwork['network'];
+  const [currency, setCurrency] = useState<Currency>('USDT');
+  const [usdtSource, setUsdtSource] = useState<UsdtSource>('cryptobot');
+  const [tonSource, setTonSource] = useState<'cryptobot' | 'wallet'>('cryptobot');
+
+  useEffect(() => {
+    TransactionsService.getChainDepositOptions()
+      .then((options) => setChainNetworks(options.networks.filter((network) => network.available || network.coming_soon)))
+      .catch(() => setChainNetworks([]));
+  }, []);
+
+  const chooseWalletAsset = (next: 'TON' | ChainDepositNetwork['network']) => {
+    setWalletAsset(next);
+    setMessage('');
+    if (next === 'TON' || chainAddress?.network === next) return;
+    // Not set up yet: the tab says so, no address is asked for.
+    if (chainNetworks.find((network) => network.network === next)?.coming_soon) return;
+    track('deposit_method', { method: `chain_${next}`, entry });
+    setChainState('loading');
+    TransactionsService.getChainDepositAddress(next)
+      .then((address) => {
+        setChainAddress(address);
+        setChainState('idle');
+      })
+      .catch(() => setChainState('failed'));
+  };
+  const chooseUsdtSource = (next: UsdtSource) => {
+    setUsdtSource(next);
+    if (next === 'cryptobot') {
+      chooseMethod('cryptobot');
+      setCryptoAsset('USDT');
+    } else {
+      chooseMethod('wallet');
+      chooseWalletAsset(next);
+    }
+  };
+
+  const chooseTonSource = (next: 'cryptobot' | 'wallet') => {
+    setTonSource(next);
+    if (next === 'cryptobot') {
+      chooseMethod('cryptobot');
+      setCryptoAsset('TON');
+    } else {
+      chooseMethod('wallet');
+      setWalletAsset('TON');
+    }
+    setMessage('');
+  };
+
+  const chooseCurrency = (next: Currency) => {
+    setCurrency(next);
+    setMessage('');
+    if (next === 'stars' || next === 'gift') chooseMethod(next);
+    else if (next === 'USDT') chooseUsdtSource(usdtSource);
+    else chooseTonSource(tonSource);
+  };
+
+  // Where USDT can come from: Crypto Bot, then the networks the server
+  // offers (TRON first).
+  const usdtSources: Array<{ key: UsdtSource; label: string }> = [
+    { key: 'cryptobot', label: 'Crypto Bot' },
+    ...chainNetworks.map((network) => ({ key: network.network as UsdtSource, label: network.label })),
+  ];
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessageText] = useState('');
   const [messageTone, setMessageTone] = useState<'success' | 'warning'>('warning');
@@ -111,7 +236,7 @@ export function DepositForm() {
   const paymentPreview = getPaymentPreview(method, balanceAmount, cryptoAsset, quote, t);
   const infoText = method === 'stars'
     ? (canUseInvoice ? '' : t('wallet.deposit.info.stars_unavailable'))
-    : method === 'wallet'
+    : method === 'wallet' && walletAsset === 'TON'
       ? (canUseTonWallet
         ? t('wallet.deposit.info.wallet_connected', { address: shortenAddress(tonAddress || user?.wallet?.address || '') })
         : t('wallet.deposit.info.wallet_disconnected'))
@@ -181,7 +306,7 @@ export function DepositForm() {
         telegramWebApp.openInvoice(invoice.invoiceUrl, (status) => {
           if (status === 'paid' || status === 'pending') {
             setMessage(t('wallet.deposit.messages.payment_received'), 'success');
-            scheduleWalletRefresh(checkAuth);
+            scheduleWalletRefresh(checkAuth, user?.balance);
             return;
           }
 
@@ -236,7 +361,7 @@ export function DepositForm() {
 
       openUrl(invoiceUrl);
       setMessage(t('wallet.deposit.messages.cryptobot_opened', { asset: cryptoAsset }), 'success');
-      scheduleWalletRefresh(checkAuth);
+      scheduleWalletRefresh(checkAuth, user?.balance);
     } catch (error) {
       if (isApiError(error)) {
         setMessage(error.message);
@@ -284,7 +409,7 @@ export function DepositForm() {
       });
 
       setMessage(t('wallet.deposit.messages.wallet_sent'), 'success');
-      scheduleWalletRefresh(checkAuth);
+      scheduleWalletRefresh(checkAuth, user?.balance);
     } catch (error) {
       if (isApiError(error)) {
         setMessage(error.message);
@@ -297,6 +422,8 @@ export function DepositForm() {
   };
 
   const handleDeposit = async () => {
+    track('deposit_submit', { method, amount: balanceAmount, entry });
+
     if (method === 'wallet') {
       await handleWalletDeposit();
       return;
@@ -315,10 +442,10 @@ export function DepositForm() {
       <div id="deposit-form" className={appSectionClass}>
         <span className={appTitleClass}>{t('wallet.deposit.title')}</span>
         <div className={`${appSegmentedClass} grid-cols-4`}>
-          <button className={appSegmentButtonClassName(method === 'cryptobot')} type="button" onClick={() => setMethod('cryptobot')}>{t('wallet.deposit.methods.cryptobot')}</button>
-          <button className={appSegmentButtonClassName(method === 'stars')} type="button" onClick={() => setMethod('stars')}>{t('wallet.deposit.methods.stars')}</button>
-          <button className={appSegmentButtonClassName(method === 'wallet')} type="button" onClick={() => setMethod('wallet')}>{t('wallet.deposit.methods.wallet')}</button>
-          <button className={appSegmentButtonClassName(method === 'gift')} type="button" onClick={() => setMethod('gift')}>{t('wallet.deposit.methods.gift')}</button>
+          <button className={appSegmentButtonClassName(currency === 'USDT')} type="button" onClick={() => chooseCurrency('USDT')}>{t('wallet.deposit.currencies.usdt')}</button>
+          <button className={appSegmentButtonClassName(currency === 'TON')} type="button" onClick={() => chooseCurrency('TON')}>{t('wallet.deposit.currencies.ton')}</button>
+          <button className={appSegmentButtonClassName(currency === 'gift')} type="button" onClick={() => chooseCurrency('gift')}>{t('wallet.deposit.currencies.gift')}</button>
+          <button className={appSegmentButtonClassName(currency === 'stars')} type="button" onClick={() => chooseCurrency('stars')}>{t('wallet.deposit.currencies.stars')}</button>
         </div>
         {method === 'gift' && !canDepositGift ? (
           // Always a tab, as the other methods; says so when it cannot be used.
@@ -397,27 +524,47 @@ export function DepositForm() {
           </div>
         ) : (
         <div className="flex flex-col gap-3">
-          {method === 'cryptobot' ? (
-            <div className={`${appSegmentedClass} grid-cols-3`}>
-              {cryptoAssets.map((asset) => (
+          {currency === 'USDT' && usdtSources.length > 1 ? (
+            <div className={`${appSegmentedClass} ${usdtSources.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
+              {usdtSources.map((source) => (
                 <button
-                  key={asset}
-                  className={appCompactSegmentButtonClassName(cryptoAsset === asset)}
+                  key={source.key}
+                  className={appCompactSegmentButtonClassName(usdtSource === source.key)}
                   type="button"
-                  onClick={() => setCryptoAsset(asset)}
+                  onClick={() => chooseUsdtSource(source.key)}
                 >
-                  {asset}
+                  {source.label}
                 </button>
               ))}
             </div>
           ) : null}
+          {currency === 'TON' ? (
+            <div className={`${appSegmentedClass} grid-cols-2`}>
+              <button className={appCompactSegmentButtonClassName(tonSource === 'cryptobot')} type="button" onClick={() => chooseTonSource('cryptobot')}>
+                {t('wallet.deposit.sources.cryptobot')}
+              </button>
+              <button className={appCompactSegmentButtonClassName(tonSource === 'wallet')} type="button" onClick={() => chooseTonSource('wallet')}>
+                {t('wallet.deposit.sources.ton_wallet')}
+              </button>
+            </div>
+          ) : null}
+          {isChainDeposit ? (
+            chainNetworks.find((network) => network.network === walletAsset)?.coming_soon ? (
+              <span className={appInfoTextClass}>
+                {t('wallet.deposit.chain.coming_soon', { label: chainNetworks.find((network) => network.network === walletAsset)?.label })}
+              </span>
+            ) : (
+              <ChainAddressPanel state={chainState} address={chainAddress?.network === walletAsset ? chainAddress : null} />
+            )
+          ) : (
+          <>
           <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
             <label className={appFieldGroupClass}>
               <span className={appFieldLabelClass}>{t('wallet.deposit.fields.balance_amount')}</span>
               <div className="relative">
                 <AmountInput
                   className={appInputClassName('pr-9')}
-                  decimals={0}
+                  decimals={2}
                   placeholder={t('wallet.deposit.fields.balance_amount')}
                   value={balanceAmount}
                   onValueChange={(value) => setBalanceAmount(normalizeBalanceAmount(String(value)))}
@@ -462,6 +609,8 @@ export function DepositForm() {
                 ? t('wallet.shared.connect_ton')
                 : t('wallet.deposit.deposit')}
           </button>
+          </>
+          )}
         </div>
         )}
         {/* A note only where the player has something to do or should know:
@@ -474,6 +623,51 @@ export function DepositForm() {
         {message ? <span className={messageTone === 'success' ? appStatusSuccessClass : appStatusWarningClass}>{message}</span> : null}
       </div>
     </ShadowContainer>
+  );
+}
+
+// The player's permanent USDT address in a network: copy it, paste it in
+// the exchange's withdrawal form. Credited by the server when it arrives.
+function ChainAddressPanel({ state, address }: { state: 'idle' | 'loading' | 'failed'; address: ChainDepositAddress | null }) {
+  const { t } = useTranslation();
+  const [copied, setCopied] = useState(false);
+
+  if (state === 'failed') return <span className={appInfoTextClass}>{t('wallet.deposit.chain.failed')}</span>;
+  if (!address) return <span className={appInfoTextClass}>{t('wallet.deposit.chain.loading')}</span>;
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(address.address);
+    } catch {
+      // Older webviews: select-and-copy through a hidden field.
+      const field = document.createElement('textarea');
+      field.value = address.address;
+      document.body.appendChild(field);
+      field.select();
+      document.execCommand('copy');
+      field.remove();
+    }
+    track('deposit_chain_copy', { network: address.network });
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-1.5">
+        <span className={appFieldLabelClass}>{t('wallet.deposit.chain.address_title', { title: address.title, label: address.label })}</span>
+        <div className="flex items-center gap-2 rounded-[10px] bg-[rgba(24,26,30,0.98)] px-3.5 py-3">
+          <span className="min-w-0 flex-1 break-all font-mono text-sm text-white">{address.address}</span>
+          <button className={appCompactSegmentButtonClassName(copied)} type="button" onClick={() => void copy()}>
+            {copied ? t('wallet.deposit.chain.copied') : t('wallet.deposit.chain.copy')}
+          </button>
+        </div>
+      </div>
+      {/* The terms; the network is in the label above the address. */}
+      <span className={`text-sm ${address.below_min_lost ? 'text-[#f5b400]' : 'text-[var(--color-muted)]'}`}>
+        {t(address.below_min_lost ? 'wallet.deposit.chain.terms_lost' : 'wallet.deposit.chain.terms', { min: address.min_usdt })}
+      </span>
+    </div>
   );
 }
 
@@ -505,14 +699,15 @@ function PlayerGiftPicture({ gift }: { gift: PlayerGift }) {
   );
 }
 
+// In cents, at least 1 (the server does the same).
 function normalizeBalanceAmount(value: string) {
-  const amount = Math.round(Number(value));
+  const amount = Math.round(Number(value) * 100) / 100;
 
   if (!Number.isFinite(amount) || amount <= 0) {
     return 1;
   }
 
-  return amount;
+  return Math.max(1, amount);
 }
 
 function getPaymentPreview(
@@ -543,7 +738,10 @@ function getPaymentPreview(
         displayValue: cryptoQuote
           ? `${formatDisplayAmount(cryptoQuote.amount)} ${cryptoQuote.currency}`
           : t('wallet.deposit.fields.quote_unavailable'),
-        label: t('wallet.deposit.fields.pay_amount'),
+        // The player pays Crypto Pay's fee on top: said where the sum is shown.
+        label: quote.cryptobotFeePercent
+          ? t('wallet.deposit.fields.pay_amount_fee', { fee: quote.cryptobotFeePercent })
+          : t('wallet.deposit.fields.pay_amount'),
       };
     }
 

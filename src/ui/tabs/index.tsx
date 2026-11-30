@@ -56,7 +56,7 @@ const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
         tab.content ? (
           <div
             key={`${tab.title}-${index}`}
-            className={cn('flex min-h-0 w-full flex-1 flex-col overflow-auto pt-1', activeIndex !== index && 'hidden')}
+            className={cn('flex min-h-0 w-full flex-1 flex-col gap-2 overflow-auto pt-1', activeIndex !== index && 'hidden')}
           >
             {tab.content}
           </div>
