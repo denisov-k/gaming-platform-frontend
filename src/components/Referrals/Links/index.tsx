@@ -8,100 +8,89 @@ import { getTelegramWebApp } from "@/utils/telegram";
 import {
   appActionIconButtonClass,
   appEmptyStateClass,
-  appKickerClass,
-  appSubtitleClass,
+  appHintTextClass,
+  appSectionClass,
   appStatusSuccessClass,
   appStatusWarningClass,
-  appTableHeaderClass,
-  appTableRowClass,
   appTitleClass,
 } from "@/ui/app-styles";
 
-
 type LinksProps = {
   isSuperAgent: boolean;
+  // Changes when a link is created: the list is read again.
+  reloadKey?: number;
 }
 
-export const Links: FC<LinksProps> = ({ isSuperAgent }) => {
+// The links made so far, newest first: what each gives, and buttons to send
+// or copy it.
+export const Links: FC<LinksProps> = ({ isSuperAgent, reloadKey = 0 }) => {
   const { t } = useTranslation();
 
   const baseUrl = Config.data?.api.telegram.twaURL;
   const telegramWebApp = getTelegramWebApp();
 
-  const [linksList, setLinksList] = useState<ReferralLinkRow[]>([]);
-  const [urlsList, setUrlsList] = useState<string[]>([]);
+  const [links, setLinks] = useState<ReferralLinkRow[] | null>(null);
   const [message, setMessage] = useState('');
   const [messageTone, setMessageTone] = useState<'success' | 'warning'>('success');
 
+  const urlOf = (link: ReferralLinkRow) => `${baseUrl}?startapp=x${link.id}`;
+
   const handleCopy = (url: string) => {
-    navigator.clipboard.writeText(url);
+    void navigator.clipboard.writeText(url);
     setMessage(t('frens.links.messages.copied'));
     setMessageTone('success');
   };
 
   const handleShare = (url: string) => {
-    const text = "";
-
     if (!telegramWebApp) {
       setMessage(t('frens.links.messages.telegram_only'));
       setMessageTone('warning');
       return;
     }
-
-    telegramWebApp.openTelegramLink('https://t.me/share/url?url=' + url + '&text=' + text);
-    setMessage(t('frens.links.messages.share_opened'));
-    setMessageTone('success');
+    telegramWebApp.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(url));
+    setMessage('');
   };
 
   useEffect(() => {
     getLinks(isSuperAgent ? LinkType.Agent : LinkType.Player).then((list) => {
-      setLinksList(list);
-      setUrlsList(list.map((link) => `${baseUrl}?startapp=x${link.id}`));
-      setMessage('');
+      setLinks([...list].sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()));
     }).catch((error) => {
       console.error('Failed to load referral links:', error);
-      setLinksList([]);
-      setUrlsList([]);
+      setLinks([]);
       setMessage(t('frens.links.messages.load_failed'));
       setMessageTone('warning');
     });
-  }, [baseUrl, isSuperAgent, t]);
+  }, [isSuperAgent, reloadKey, t]);
 
   return (
-    <div className="flex flex-col gap-3 text-sm text-white">
-      <div className="flex flex-col gap-1">
-        <span className={appKickerClass}>{t('frens.links.kicker')}</span>
-        <span className={appTitleClass}>{t('frens.links.title')}</span>
-        <span className={appSubtitleClass}>{t('frens.links.subtitle')}</span>
-      </div>
-      <div className={`${appTableHeaderClass} hidden md:grid md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto]`}>
-        <div>{ t('frens.links.created_at') }</div>
-        { !isSuperAgent ? <div>{ t('frens.links.rakeback') }</div> : null }
-        { isSuperAgent ? <div>{ t('frens.links.commission') }</div> : null }
-        { !isSuperAgent ? <div>{ t('frens.links.reusable') }</div> : null }
-        <div></div>
-      </div>
-      {
-        (linksList.length > 0 ? linksList.map((link, index: number) => (
-          <div className={`${appTableRowClass} grid gap-2 px-1.5 py-2 md:grid-cols-[minmax(0,2fr)_repeat(2,minmax(0,1fr))_auto] md:items-center`} key={link.id}>
-            <div className="space-y-0.5">
-              <div className={`${appKickerClass} md:hidden`}>{ t('frens.links.created_at') }</div>
-              <div>{ (new Date(link.created_at)).toLocaleString() }</div>
-            </div>
-            { !isSuperAgent ? <div className="space-y-0.5"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.rakeback') }</div><div>{link.rakeback}</div></div> : null }
-            { isSuperAgent ? <div className="space-y-0.5"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.commission') }</div><div>{link.commission}</div></div> : null }
-            { !isSuperAgent ? <div className="space-y-0.5"><div className={`${appKickerClass} md:hidden`}>{ t('frens.links.reusable') }</div><div>{link.reusable ? t('common.yes') : t('common.no')}</div></div> : null }
-            <div className="flex items-center justify-end gap-2">
-              <button className={appActionIconButtonClass} type="button" onClick={() => handleShare(urlsList[index])}>
-                <Send className="h-5 w-5 text-white" />
-              </button>
-              <button className={appActionIconButtonClass} type="button" onClick={() => handleCopy(urlsList[index])}>
-                <Copy className="h-5 w-5 text-white" />
-              </button>
-            </div>
+    <div className={`${appSectionClass} gap-3 text-sm`}>
+      <span className={appTitleClass}>
+        {t('frens.links.title')}{links?.length ? <span className="ml-1.5 text-[var(--color-muted)]">{links.length}</span> : null}
+      </span>
+      {links === null ? null : links.length ? links.map((link) => (
+        <div className="flex items-center justify-between gap-3 rounded-[10px] bg-[rgba(24,26,30,0.98)] px-3.5 py-2.5" key={link.id}>
+          <div className="flex min-w-0 flex-col">
+            <span className="font-semibold text-white">
+              {isSuperAgent
+                ? t('frens.links.commission_value', { value: link.commission })
+                : t('frens.links.rakeback_value', { value: link.rakeback })}
+            </span>
+            <span className={appHintTextClass}>
+              {!isSuperAgent ? `${link.reusable ? t('frens.links.reusable_short') : t('frens.links.onetime_short')} · ` : ''}
+              {new Date(link.created_at).toLocaleDateString()}
+              {link.activations ? ` · ${t('frens.links.activations', { count: link.activations })}` : ''}
+            </span>
           </div>
-        )) : <span className={appEmptyStateClass}>{ t('frens.links.empty') }</span>)
-      }
+          <div className="flex shrink-0 items-center gap-2">
+            <button className={appActionIconButtonClass} type="button" aria-label={t('frens.links.share')} onClick={() => handleShare(urlOf(link))}>
+              <Send className="h-5 w-5" />
+            </button>
+            <button className={appActionIconButtonClass} type="button" aria-label={t('frens.links.copy')} onClick={() => handleCopy(urlOf(link))}>
+              <Copy className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      )) : <span className={appEmptyStateClass}>{t('frens.links.empty')}</span>}
       {message ? <span className={messageTone === 'warning' ? appStatusWarningClass : appStatusSuccessClass}>{message}</span> : null}
     </div>
   );

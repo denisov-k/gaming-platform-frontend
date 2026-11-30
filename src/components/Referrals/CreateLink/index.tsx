@@ -1,98 +1,99 @@
 import { useState, FC } from 'react';
-import { RadioButton } from '@/ui/radiobutton';
+import { useTranslation } from "react-i18next";
 
-import {useTranslation} from "react-i18next";
+import { RadioButton } from '@/ui/radiobutton';
+import { useAuth } from "@/hooks/use-auth";
 import { createLink, LinkType } from "@/services/Refs.ts";
+import { isApiError } from '@/services/ApiError';
+import { UserRole } from '@/types';
+import { AmountInput } from '@/ui/amount-input';
 import {
-  appFormActionsClass,
-  appFormFieldsClass,
   appFieldGroupClass,
   appFieldLabelClass,
+  appHintTextClass,
   appInputClassName,
-  appMutedPanelClass,
   appPrimaryButtonClassName,
-  appSubtitleClass,
+  appStatusWarningClass,
 } from "@/ui/app-styles";
 
-interface IInviteRakeback {
+interface CreateLinkProps {
   isAgent?: boolean;
   onCreated?: () => void;
 }
 
-export const CreateLink: FC<IInviteRakeback> = ({ isAgent = false, onCreated }) => {
+// Admins may give up to 100%; others up to their own share (the server checks
+// the same).
+const MAX_PERCENT = 100;
+
+// One link: the share it gives (rakeback for a player, commission for an
+// agent), one-time or reusable for players, and the button.
+export const CreateLink: FC<CreateLinkProps> = ({ isAgent = false, onCreated }) => {
   const { t } = useTranslation();
+  const { user } = useAuth();
 
-  const [rakeback] = useState<number>(0);
-  const [isReusable, setIsReusable] = useState<boolean>(false);
-  const [agentCommission] = useState<number>(0);
-
-
-  const handleRadioChange = (value: boolean) => {
-    setIsReusable(value);
-  };
+  const limit = isAgent || user?.role === UserRole.Admin
+    ? MAX_PERCENT
+    : Math.min(Number(user?.rakeback) || 0, MAX_PERCENT);
+  const [percent, setPercent] = useState(0);
+  const [isReusable, setIsReusable] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
 
   const handleCreate = async () => {
+    setError('');
+    if (!Number.isFinite(percent) || percent < 0 || percent > limit) {
+      setError(t('frens.create_link.out_of_range', { max: limit }));
+      return;
+    }
+    setBusy(true);
     try {
       await createLink({
-        reusable: isReusable,
-        commission: isAgent ? agentCommission : 0,
-        rakeback: isAgent ? 0 : rakeback,
+        reusable: isAgent ? false : isReusable,
+        commission: isAgent ? percent : 0,
+        rakeback: isAgent ? 0 : percent,
         type: isAgent ? LinkType.Agent : LinkType.Player,
       });
+      setPercent(0);
       onCreated?.();
     } catch (e) {
-      console.error('create link error', e);
+      setError(isApiError(e) ? e.message : t('frens.create_link.failed'));
+    } finally {
+      setBusy(false);
     }
   };
 
   return (
-    <div className="flex flex-col gap-4 text-white">
-      <div className={appMutedPanelClass}>
-        <p className={appSubtitleClass}>
-          {isAgent
-            ? t('frens.create_link.descriptions.agent')
-            : t('frens.create_link.descriptions.player')}
-        </p>
-      </div>
-      <div className={appFormFieldsClass}>
-        {!isAgent &&
-          <>
-            <div className={appFieldGroupClass}>
-              <label className={appFieldLabelClass}>{ t('frens.create_link.rakeback_limit') }</label>
-              <input className={appInputClassName()} defaultValue={rakeback} readOnly/>
-            </div>
-            <div className={appFieldGroupClass}>
-              <label className={appFieldLabelClass}>{ t('frens.create_link.rakeback') }</label>
-              <input className={appInputClassName()} defaultValue={rakeback}/>
-            </div>
-          </>
-        }
-        {isAgent &&
-          <>
-            <div className={appFieldGroupClass}>
-              <label className={appFieldLabelClass}>{ t('frens.create_link.commission_limit') }</label>
-              <input className={appInputClassName()} defaultValue={50} readOnly/>
-            </div>
-            <div className={appFieldGroupClass}>
-              <label className={appFieldLabelClass}>{ t('frens.create_link.commission') }</label>
-              <input className={appInputClassName()} defaultValue={agentCommission}/>
-            </div>
-          </>
-        }
-      </div>
-
-      {!isAgent && (
-        <div className="flex items-center justify-between gap-3 rounded-[8px] bg-[rgba(24,26,30,0.98)] px-3.5 py-2.5">
-          <span className={`text-sm ${!isReusable ? 'font-semibold text-white' : 'text-[var(--color-muted)]'}`}>{ t('frens.create_link.onetime') }</span>
-          <RadioButton value={isReusable} onClick={() => handleRadioChange(!isReusable)} />
-          <span className={`text-sm ${isReusable ? 'font-semibold text-white' : 'text-[var(--color-muted)]'}`}>{ t('frens.create_link.reusable') }</span>
+    <div className="flex flex-col gap-3">
+      <label className={appFieldGroupClass}>
+        <span className="flex items-baseline justify-between gap-2">
+          <span className={appFieldLabelClass}>{isAgent ? t('frens.create_link.commission') : t('frens.create_link.rakeback')}</span>
+          <span className={appHintTextClass}>{t('frens.create_link.up_to', { max: limit })}</span>
+        </span>
+        <div className="relative">
+          <AmountInput
+            className={appInputClassName('pr-9')}
+            decimals={0}
+            value={percent}
+            onValueChange={(value) => setPercent(Number(value) || 0)}
+          />
+          <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-sm text-[rgba(148,154,162,0.9)]" aria-hidden="true">%</span>
         </div>
-      )}
-      <div className={appFormActionsClass}>
-        <button className={appPrimaryButtonClassName()} type="button" onClick={handleCreate}>
-          { t('frens.create_link.create') }
-        </button>
-      </div>
+      </label>
+
+      {!isAgent ? (
+        <div className="flex items-center justify-between gap-3 rounded-[10px] bg-[rgba(24,26,30,0.98)] px-3.5 py-3">
+          <span className="flex flex-col">
+            <span className="text-sm font-semibold text-white">{t('frens.create_link.reusable')}</span>
+            <span className={appHintTextClass}>{isReusable ? t('frens.create_link.reusable_hint') : t('frens.create_link.onetime_hint')}</span>
+          </span>
+          <RadioButton value={isReusable} label={t('frens.create_link.reusable')} onClick={() => setIsReusable(!isReusable)} />
+        </div>
+      ) : null}
+
+      <button className={appPrimaryButtonClassName()} type="button" disabled={busy} onClick={() => void handleCreate()}>
+        {t('frens.create_link.create')}
+      </button>
+      {error ? <span className={appStatusWarningClass}>{error}</span> : null}
     </div>
   );
 };
