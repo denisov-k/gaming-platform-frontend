@@ -54,8 +54,18 @@ const signUp = async (payload: SignUpPayload): Promise<User> =>
 const telegramAuth = async (payload: TelegramAuthPayload): Promise<User> =>
   transport.request('/auth/telegram', payload, 'post').then((res) => normalizeUser(res.data) as User);
 
+// Brings the name, photo and @username of a signed-in Telegram user up to date.
+// True when something changed.
+const telegramProfile = async (payload: TelegramAuthPayload): Promise<boolean> =>
+  transport.request('/auth/telegram/profile', payload, 'post').then((res) => Boolean(res.data?.updated));
+
 const signOut = async (): Promise<void> => {
   await transport.request('/auth/sign_out', {}, 'post');
+};
+
+// The interface language: the bot writes to the player in it.
+const setLanguage = async (language: string): Promise<void> => {
+  await transport.request('/auth/language', { language }, 'post');
 };
 
 const authService = {
@@ -64,7 +74,9 @@ const authService = {
   signIn,
   signUp,
   telegramAuth,
+  telegramProfile,
   signOut,
+  setLanguage,
 };
 
 export default authService;

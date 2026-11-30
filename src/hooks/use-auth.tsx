@@ -4,6 +4,14 @@ import { User } from '@/types'
 import ServiceTransport from '@/services/Transport'
 import AuthService from '@/services/Auth'
 import { isApiError } from '@/services/ApiError'
+import { setAnalyticsReady, track } from '@/utils/analytics'
+import { getTelegramWebApp } from '@/utils/telegram'
+
+// "app_open" is sent once per page load.
+let appOpenTracked = false
+
+// The Telegram profile is refreshed once per page load.
+let telegramProfileSynced = false
 
 export type AuthStatus = 'checking' | 'authenticated' | 'guest'
 
@@ -26,6 +34,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true)
   const [authStatus, setAuthStatus] = useState<AuthStatus>('checking')
 
+  // Analytics: events go once signed in; one "app_open" per load, with where
+  // the player came from (a bot message's button, a link's start parameter).
+  useEffect(() => {
+    setAnalyticsReady(authStatus === 'authenticated')
+    if (authStatus !== 'authenticated' || appOpenTracked) return
+    appOpenTracked = true
+    const params = new URLSearchParams(window.location.search)
+    track('app_open', {
+      from: params.get('from') ?? undefined,
+      start: getTelegramWebApp()?.initDataUnsafe?.start_param ?? undefined,
+      telegram: Boolean(getTelegramWebApp()?.initData),
+      path: window.location.pathname,
+    })
+  }, [authStatus])
+
   useEffect(() => {
     ServiceTransport.setUnauthorizedHandler(() => {
       setUser(null)
@@ -45,7 +68,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Used to check the session status with the server
   const checkAuth = async () => {
     try {
-      const nextUser = await AuthService.identify()
+      let nextUser = await AuthService.identify()
+      // Opened in Telegram with a session already in place: the Telegram
+      // sign-in does not run, so the profile (name, photo, @username - stars
+      // are sent by it) is refreshed here, once per page load.
+      const initData = getTelegramWebApp()?.initData
+      if (nextUser?.telegram_id && initData && !telegramProfileSynced) {
+        telegramProfileSynced = true
+        const changed = await AuthService.telegramProfile({ tgData: initData }).catch(() => false)
+        if (changed) {
+          nextUser = await AuthService.identify()
+        }
+      }
       setUser(nextUser)
       setAuthStatus(nextUser ? 'authenticated' : 'guest')
     } catch (error) {

@@ -1,0 +1,228 @@
+/* The weekly draw card: a deep blue panel in the app's accent colour. */
+.raffle-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 18px 16px 16px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(127, 211, 245, 0.22) 0%, rgba(127, 211, 245, 0) 55%),
+    linear-gradient(160deg, #1d4f69 0%, #163a4f 45%, #10202b 100%);
+  border: 1px solid rgba(127, 211, 245, 0.22);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+}
+
+.raffle-skeleton {
+  min-height: 260px;
+  animation: raffle-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes raffle-pulse {
+  50% { opacity: 0.6; }
+}
+
+.raffle-glow {
+  position: absolute;
+  top: -40px;
+  right: -30px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(127, 211, 245, 0.35) 0%, rgba(127, 211, 245, 0) 70%);
+  pointer-events: none;
+}
+
+.raffle-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(245, 180, 0, 0.16);
+  color: #f5d27a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.raffle-prize {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  padding: 8px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  animation: raffle-float 3.2s ease-in-out infinite;
+}
+
+@keyframes raffle-float {
+  50% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raffle-prize,
+  .raffle-skeleton {
+    animation: none;
+  }
+}
+
+.raffle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.raffle-invite,
+.raffle-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.raffle-invite {
+  flex: 1;
+  background: #7fd3f5;
+  color: #0c2230;
+}
+
+.raffle-invite:hover {
+  background: #9adcf7;
+}
+
+.raffle-copy {
+  width: 46px;
+  flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.1);
+  color: #cfe9f5;
+}
+
+.raffle-copy:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.raffle-invite:active,
+.raffle-copy:active {
+  transform: scale(0.98);
+}
+
+.raffle-invite:focus-visible,
+.raffle-copy:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.raffle-how-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 4px 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cfe9f5;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.raffle-how-toggle:hover {
+  color: #fff;
+}
+
+.raffle-how-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+
+/* The how-to sheet: slides up from the bottom over the page. */
+.raffle-sheet-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.raffle-sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 5, 10, 0.6);
+  animation: raffle-fade 0.2s ease-out;
+}
+
+.raffle-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 10px 20px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 20px 20px 0 0;
+  background: var(--color-surface-strong);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.4);
+  animation: raffle-sheet-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.2s ease-out;
+}
+
+.raffle-sheet-handle {
+  width: 40px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.raffle-sheet-close {
+  width: 100%;
+  height: 48px;
+  margin-top: 22px;
+  border-radius: 12px;
+  background: #7fd3f5;
+  color: #0c2230;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.raffle-sheet-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@keyframes raffle-sheet-in {
+  from { transform: translateY(100%); }
+}
+
+@keyframes raffle-fade {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raffle-sheet,
+  .raffle-sheet-backdrop {
+    animation: none;
+  }
+}

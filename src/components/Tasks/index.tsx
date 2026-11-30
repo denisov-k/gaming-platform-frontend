@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import type { TaskDto } from '@/services/Tasks.ts';
 import { getTelegramWebApp } from '@/utils/telegram';
 import { isApiError } from '@/services/ApiError';
+import { track } from '@/utils/analytics';
 import {
   appAccentTextClass,
   appDenseTextClass,
@@ -76,6 +77,7 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
   }, []); // Empty dependency array ensures this runs only once on mount
 
   const startTask = (index: number) => {
+    track('task_start', { type: tasksList[index]?.type });
     setTimeout(() => {
       setTasksInProgress((current) => [...current, index]);
     }, 1000);

@@ -1,5 +1,9 @@
 export interface TelegramWebApp {
   initData?: string;
+  initDataUnsafe?: {
+    start_param?: string;
+    user?: { language_code?: string };
+  };
   isFullscreen?: boolean;
   onEvent?: (eventType: string, callback: () => void) => void;
   offEvent?: (eventType: string, callback: () => void) => void;
@@ -9,6 +13,13 @@ export interface TelegramWebApp {
   HapticFeedback?: {
     impactOccurred: (style: 'light' | 'medium' | 'heavy' | 'rigid' | 'soft') => void;
     notificationOccurred: (type: 'error' | 'success' | 'warning') => void;
+  };
+  // The back arrow in Telegram's header (used to close sheets).
+  BackButton?: {
+    show?: () => void;
+    hide?: () => void;
+    onClick?: (callback: () => void) => void;
+    offClick?: (callback: () => void) => void;
   };
 }
 

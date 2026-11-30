@@ -1,8 +1,10 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
-import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useAuth } from '@/hooks/use-auth'
 import TransactionsService from '@/services/Transactions'
 import { ProtectedRoute } from '@/components/protected-route'
+import { track } from '@/utils/analytics'
+import { getTelegramWebApp } from '@/utils/telegram'
 import { AppLoader } from '@/components/AppLoader'
 // The page frame (header, bottom menu) is part of the main bundle, so it is on
 // screen at once and stays there while a section's own code is loading.
@@ -123,11 +125,53 @@ function PersistentHomeGame() {
   )
 }
 
+// Analytics: which section is opened (/, /wallet, /frens, /promo...).
+function SectionTracker() {
+  const location = useLocation();
+
+  useEffect(() => {
+    track('tab_view', { tab: location.pathname });
+  }, [location.pathname]);
+
+  return null;
+}
+
+// Coming back to the app (from Crypto Bot, a wallet, another chat): the
+// balance and history may have changed meanwhile, so they are read again.
+function ForegroundRefresher() {
+  const { authStatus, checkAuth } = useAuth();
+  // The latest function, without re-subscribing on every render.
+  const checkAuthRef = useRef(checkAuth);
+  checkAuthRef.current = checkAuth;
+
+  useEffect(() => {
+    if (authStatus !== 'authenticated') return undefined;
+    let last = 0;
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible' || Date.now() - last < 3000) return;
+      last = Date.now();
+      void checkAuthRef.current();
+      window.dispatchEvent(new CustomEvent('wallet:history-updated'));
+    };
+    const telegram = getTelegramWebApp();
+    document.addEventListener('visibilitychange', onVisible);
+    telegram?.onEvent?.('activated', onVisible);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      telegram?.offEvent?.('activated', onVisible);
+    };
+  }, [authStatus]);
+
+  return null;
+}
+
 function AppRoot() {
   useAuth();
 
   return (
     <Router>
+      <SectionTracker />
+      <ForegroundRefresher />
       <PreloadSections />
       <PersistentHomeGame />
       <Routes>

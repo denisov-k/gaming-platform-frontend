@@ -1,6 +1,8 @@
 import { FC, lazy, Suspense, useCallback } from "react";
 import { useEffect, useState, useRef } from "react";
 import { X } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { track } from "@/utils/analytics";
 
 import { useAuth } from "@/hooks/use-auth";
 
@@ -19,7 +21,7 @@ interface GameProps {
 }
 
 type HapticEventType = 'impactOccurred' | 'notificationOccurred';
-type PlatformEventType = HapticEventType | 'openDeposit' | 'requestInsets' | 'keyboardVisibility';
+type PlatformEventType = HapticEventType | 'openDeposit' | 'requestInsets' | 'keyboardVisibility' | 'track';
 type HapticEventData = {
   type?: PlatformEventType;
   value?: string;
@@ -40,11 +42,19 @@ function readCssPx(name: string) {
 const Game: FC<GameProps> = ({ id, active = true }) => {
   const [link, setLink] = useState<string>("");
   const [isDepositOpen, setIsDepositOpen] = useState(false);
+  const [suggestedDeposit, setSuggestedDeposit] = useState<number | null>(null);
+  const [depositEntry, setDepositEntry] = useState('game_other');
   const ref = useRef<HTMLIFrameElement | null>(null);
   const refreshBalanceRef = useRef<(() => Promise<void>) | null>(null);
   const authStatusRef = useRef<'checking' | 'authenticated' | 'guest'>('checking');
   const userIdRef = useRef<number | null>(null);
   const { user, authStatus, refreshBalance } = useAuth();
+  const { i18n } = useTranslation();
+  const language = i18n.language;
+  // Read when the link is made; a later change is sent instead of reloading
+  // the game (see sendLanguage).
+  const languageRef = useRef(language);
+  languageRef.current = language;
   const telegramWebApp = getTelegramWebApp();
 
   refreshBalanceRef.current = refreshBalance;
@@ -66,7 +76,8 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
 
         // The game fills the screen; how much of it is covered is sent
         // separately (see sendInsets).
-        setLink(response.link + '?token=' + response.token);
+        // and the interface language (changes are sent, see sendLanguage).
+        setLink(response.link + '?token=' + response.token + '&lang=' + encodeURIComponent(languageRef.current));
       } catch (error) {
         if (!isMounted) {
           return;
@@ -143,6 +154,24 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
     );
   }, [active, link]);
 
+  // The language chosen in the profile, so the game speaks it too.
+  const sendLanguage = useCallback(() => {
+    const frame = ref.current;
+
+    if (!frame?.contentWindow || !link) {
+      return;
+    }
+
+    frame.contentWindow.postMessage(
+      { type: 'platformLanguage', language: language },
+      new URL(link, window.location.href).origin
+    );
+  }, [language, link]);
+
+  useEffect(() => {
+    sendLanguage();
+  }, [sendLanguage]);
+
   const wasActiveRef = useRef(active);
 
   useEffect(() => {
@@ -194,7 +223,22 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
       }
 
       if (data.type === 'openDeposit') {
+        const request = event.data as { amount?: unknown; from?: unknown };
+        // What the bet lacks (dollars, to the cent), when the game sends it.
+        const amount = Number(request.amount);
+        setSuggestedDeposit(Number.isFinite(amount) && amount > 0 ? Math.max(1, Math.ceil(amount * 100) / 100) : null);
+        // Where in the game (the bet button, the demo hint, the top bar).
+        setDepositEntry(`game_${typeof request.from === 'string' ? request.from.slice(0, 24) : 'other'}`);
         setIsDepositOpen(true);
+        return;
+      }
+
+      // The game's own product events, stored with the platform's.
+      if (data.type === 'track') {
+        const message = event.data as { name?: unknown; props?: unknown };
+        if (typeof message.name === 'string') {
+          track(message.name, (message.props && typeof message.props === 'object' ? message.props : {}) as Record<string, string | number | boolean>, 'crash');
+        }
         return;
       }
 
@@ -242,7 +286,7 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
   return (
     // Fills the whole screen; the menu floats over the bottom of it.
     <div className="relative flex min-h-0 w-full flex-1 flex-col">
-      <iframe className="min-h-0 w-full flex-1 border-0" id="game" src={link} ref={ref} onLoad={() => { sendInsets(); sendVisibility(); }}></iframe>
+      <iframe className="min-h-0 w-full flex-1 border-0" id="game" src={link} ref={ref} onLoad={() => { sendInsets(); sendVisibility(); sendLanguage(); }}></iframe>
       {isDepositOpen ? (
         <div
           className="absolute inset-0 z-50 flex items-center justify-center bg-[rgba(7,9,12,0.82)] p-4 backdrop-blur-sm"
@@ -259,7 +303,7 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
             </button>
             <div className="min-h-0 overflow-auto py-3">
               <Suspense fallback={<AppLoader />}>
-                <DepositForm />
+                <DepositForm suggestedAmount={suggestedDeposit} entry={depositEntry} />
               </Suspense>
             </div>
           </div>

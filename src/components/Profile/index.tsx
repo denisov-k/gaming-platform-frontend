@@ -77,9 +77,11 @@ export default function Profile() {
       </div>
       <div className='flex w-full flex-col gap-2.5'>
         <ProfileRow label={t('profile.id')} value={String(user?.id ?? '-')} />
-        <ProfileRow label={t('profile.role')} value={String(user?.role ?? '-')} />
+        {/* Only staff and agents see a role: for a player it says nothing. */}
+        {user?.role && user.role !== UserRole.User ? (
+          <ProfileRow label={t('profile.role')} value={String(user.role)} />
+        ) : null}
         <ProfileRow label={t('profile.email')} value={user?.email || '-'} />
-        <ProfileRow label={t('profile.balance')} value={typeof user?.balance === 'number' ? user.balance.toFixed(2) : '0.00'} />
         <LanguageSwitcher></LanguageSwitcher>
       </div>
       {user?.role === UserRole.Admin ? (
