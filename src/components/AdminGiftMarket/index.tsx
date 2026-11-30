@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/hooks/use-auth';
 import AdminService, {
   type GiftMarketStatus,
-  type MarketCatalogEntry,
   type MarketCollection,
   type MarketGift,
 } from '@/services/Admin';
@@ -12,13 +11,9 @@ import { isApiError } from '@/services/ApiError';
 import { UserRole } from '@/types';
 import {
   appEmptyStateClass,
-  appFieldLabelClass,
   appHintTextClass,
-  appInputBaseClass,
   appOutlineButtonClass,
-  appPrimaryButtonClassName,
   appSectionClass,
-  appSegmentButtonClassName,
   appStatusSuccessClass,
   appStatusWarningClass,
   appTitleClass,
@@ -28,21 +23,11 @@ const cardClass = 'flex flex-col gap-2 rounded-[10px] bg-[rgba(24,26,30,0.98)] p
 // The credit button asks for a second tap within this time.
 const CONFIRM_WINDOW_MS = 4000;
 
-function CollectionCard({ collection, busy, onSave }: {
-  collection: MarketCollection;
-  busy: boolean;
-  onSave: (patch: { enabled?: boolean; max_stars?: number | null }) => void;
-}) {
+// A collection as players see it: market prices, what a deposit is credited
+// with and what a withdrawal costs. Not editable: every collection on the
+// market is accepted (GIFT_MARKET_ALL_COLLECTIONS).
+function CollectionCard({ collection }: { collection: MarketCollection }) {
   const { t } = useTranslation();
-  const [maxStars, setMaxStars] = useState(collection.max_stars ? String(collection.max_stars) : '');
-
-  useEffect(() => {
-    setMaxStars(collection.max_stars ? String(collection.max_stars) : '');
-  }, [collection.max_stars]);
-
-  const parsedMax = maxStars.trim() ? Math.floor(Number(maxStars)) : null;
-  const isMaxValid = parsedMax === null || (Number.isFinite(parsedMax) && parsedMax > 0);
-  const isMaxChanged = parsedMax !== (collection.max_stars ?? null);
 
   return (
     <div className={cardClass}>
@@ -65,37 +50,6 @@ function CollectionCard({ collection, busy, onSave }: {
           {t('admin.gift_market.withdraw_price', { amount: collection.withdraw_price?.toFixed(2) ?? '—' })}
         </span>
       ) : null}
-      {/* One switch: a collection is both accepted and given out, so
-          deposited gifts serve withdrawals. */}
-      <button
-        type="button"
-        disabled={busy}
-        aria-pressed={collection.enabled}
-        className={appSegmentButtonClassName(collection.enabled)}
-        onClick={() => onSave({ enabled: !collection.enabled })}
-      >
-        {collection.enabled ? t('admin.gift_market.enabled') : t('admin.gift_market.disabled')}
-      </button>
-      <div className="flex items-end gap-2">
-        <label className="flex flex-1 flex-col gap-1">
-          <span className={appFieldLabelClass}>{t('admin.gift_market.max_stars')}</span>
-          <input
-            className={appInputBaseClass}
-            inputMode="numeric"
-            value={maxStars}
-            placeholder="—"
-            onChange={(event) => setMaxStars(event.target.value.replace(/[^\d]/g, ''))}
-          />
-        </label>
-        <button
-          type="button"
-          className={appOutlineButtonClass}
-          disabled={busy || !isMaxValid || !isMaxChanged}
-          onClick={() => onSave({ max_stars: parsedMax })}
-        >
-          {t('admin.gift_market.save')}
-        </button>
-      </div>
     </div>
   );
 }
@@ -151,8 +105,6 @@ export default function AdminGiftMarket() {
   const isAdmin = user?.role === UserRole.Admin;
 
   const [status, setStatus] = useState<GiftMarketStatus | null>(null);
-  const [catalog, setCatalog] = useState<MarketCatalogEntry[] | null>(null);
-  const [picked, setPicked] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: 'success' | 'warning'; text: string } | null>(null);
 
@@ -180,21 +132,6 @@ export default function AdminGiftMarket() {
     return null;
   }
 
-  const loadCatalog = async () => {
-    setBusy(true);
-    setMessage(null);
-
-    try {
-      setCatalog(await AdminService.giftMarketCatalog());
-    } catch (error) {
-      setMessage({ tone: 'warning', text: isApiError(error) ? error.message : t('admin.gift_market.load_failed') });
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const known = new Set(status?.collections.map((collection) => collection.gift_id));
-  const addable = (catalog ?? []).filter((entry) => !known.has(entry.giftId));
   const heldFirst = [...(status?.gifts ?? [])].sort((a, b) => Number(b.status === 'held') - Number(a.status === 'held'));
 
   return (
@@ -242,49 +179,8 @@ export default function AdminGiftMarket() {
           ) : (
             <div className="flex flex-col gap-2">
               {status.collections.map((collection) => (
-                <CollectionCard
-                  key={collection.gift_id}
-                  collection={collection}
-                  busy={busy}
-                  onSave={(patch) => void run(
-                    () => AdminService.saveMarketCollection({ gift_id: collection.gift_id, ...patch }),
-                    t('admin.gift_market.saved')
-                  )}
-                />
+                <CollectionCard key={collection.gift_id} collection={collection} />
               ))}
-            </div>
-          )}
-
-          {catalog === null ? (
-            <button type="button" className={appPrimaryButtonClassName()} disabled={busy} onClick={() => void loadCatalog()}>
-              {t('admin.gift_market.add')}
-            </button>
-          ) : (
-            <div className="flex flex-col gap-2">
-              <select
-                className={appInputBaseClass}
-                value={picked}
-                onChange={(event) => setPicked(event.target.value)}
-              >
-                <option value="">{t('admin.gift_market.add_pick')}</option>
-                {addable.map((entry) => (
-                  <option key={entry.giftId} value={entry.giftId}>
-                    {t('admin.gift_market.add_option', { title: entry.title, count: entry.onResale, stars: entry.fromStars ?? '—' })}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                className={appPrimaryButtonClassName()}
-                disabled={busy || !picked}
-                onClick={() => {
-                  const giftId = picked;
-                  setPicked('');
-                  void run(() => AdminService.saveMarketCollection({ gift_id: giftId }), t('admin.gift_market.saved'));
-                }}
-              >
-                {t('admin.gift_market.add_confirm')}
-              </button>
             </div>
           )}
 

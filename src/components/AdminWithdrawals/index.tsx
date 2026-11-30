@@ -77,6 +77,10 @@ function Destination({ item }: { item: AdminWithdrawal }) {
     return <span title={item.payout_address ?? ''}>TON → <span className="break-all">{item.payout_address ? shorten(item.payout_address) : '—'}</span></span>;
   }
 
+  if (item.method === 'stars') {
+    return <span>{t('admin.withdrawals.stars', { stars: item.stars ?? '—', username: item.stars_username ?? '—' })} · Telegram {item.user?.telegram_id ?? '—'}</span>;
+  }
+
   if (item.method === 'cryptobot') {
     return <span>Crypto Bot ({item.payout_asset ?? 'USDT'}) → Telegram {item.user?.telegram_id ?? '—'}</span>;
   }
@@ -84,6 +88,11 @@ function Destination({ item }: { item: AdminWithdrawal }) {
   return (
     <span>
       {t('admin.withdrawals.gift')}: {item.gift_emoji ?? ''} {item.gift_name ?? ''} → Telegram {item.user?.telegram_id ?? '—'}
+      {item.prize ? (
+        <span className="block font-semibold text-[var(--color-warning,#f5b400)]">
+          {t('admin.withdrawals.prize')}
+        </span>
+      ) : null}
       {item.gift_source === 'market' && item.market_max_stars ? (
         <span className="block text-[var(--color-muted)]">
           {t('admin.withdrawals.market', { floor: item.market_floor_stars ?? '—', max: item.market_max_stars })}

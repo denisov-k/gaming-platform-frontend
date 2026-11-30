@@ -7,13 +7,15 @@ export interface AdminWithdrawal {
   status: WithdrawalStatus;
   amount: number;
   created_at: string;
-  method: 'ton' | 'cryptobot' | 'gift';
+  method: 'ton' | 'cryptobot' | 'gift' | 'stars';
   payout_address: string | null;
   payout_asset: string | null;
   gift_name: string | null;
   gift_emoji: string | null;
   // 'market' | 'stock' | 'store' for gifts.
   gift_source: string | null;
+  // A prize of the weekly draw: paid by the platform, rejecting returns nothing.
+  prize?: boolean;
   // Market gifts: the cheapest listing at the request and the most the
   // purchase may cost on approval (Stars); what was delivered.
   market_floor_stars: number | null;
@@ -21,6 +23,9 @@ export interface AdminWithdrawal {
   payout_source: 'stock' | 'market' | null;
   payout_gift_name: string | null;
   payout_stars: number | null;
+  // Stars withdrawals: how many, and to which @username.
+  stars?: number | null;
+  stars_username?: string | null;
   payout_amount: number | null;
   payout_currency: string | null;
   payout_error: string | null;
@@ -133,27 +138,10 @@ export interface GiftMarketStatus {
   gifts: MarketGift[];
 }
 
-export interface MarketCatalogEntry {
-  giftId: string;
-  title: string;
-  onResale: number;
-  fromStars: number | null;
-}
-
 const transport = new ServiceTransport();
 
 const giftMarketStatus = async (): Promise<GiftMarketStatus> =>
   transport.request('/admin/gift-market').then((res) => res.data);
-
-const giftMarketCatalog = async (): Promise<MarketCatalogEntry[]> =>
-  transport.request('/admin/gift-market/catalog').then((res) => res.data.collections);
-
-const saveMarketCollection = async (payload: {
-  gift_id: string;
-  enabled?: boolean;
-  max_stars?: number | null;
-}): Promise<GiftMarketStatus> =>
-  transport.request('/admin/gift-market/collections', payload, 'post').then((res) => res.data);
 
 const refreshMarketFloors = async (): Promise<GiftMarketStatus> =>
   transport.request('/admin/gift-market/floors/refresh', {}, 'post').then((res) => res.data);
@@ -163,6 +151,82 @@ const creditMarketGift = async (id: number): Promise<GiftMarketStatus> =>
 
 const trafficStats = async (days: number): Promise<TrafficReport> =>
   transport.request('/admin/traffic-stats', { days }).then((res) => res.data);
+
+// Product analytics (backend services/Analytics).
+export interface AnalyticsReport {
+  days: number;
+  generated_at: string;
+  activity: {
+    dau: number;
+    wau: number;
+    mau: number;
+    // DAU / MAU, %.
+    stickiness: number;
+    daily: Array<{ day: string; dau: number; signups: number }>;
+  };
+  retention: {
+    day1: number;
+    day7: number;
+    cohorts: Array<{ week: string; size: number; w1: number; w2: number; w3: number; w4: number }>;
+  };
+  funnel: Array<{ step: string; users: number; percent: number }>;
+  money: {
+    daily: Array<{ day: string; deposited: number; depositors: number; withdrawn: number; wagered: number; game_revenue: number; prizes: number }>;
+    totals: { deposited: number; withdrawn: number; wagered: number; game_revenue: number; prizes: number };
+  };
+  bot: Array<{ key: string; delivered: number; refused: number; opened: number; open_rate: number }>;
+  events: Array<{ name: string; source: string; count: number; users: number }>;
+}
+
+const analytics = async (days: number): Promise<AnalyticsReport> =>
+  transport.request('/admin/analytics', { days }).then((res) => res.data);
+
+// Stars for the gift market account (backend services/StarsTreasury).
+export interface StarsTopup {
+  id: number;
+  stars: number;
+  recipient: string;
+  status: 'quoted' | 'paying' | 'success' | 'failed' | 'unknown' | 'expired';
+  ton_cost: number | null;
+  ton_per_star: number | null;
+  usdt_cost: number | null;
+  usdt_per_star: number | null;
+  commission_ton: number | null;
+  provider: 'fragment-api' | 'fragment-stars-api';
+  fee_percent: number | null;
+  valid_until: string | null;
+  provider_order_id: string | null;
+  tx_hash: string | null;
+  stars_before: number | null;
+  stars_after: number | null;
+  error: string | null;
+  created_at: string;
+  paid_at: string | null;
+}
+
+export interface StarsTreasuryStatus {
+  enabled: boolean;
+  provider: 'fragment-api' | 'fragment-stars-api';
+  blocker: string | null;
+  wallet: { version: string; address: string | null; balance_ton: number | null; balance_usdt: number | null; watched: Array<{ version: string; address: string }> };
+  // The separate wallet Fragment Stars API pays from.
+  payer: { version: string; address: string; balance_ton: number | null; balance_usdt: number | null } | null;
+  recipient: string | null;
+  stars: number | null;
+  needed: { stars: number; requests: number };
+  limits: { maxTonPerOrder: number; maxTonPerDay: number; maxFeePercent: number; maxTonPerStar: number; minStars: number; maxStars: number };
+  spent_today_ton: number;
+  topups: StarsTopup[];
+}
+
+const starsStatus = async (): Promise<StarsTreasuryStatus> =>
+  transport.request('/admin/stars').then((res) => res.data);
+const starsQuote = async (stars: number): Promise<StarsTopup> =>
+  transport.request('/admin/stars/quote', { stars }, 'post').then((res) => res.data);
+const starsPay = async (id: number): Promise<StarsTopup> =>
+  transport.request('/admin/stars/pay', { id }, 'post').then((res) => res.data);
+const starsRefresh = async (id: number): Promise<StarsTopup> =>
+  transport.request('/admin/stars/refresh', { id }, 'post').then((res) => res.data);
 
 const listWithdrawals = async (status: WithdrawalStatus): Promise<AdminWithdrawalsResponse> =>
   transport.request('/admin/withdrawals', { status, limit: 200 }).then((res) => res.data);
@@ -186,9 +250,12 @@ export default {
   check,
   resolve,
   trafficStats,
+  analytics,
+  starsStatus,
+  starsQuote,
+  starsPay,
+  starsRefresh,
   giftMarketStatus,
-  giftMarketCatalog,
-  saveMarketCollection,
   refreshMarketFloors,
   creditMarketGift,
 };
