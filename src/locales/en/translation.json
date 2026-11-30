@@ -7,7 +7,7 @@
   "navigation": {
     "play": "Play",
     "wallet": "Wallet",
-    "frens": "Frens",
+    "frens": "Friends",
     "items": "Items",
     "promo": "Promo"
   },
@@ -127,7 +127,7 @@
       "connect_wallet": "Connect wallet",
       "methods": {
         "stars": "Stars",
-        "wallet": "TON wallet",
+        "wallet": "Wallet",
         "cryptobot": "Crypto Bot",
         "gift": "Gift"
       },
@@ -135,7 +135,10 @@
         "balance_amount": "Balance amount",
         "loading_quote": "Loading quote...",
         "quote_unavailable": "Rate unavailable",
-        "pay_amount": "You will pay"
+        "pay_amount": "You will pay",
+        "quick_amounts": "Quick amounts",
+        "for_bet": "for the bet",
+        "pay_amount_fee": "To pay · {{fee}}% fee"
       },
       "info": {
         "stars_unavailable": "Open the mini app in Telegram to pay with Stars.",
@@ -175,6 +178,28 @@
         "step_transfer": "Tap “Transfer” and choose @{{account}}",
         "step_credit": "Your balance is topped up automatically, usually within a minute",
         "yours_loading": "Loading your gifts…"
+      },
+      "chain": {
+        "asset_ton": "TON",
+        "asset_usdt": "USDT {{label}}",
+        "loading": "Getting your address…",
+        "failed": "Could not get the address. Please try again.",
+        "address_title": "Your USDT address · {{label}}",
+        "copy": "Copy",
+        "copied": "Copied",
+        "terms": "From {{min}} USDT · ~1 min · 1 USDT = 1 $",
+        "terms_lost": "From {{min}} USDT, less is lost · 1 USDT = 1 $",
+        "coming_soon": "USDT {{label}} is coming soon. For now, top up with Crypto Bot or another network."
+      },
+      "currencies": {
+        "usdt": "USDT",
+        "ton": "TON",
+        "stars": "Stars",
+        "gift": "Gift"
+      },
+      "sources": {
+        "cryptobot": "Crypto Bot",
+        "ton_wallet": "TON wallet"
       }
     },
     "withdraw": {
@@ -183,8 +208,9 @@
       "subtitle": "Send funds to your external TON wallet. Withdrawals are reviewed first; the amount is paid in TON at the rate at the time of approval.",
       "methods": {
         "cryptobot": "USDT",
-        "ton": "TON wallet",
-        "gift": "Gift"
+        "ton": "TON",
+        "gift": "Gift",
+        "stars": "Stars"
       },
       "info": {
         "cryptobot": "USDT arrives in @CryptoBot on your Telegram account, no address needed. Requests are reviewed first; the amount is fixed at the rate at the time of approval.",
@@ -192,7 +218,10 @@
         "gift_empty": "Telegram has no gifts that can be upgraded and sold right now. They appear as limited releases — check back later or choose USDT or TON.",
         "telegram_required": "This method is only available to accounts signed in through Telegram.",
         "unavailable": "This withdrawal method is currently unavailable.",
-        "wager": "A deposit by gift has to be bet once: bet {{amount}} $ more. You can withdraw up to {{available}} $ now."
+        "wager": "A deposit by gift has to be bet once: bet {{amount}} $ more. You can withdraw up to {{available}} $ now.",
+        "stars": "The Stars go to your account @{{username}}. You can spend them in Telegram — on gifts, subscriptions, in bots and games — but not cash them out. Requests are reviewed first.",
+        "stars_username": "Stars are sent to a @username, and your Telegram account has none. Set a username in Telegram settings and open the app again.",
+        "stars_hold": "A deposit in Stars can be bet at once and withdrawn after 21 days: {{amount}} $ become withdrawable on {{date}}. You can withdraw up to {{available}} $ now."
       },
       "estimate": "You will receive about {{amount}} {{currency}}",
       "estimate_unavailable": "The rate is unavailable right now; the amount will be calculated on approval",
@@ -200,7 +229,8 @@
       "loading": "Loading withdrawal methods…",
       "fields": {
         "address": "Payout address",
-        "amount": "Amount"
+        "amount": "Amount",
+        "stars": "How many Stars"
       },
       "actions": {
         "submit": "Withdraw",
@@ -216,14 +246,17 @@
         "select_gift": "Choose a gift",
         "exceeds_balance": "Withdrawal amount exceeds your balance.",
         "generic": "Failed to submit withdrawal request.",
-        "wager": "Bet {{amount}} $ more first: a deposit by gift has to be bet once."
+        "wager": "Bet {{amount}} $ more first: a deposit by gift has to be bet once.",
+        "stars_range": "You can withdraw {{min}} to {{max}} Stars",
+        "stars_hold": "A deposit in Stars can be withdrawn only after 21 days: up to {{available}} $ is available now."
       },
       "gift": {
         "back": "Collections",
         "loading": "Loading models…",
         "empty_collection": "No gifts of this collection at an acceptable price right now.",
         "from": "from {{amount}} $"
-      }
+      },
+      "stars_cost": "{{amount}} $ will be taken ({{per}} $ per Star)"
     },
     "transfer": {
       "transfer": "Transfer"
@@ -262,7 +295,10 @@
         "withdraw_cryptobot": "USDT withdrawal",
         "withdraw_gift": "Gift withdrawal",
         "withdraw_refund": "Withdrawal refund",
-        "deposit_gift": "Gift deposit"
+        "deposit_gift": "Gift deposit",
+        "withdraw_stars": "Withdrawal in Stars",
+        "deposit_refund": "Stars payment refunded",
+        "deposit_chain": "USDT deposit"
       }
     },
     "navigation": {
@@ -289,23 +325,30 @@
       "description": "Invite friends and earn 10% of their winnings. Send the invitation link to someone who has not played in your room yet."
     },
     "invite_players": {
-      "description": "Invite players and earn a share of their winnings. Send the invitation link to someone who has not played in your room yet."
+      "description": "A player who joins by the link is yours, and you get a share of their winnings.",
+      "title": "Link for a player"
     },
     "invite_agents": {
-      "description": "Invite agents and earn a share of their commission."
+      "description": "An agent who joins by the link is yours, and you get a part of their commission.",
+      "title": "Link for an agent"
     },
     "create_link": {
       "create": "Create link",
       "onetime": "One-time",
       "reusable": "Reusable",
-      "rakeback": "Winning percentage",
+      "rakeback": "Rakeback, %",
       "rakeback_limit": "Max winning percentage",
-      "commission": "Commission percentage",
+      "commission": "Commission, %",
       "commission_limit": "Max commission percentage",
       "descriptions": {
         "agent": "Generate an invite link for a partner agent.",
         "player": "Generate an invite link for a player referral."
-      }
+      },
+      "up_to": "up to {{max}}%",
+      "reusable_hint": "Any number of players can join by it",
+      "onetime_hint": "The link works once",
+      "out_of_range": "Enter a percent from 0 to {{max}}",
+      "failed": "Could not create the link"
     },
     "rewards": {
       "kicker": "Rewards",
@@ -327,9 +370,9 @@
     },
     "links": {
       "kicker": "Links",
-      "title": "Referral links",
+      "title": "My links",
       "subtitle": "Use, share, and manage your active referral links.",
-      "empty": "No links yet.",
+      "empty": "No links yet",
       "id": "ID",
       "rakeback": "Rakeback",
       "commission": "Commission",
@@ -341,7 +384,15 @@
         "telegram_only": "Open the mini app in Telegram to share links directly.",
         "share_opened": "Telegram share dialog opened.",
         "load_failed": "Failed to load referral links."
-      }
+      },
+      "rakeback_value": "Rakeback {{value}}%",
+      "commission_value": "Commission {{value}}%",
+      "reusable_short": "reusable",
+      "onetime_short": "one-time",
+      "activations_one": "{{count}} join",
+      "activations_other": "{{count}} joins",
+      "share": "Share",
+      "copy": "Copy"
     }
   },
   "items": {
@@ -350,8 +401,8 @@
   },
   "promo": {
     "kicker": "Campaigns",
-    "title": "Promo tasks",
-    "subtitle": "Complete social and community tasks to earn extra balance on your account."
+    "title": "Tasks",
+    "subtitle": "Complete tasks and get a bonus on your balance."
   },
   "admin": {
     "forbidden": "This page is for administrators only.",
@@ -414,7 +465,9 @@
       "resolved": "Outcome of request #{{id}} recorded.",
       "market": "Market: {{floor}} ⭐ at the request, at most {{max}} ⭐ on approval",
       "delivered_stock": "Deposited gift {{gift}} passed on (transfer {{stars}} ⭐)",
-      "delivered_market": "Bought {{gift}} on the market for {{stars}} ⭐"
+      "delivered_market": "Bought {{gift}} on the market for {{stars}} ⭐",
+      "prize": "Draw prize: paid by the platform, rejecting returns nothing",
+      "stars": "Stars: {{stars}} ⭐ → @{{username}}"
     },
     "gift_market": {
       "title": "Gifts: Telegram market",
@@ -459,6 +512,142 @@
       },
       "enabled": "Accepted and given out",
       "disabled": "Off — switch on"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "hint": "Activity, returns, the way to the first deposit and money by day. Events are kept here, with no outside services.",
+      "period": "{{days}} days",
+      "loading": "Counting…",
+      "load_failed": "Could not load the analytics.",
+      "empty": "No data yet.",
+      "activity": "Activity",
+      "activity_hint": "An active player opened the app or placed a real-money bet.",
+      "stickiness": "DAU / MAU",
+      "stickiness_hint": "The share of the monthly audience that comes every day.",
+      "day1": "Day-1 return",
+      "day7": "Day-7 return",
+      "funnel": "Way to the deposit",
+      "funnel_hint": "Accounts created in the last {{days}} days: how many reached each step.",
+      "steps": {
+        "signed_up": "Signed up",
+        "opened": "Opened the app",
+        "onboarding": "Finished or closed the onboarding",
+        "played_demo": "Played demo",
+        "deposit_opened": "Opened the top-up",
+        "deposit_submitted": "Pressed \"Top up\"",
+        "deposited": "Deposited",
+        "bet_real": "Bet real money",
+        "deposited_twice": "Deposited again"
+      },
+      "money": "Money in the period",
+      "deposited": "Deposits",
+      "withdrawn": "Withdrawals",
+      "wagered": "Bets",
+      "game_revenue": "Game revenue",
+      "game_revenue_hint": "Bets minus wins and refunds.",
+      "prizes": "Of the withdrawals, draw prizes: {{value}}.",
+      "by_day": "By day",
+      "day": "Day",
+      "signups": "Sign-ups",
+      "depositors": "Depositors",
+      "retention": "Returns by sign-up week",
+      "retention_hint": "The share of the week's players who came back in their 1st, 2nd, 3rd and 4th week.",
+      "week": "Week",
+      "players": "Players",
+      "bot": "Bot messages",
+      "bot_hint": "Not delivered: the player never started the bot or blocked it. Opened: came into the app with the message's button.",
+      "message": "Message",
+      "delivered": "Delivered",
+      "refused": "Not delivered",
+      "opened": "Opened",
+      "messages": {
+        "raffle_ticket": "New ticket",
+        "raffle_reminder": "Draw reminder",
+        "raffle_won": "Draw won",
+        "raffle_lost": "Draw results",
+        "raffle_rolled_over": "Draw moved on",
+        "withdraw_done": "Withdrawal done",
+        "withdraw_rejected": "Withdrawal declined",
+        "balance_reminder": "Balance reminder"
+      },
+      "events": "Events",
+      "event": "Event",
+      "count": "Times"
+    },
+    "stars": {
+      "title": "Market account Stars",
+      "hint": "Stars for gift withdrawals are bought through Fragment API with GRAM from the treasury. First a price, then the payment: money leaves only on \"Pay\".",
+      "hint_stars_api": "Stars for gift withdrawals are bought through Fragment Stars API: the treasury moves the order's amount to a separate payment wallet, the service pays from it, the rest returns to the treasury. First a price, then the payment: money leaves only on \"Pay\".",
+      "load_failed": "Could not load the Stars state.",
+      "failed": "That did not work. Try again.",
+      "balance": "Stars on the account",
+      "needed_one": "Needed for {{count}} waiting withdrawal",
+      "needed_other": "Needed for {{count}} waiting withdrawals",
+      "treasury": "Treasury ({{version}})",
+      "treasury_usdt": "Treasury, USDT",
+      "payer": "Payment wallet ({{version}}): {{address}} · {{gram}} · {{usdt}}. The service gets its seed, so it only holds the current order.",
+      "spent_today": "Spent in 24 h",
+      "wallet": "Treasury wallet: {{address}}. Stars go to {{recipient}}.",
+      "watched": "Deposits are accepted at: {{list}}.",
+      "amount": "How many Stars",
+      "get_quote": "Get a price",
+      "limits": "From {{min}} Stars; at most {{order}} GRAM per order and a fee of {{fee}}%.",
+      "quote": "{{stars}} ⭐ for {{ton}} ({{per}} GRAM per Star, fee {{fee}}%).",
+      "quote_usdt": "{{stars}} ⭐ for {{usdt}} USDT + {{fee_gram}} GRAM fee ({{per}} USDT per Star, fee {{fee}}%).",
+      "valid_until": "The price holds until {{time}}.",
+      "pay": "Pay {{ton}}",
+      "confirm": "Buy {{stars}} Stars for @{{recipient}} for {{ton}} from the treasury?",
+      "paid": "Paid: {{stars}} Stars arrive on the account within a couple of minutes.",
+      "check": "Check",
+      "statuses": {
+        "quoted": "priced",
+        "paying": "paying",
+        "success": "paid",
+        "failed": "failed",
+        "unknown": "outcome unclear — do not pay again",
+        "expired": "price expired"
+      }
+    },
+    "sections": {
+      "label": "Admin sections",
+      "withdrawals": "Withdrawals",
+      "stars": "Stars",
+      "market": "Market",
+      "analytics": "Analytics",
+      "traffic": "Traffic"
     }
+  },
+  "raffle": {
+    "loading": "Loading the draw",
+    "kicker": "Weekly draw",
+    "prize_fallback": "Telegram gift",
+    "value": "Telegram gift ≈ {{value}} $",
+    "invite": "Invite a friend",
+    "copy": "Copy the link",
+    "copied": "Link copied",
+    "share_text": "Come play with me: there is a Telegram gift draw every week!",
+    "rolled_over": "Last week there were not enough tickets, so the prize and all tickets moved to this draw.",
+    "how": {
+      "title": "How to get a ticket",
+      "invite": "Invite a friend with your link.",
+      "play": "Your friend signs in through Telegram, tops up and bets {{amount}} $ or more in the games.",
+      "draw": "You get a ticket: 1 friend, 1 ticket. More tickets, better chances. The winner gets the gift in Telegram.",
+      "rollover": "The draw takes place with {{min}} tickets or more. Otherwise the prize and all tickets move to next week.",
+      "close": "Got it"
+    },
+    "pending_one": "{{count}} more invited friend has not bet {{amount}} $ yet: the ticket comes once they do.",
+    "pending_other": "{{count}} more invited friends have not bet {{amount}} $ yet: the tickets come once they do.",
+    "last": {
+      "winner": "Last draw: {{name}} won {{prize}}.",
+      "you_won": "You won the last draw: {{prize}}! The gift arrives in Telegram after a check.",
+      "rolled_over": "The last draw moved on: there were {{count}} tickets."
+    },
+    "schedule": "{{date}} · in {{left}}",
+    "left_days": "{{days}}d {{hours}}h",
+    "left_hours": "{{hours}}h {{minutes}}m",
+    "first_ticket": "1 invited friend = 1 ticket. Invite your first one!",
+    "my_tickets_one": "{{count}} ticket",
+    "my_tickets_other": "{{count}} tickets",
+    "chance": "{{chance}}% chance"
   }
 }
