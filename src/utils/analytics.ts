@@ -1,4 +1,5 @@
 import ServiceTransport from '@/services/Transport';
+import Config from '@/services/Config';
 
 // Product events (backend services/Analytics keeps the list of names it
 // accepts). Kept in a queue and sent in batches once the player is signed in;
@@ -8,7 +9,8 @@ type QueuedEvent = { name: string; source: 'platform' | 'crash'; props: EventPro
 
 const transport = new ServiceTransport();
 const BATCH = 20;
-const FLUSH_DELAY_MS = 3000;
+// Short: a player who leaves within seconds is exactly the one to see.
+const FLUSH_DELAY_MS = 1000;
 // Before sign-in the queue is kept, within reason.
 const MAX_QUEUE = 100;
 
@@ -51,9 +53,28 @@ export function setAnalyticsReady(value: boolean) {
   if (ready) flush();
 }
 
+// What is left when the app is hidden or closed. An ordinary request is
+// dropped with the page; a keepalive one is finished by the browser.
+function flushOnLeave() {
+  if (!ready || !queue.length) return;
+  const events = queue.splice(0, BATCH);
+  try {
+    const base = String(Config.data?.api.http.baseURL || '/').replace(/\/+$/, '');
+    void fetch(`${base}/analytics/events`, {
+      method: 'POST',
+      keepalive: true,
+      credentials: 'include',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ events }),
+    }).catch(() => undefined);
+  } catch {
+    // Lost: analytics is never worth an error for the player.
+  }
+}
+
 if (typeof document !== 'undefined') {
-  // Leaving or hiding the app: send what is left.
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') flush();
+    if (document.visibilityState === 'hidden') flushOnLeave();
   });
+  window.addEventListener('pagehide', flushOnLeave);
 }
