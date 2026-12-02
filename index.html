@@ -10,6 +10,42 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- The game is a page of its own, opened in a frame once the player is
+         signed in and its link is known - seconds later on a slow phone.
+         Its files are asked for here, at once and at the lowest priority, so
+         they come down in the pauses of the app's own start and are in the
+         browser's cache by the time the frame opens. Only inside Telegram:
+         a visitor in a browser sees no game. The game's page names what it
+         needs (its scripts, styles and what it preloads). -->
+    <script>
+      (function () {
+        if (location.hash.indexOf('tgWebAppData') === -1) return;
+        var base = '/games/crash/';
+        fetch(base).then(function (response) {
+          return response.ok ? response.text() : '';
+        }).then(function (html) {
+          var seen = {};
+          var pattern = /(?:href|src)="([^"]+\.(?:js|css|glb|webp))"/g;
+          var match;
+          var probe = document.createElement('link');
+          var canPrefetch = !!(probe.relList && probe.relList.supports && probe.relList.supports('prefetch'));
+          while ((match = pattern.exec(html))) {
+            var href = match[1];
+            if (href.indexOf(base) !== 0 || seen[href]) continue;
+            seen[href] = true;
+            if (canPrefetch) {
+              var link = document.createElement('link');
+              link.rel = 'prefetch';
+              link.href = href;
+              document.head.appendChild(link);
+            } else {
+              // No prefetch here (iOS): an ordinary request, as late as it can go.
+              fetch(href, { priority: 'low' }).catch(function () {});
+            }
+          }
+        }).catch(function () {});
+      })();
+    </script>
     <script type="module" src="/src/index.tsx"></script>
   </body>
 </html>
