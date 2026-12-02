@@ -248,10 +248,14 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
         window.setTimeout(() => {
           if (!activeRef.current || !takeWriteAccessOffer()) return;
           // With the reward of the promo task for it, while that task is open.
+          // A player who has done the task already let the bot write (in
+          // this visit: Telegram's data here is from the app's start and
+          // still says otherwise), so there is nothing to offer.
           TasksService.getList()
-            .then((tasks) => tasks.find((task) => task.type === 'bot_messages' && !task.completed) ?? null)
+            .then((tasks) => tasks.find((task) => task.type === 'bot_messages') ?? null)
             .catch(() => null)
             .then((task) => {
+              if (task?.completed) return;
               writeAccessTaskRef.current = task;
               ref.current?.contentWindow?.postMessage(
                 { type: 'offerWriteAccess', ...(task ? { reward: Number(task.reward) } : {}) },
