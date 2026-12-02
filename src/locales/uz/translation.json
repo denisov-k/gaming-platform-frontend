@@ -133,6 +133,14 @@
         "cryptobot": "Crypto Bot",
         "gift": "Sovgʻa"
       },
+      "bonus": {
+        "title": "Birinchi toʻldirishga +{{percent}}% bonus, {{max}} $ gacha",
+        "total_label": "Balansga tushadi",
+        "split": "{{amount}} + {{bonus}} bonus",
+        "terms_link": "Oʻynab chiqish shartlari",
+        "submit": "Toʻldirish va {{total}} $ olish",
+        "terms": "Yechishdan oldin bonusni oʻynab chiqish kerak: bonusdan {{times}} baravar koʻp summaga tikish qiling. Yutqazilgan yoki {{min}}x va undan yuqori koeffitsiyentda olingan tikishlar hisobga olinadi."
+      },
       "fields": {
         "balance_amount": "Toʻldirish summasi",
         "loading_quote": "Hisoblanmoqda...",
@@ -222,7 +230,7 @@
         "unavailable": "Bu yechish usuli hozircha ishlamaydi.",
         "stars": "Yulduzlar @{{username}} akkauntingizga keladi. Ularni Telegramda sovgʻalar, obunalar, botlar va oʻyinlarga sarflash mumkin, lekin pulga aylantirib yechib boʻlmaydi. Soʻrov moderatsiyadan oʻtadi.",
         "stars_username": "Yulduzlar @username boʻyicha yuboriladi, Telegram akkauntingizda esa u yoʻq. Telegram sozlamalarida username oʻrnating va ilovani qayta oching.",
-        "wager": "Sovgʻa bilan toʻldirilgan summani bir marta oʻynab chiqish kerak: yana {{amount}} $ lik tikish qiling. Hozir {{available}} $ gacha yechish mumkin.",
+        "wager": "Yechishdan oldin yana {{amount}} $ lik tikish qiling: bonus va sovgʻa bilan toʻldirish shunday oʻynab chiqiladi. Hozir {{available}} $ gacha yechish mumkin.",
         "stars_hold": "Yulduzlar bilan toʻldirilgan summani darhol tikish mumkin, yechish esa 21 kundan keyin: {{amount}} $ ni {{date}} dan yechish mumkin boʻladi. Hozir {{available}} $ gacha yechish mumkin."
       },
       "estimate": "Taxminan {{amount}} {{currency}} olasiz",
@@ -250,7 +258,7 @@
         "stars_range": "{{min}} dan {{max}} tagacha yulduz yechish mumkin",
         "exceeds_balance": "Yechish summasi balansingizdan koʻp",
         "generic": "Pul yechish soʻrovini yuborib boʻlmadi",
-        "wager": "Avval yana {{amount}} $ lik tikish qiling: sovgʻa bilan toʻldirilgan summani bir marta oʻynab chiqish kerak.",
+        "wager": "Avval yana {{amount}} $ lik tikish qiling: bonus va sovgʻa bilan toʻldirish shunday oʻynab chiqiladi.",
         "stars_hold": "Yulduzlar bilan toʻldirilgan summani faqat 21 kundan keyin yechish mumkin: hozir {{available}} $ gacha yechsa boʻladi."
       },
       "gift": {

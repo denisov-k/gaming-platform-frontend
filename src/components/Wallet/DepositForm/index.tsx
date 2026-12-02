@@ -197,6 +197,7 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
     setMessageTone(tone);
   };
   const [quote, setQuote] = useState<DepositQuoteResponse | null>(null);
+  const [isBonusTermsOpen, setIsBonusTermsOpen] = useState(false);
   // True until the first price arrives: "rate unavailable" only after a failed request.
   const [isQuoteLoading, setIsQuoteLoading] = useState(true);
   // Deposit by gift: shown only when the gift account is set up and accepts
@@ -279,6 +280,51 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
       window.clearTimeout(timeoutId);
     };
   }, [balanceAmount]);
+
+  // The bonus on a first money deposit (not on gifts): what it is, what
+  // this sum brings, and what has to be done before it can be withdrawn.
+  const bonus = quote?.first_deposit_bonus?.available && currency !== 'gift' ? quote.first_deposit_bonus : null;
+  const formatMoney = (value: number) => Number(value).toFixed(2).replace(/\.00$/, '');
+  // With a sum in the form the total is the main line ("10 $ will come to
+  // the balance: 5 + 5 bonus"); for a transfer to an address, where the sum
+  // is not known beforehand, the offer itself. The rules of wagering open on
+  // a tap.
+  const bonusTotal = bonus && !isChainDeposit && bonus.amount > 0 ? balanceAmount + bonus.amount : 0;
+  const bonusNote = bonus ? (
+    <div
+      id="deposit-bonus"
+      className="flex flex-col gap-1 rounded-[10px] border border-[rgba(245,196,0,0.45)] bg-[rgba(245,196,0,0.08)] px-3 py-2.5"
+    >
+      {bonusTotal > 0 ? (
+        <>
+          <span className="text-xs leading-4 text-[#f5c400]">{t('wallet.deposit.bonus.total_label')}</span>
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-2xl font-semibold leading-8 text-white">{formatMoney(bonusTotal)} $</span>
+            <span className="text-sm leading-5 text-[#f5c400]">
+              {t('wallet.deposit.bonus.split', { amount: formatMoney(balanceAmount), bonus: formatMoney(bonus.amount) })}
+            </span>
+          </div>
+        </>
+      ) : (
+        <span className="text-sm font-semibold leading-5 text-[#f5c400]">
+          {t('wallet.deposit.bonus.title', { percent: bonus.percent, max: formatMoney(bonus.max) })}
+        </span>
+      )}
+      <button
+        type="button"
+        className="self-start text-xs leading-5 text-[rgba(148,154,162,0.95)] underline decoration-dotted underline-offset-2"
+        aria-expanded={isBonusTermsOpen}
+        onClick={() => setIsBonusTermsOpen((open) => !open)}
+      >
+        {t('wallet.deposit.bonus.terms_link')}
+      </button>
+      {isBonusTermsOpen ? (
+        <span className="text-xs leading-5 text-[rgba(148,154,162,0.95)]">
+          {t('wallet.deposit.bonus.title', { percent: bonus.percent, max: formatMoney(bonus.max) })}. {t('wallet.deposit.bonus.terms', { times: bonus.wager_multiplier, min: bonus.min_cashout_multiplier })}
+        </span>
+      ) : null}
+    </div>
+  ) : null;
 
   const openUrl = (url: string) => {
     if (telegramWebApp?.openTelegramLink && url.includes('t.me')) {
@@ -558,7 +604,10 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
                 {t('wallet.deposit.chain.coming_soon', { label: chainNetworks.find((network) => network.network === walletAsset)?.label })}
               </span>
             ) : (
+              <>
+              {bonusNote}
               <ChainAddressPanel state={chainState} address={chainAddress?.network === walletAsset ? chainAddress : null} />
+              </>
             )
           ) : (
           <>
@@ -601,6 +650,7 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
               )}
             </label>
           </div>
+          {bonusNote}
           <button
             className={appPrimaryButtonClassName()}
             disabled={isSubmitting}
@@ -611,7 +661,9 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
               ? t('wallet.shared.processing')
               : method === 'wallet' && !tonWallet
                 ? t('wallet.shared.connect_ton')
-                : t('wallet.deposit.deposit')}
+                : bonusTotal > 0
+                  ? t('wallet.deposit.bonus.submit', { total: formatMoney(bonusTotal) })
+                  : t('wallet.deposit.deposit')}
           </button>
           </>
           )}

@@ -9,6 +9,7 @@ import { useAuth } from "@/hooks/use-auth";
 import Service from '@/services/Games.ts';
 import { getTelegramWebApp, requestWriteAccess, takeWriteAccessOffer } from "@/utils/telegram";
 import TasksService from "@/services/Tasks";
+import { refreshDepositBonus, useDepositBonus } from "@/hooks/use-deposit-bonus";
 import type { TaskDto } from "@/services/Tasks";
 
 // Pause between the end of the first demo round and the offer to let the
@@ -57,6 +58,30 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
   const authStatusRef = useRef<'checking' | 'authenticated' | 'guest'>('checking');
   const userIdRef = useRef<number | null>(null);
   const { user, authStatus, refreshBalance } = useAuth();
+  // The first deposit bonus, for the game's offer (its line above the bet
+  // fields and the card after a demo win).
+  const depositBonus = useDepositBonus(user?.id);
+  const depositBonusRef = useRef(depositBonus);
+  depositBonusRef.current = depositBonus;
+  const sendDepositBonus = useCallback(() => {
+    const bonus = depositBonusRef.current;
+    ref.current?.contentWindow?.postMessage(
+      { type: 'depositBonus', available: Boolean(bonus), percent: bonus?.percent ?? 0, max: bonus?.max ?? 0 },
+      '*'
+    );
+  }, []);
+
+  useEffect(() => {
+    sendDepositBonus();
+  }, [depositBonus, sendDepositBonus]);
+
+  // The deposit window closed: a deposit may have come in, and with it the
+  // bonus is gone.
+  const wasDepositOpen = useRef(false);
+  useEffect(() => {
+    if (wasDepositOpen.current && !isDepositOpen) void refreshDepositBonus();
+    wasDepositOpen.current = isDepositOpen;
+  }, [isDepositOpen]);
   const { i18n } = useTranslation();
   const language = i18n.language;
   // Read when the link is made; a later change is sent instead of reloading
@@ -227,6 +252,9 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
       const data = event.data as HapticEventData;
       if (data.type === 'requestInsets') {
         sendInsets();
+        // The game has started (or started again): it is told about the
+        // first deposit bonus as it stands now.
+        sendDepositBonus();
         return;
       }
 

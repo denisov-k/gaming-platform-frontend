@@ -46,6 +46,20 @@ export interface DepositQuoteResponse {
       currency: string;
     }> | null;
   };
+  // What a first deposit of this size brings on top (backend
+  // controllers/Transactions): `amount` for this sum, 0 when not available.
+  first_deposit_bonus?: FirstDepositBonus;
+}
+
+export interface FirstDepositBonus {
+  available: boolean;
+  percent: number;
+  max: number;
+  // The bonus has to be bet this many times before it can be withdrawn...
+  wager_multiplier: number;
+  // ...by bets lost or cashed out at this multiplier or above.
+  min_cashout_multiplier: number;
+  amount: number;
 }
 
 export interface CryptoBotInvoiceResponse {

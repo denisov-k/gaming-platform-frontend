@@ -11,6 +11,8 @@ import {
   appShellButtonIdleClass,
 } from "@/ui/app-styles";
 import { triggerTelegramImpact } from "@/utils/telegram";
+import { useAuth } from "@/hooks/use-auth";
+import { useDepositBonus } from "@/hooks/use-deposit-bonus";
 
 
 const Navigation = () => {
@@ -19,6 +21,10 @@ const Navigation = () => {
   const navigate = useNavigate()
   const location = useLocation();
   const { pathname } = location;
+  // The first deposit bonus, while it is on offer: a mark on the wallet tab,
+  // seen from every section.
+  const { user } = useAuth();
+  const depositBonus = useDepositBonus(user?.id);
 
   const routes: Array<{ path: string; title: string; icon: ComponentType<{ className?: string }> | null; disabled?: boolean }> = [
     { path: '/', title: t('navigation.play'), icon: Gamepad2 },
@@ -45,11 +51,20 @@ const Navigation = () => {
              onClick={() => onClick(route.path)}
              className={cn(
                appShellButtonClass,
+               'relative',
                pathname === route.path ? appShellButtonActiveClass : appShellButtonIdleClass,
                route.disabled && appShellButtonDisabledClass
              )}>
           {Icon ? <Icon className="h-[18px] w-[18px] shrink-0" /> : null}
           <span>{route.title}</span>
+          {route.path === '/wallet' && depositBonus ? (
+            <span
+              id="wallet-bonus-mark"
+              className="absolute -top-1.5 right-1 rounded-[6px] bg-[#f5c400] px-1 text-[11px] font-bold normal-case leading-4 tracking-normal text-[#412402]"
+            >
+              +{depositBonus.percent}%
+            </span>
+          ) : null}
         </button>
         );
       })}

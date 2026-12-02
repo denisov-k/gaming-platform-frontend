@@ -133,6 +133,14 @@
         "cryptobot": "Crypto Bot",
         "gift": "Gift"
       },
+      "bonus": {
+        "title": "Bonus +{{percent}}% on your first deposit, up to {{max}} $",
+        "total_label": "Your balance gets",
+        "split": "{{amount}} + {{bonus}} bonus",
+        "terms_link": "Wagering terms",
+        "submit": "Deposit and get {{total}} $",
+        "terms": "Before a withdrawal the bonus has to be wagered: bet {{times}} times its amount. Bets that are lost or cashed out at {{min}}x or higher count."
+      },
       "fields": {
         "balance_amount": "Balance amount",
         "loading_quote": "Loading quote...",
@@ -220,7 +228,7 @@
         "gift_empty": "Telegram has no gifts that can be upgraded and sold right now. They appear as limited releases — check back later or choose USDT or TON.",
         "telegram_required": "This method is only available to accounts signed in through Telegram.",
         "unavailable": "This withdrawal method is currently unavailable.",
-        "wager": "A deposit by gift has to be bet once: bet {{amount}} $ more. You can withdraw up to {{available}} $ now.",
+        "wager": "Bet {{amount}} $ more before withdrawing: this is how a bonus and a deposit by gift are wagered. You can withdraw up to {{available}} $ now.",
         "stars": "The Stars go to your account @{{username}}. You can spend them in Telegram — on gifts, subscriptions, in bots and games — but not cash them out. Requests are reviewed first.",
         "stars_username": "Stars are sent to a @username, and your Telegram account has none. Set a username in Telegram settings and open the app again.",
         "stars_hold": "A deposit in Stars can be bet at once and withdrawn after 21 days: {{amount}} $ become withdrawable on {{date}}. You can withdraw up to {{available}} $ now."
@@ -248,7 +256,7 @@
         "select_gift": "Choose a gift",
         "exceeds_balance": "Withdrawal amount exceeds your balance.",
         "generic": "Failed to submit withdrawal request.",
-        "wager": "Bet {{amount}} $ more first: a deposit by gift has to be bet once.",
+        "wager": "Bet {{amount}} $ more first: this is how a bonus and a deposit by gift are wagered.",
         "stars_range": "You can withdraw {{min}} to {{max}} Stars",
         "stars_hold": "A deposit in Stars can be withdrawn only after 21 days: up to {{available}} $ is available now."
       },
