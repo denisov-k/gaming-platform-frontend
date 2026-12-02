@@ -40,6 +40,8 @@ import {
 // times soon, then keep checking the balance (cheap) every few seconds until
 // the money arrives. Paying in another app (Crypto Bot, a wallet) can take
 // minutes, and the server credits it only once the provider confirms it.
+// What the amount field holds when the form is opened from the wallet.
+const DEFAULT_DEPOSIT_AMOUNT = 5;
 const WATCH_EVERY_MS = 6000;
 const WATCH_FOR_MS = 10 * 60_000;
 let walletWatch: ReturnType<typeof setInterval> | null = null;
@@ -105,9 +107,11 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
     setMethod(next);
   };
 
-  // Opened from a bet that lacks money: that sum is filled in. No one-tap
+  // Opened from a bet that lacks money: that sum is filled in. Otherwise a
+  // small sum, enough for a few bets: with 50 here players made a 50-dollar
+  // invoice with one tap and left it unpaid. No one-tap
   // amounts: players took them for fixed prices.
-  const [balanceAmount, setBalanceAmount] = useState(suggestedAmount && suggestedAmount > 0 ? suggestedAmount : 50);
+  const [balanceAmount, setBalanceAmount] = useState(suggestedAmount && suggestedAmount > 0 ? suggestedAmount : DEFAULT_DEPOSIT_AMOUNT);
   // Crypto Bot is the main way to top up: first in the list and open by default.
   const [method, setMethod] = useState<DepositMethod>('cryptobot');
   const [cryptoAsset, setCryptoAsset] = useState<CryptoAsset>('USDT');
