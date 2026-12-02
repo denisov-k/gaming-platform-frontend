@@ -47,7 +47,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  height: 150px;
+  /* Room for the prize above the open box. */
+  height: 164px;
 }
 
 /* Light fanning out behind the box, turning slowly. */
@@ -96,6 +97,9 @@
 
 .daily-box-figure {
   position: relative;
+  /* The lid, put aside, goes beyond the drawing's own frame: without this
+     it was cut off along that frame's edge. */
+  overflow: visible;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
   animation: daily-box-bob 2.8s ease-in-out infinite;
 }
@@ -107,16 +111,39 @@
 
 .daily-box-lid {
   transform-box: fill-box;
-  transform-origin: 15% 100%;
-  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3), opacity 0.45s;
+  transform-origin: 50% 50%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
 .daily-box-stage.open .daily-box-figure {
   animation: none;
+  /* The lid lies to the left: the pair stands in the middle. */
+  transform: translateX(18px);
 }
 
+/* Down beside the box: one edge on the ground, the other on the box's
+   side. (Lifted straight up it hid behind the prize; hung in the air to the
+   left it read as a stray bar.) */
 .daily-box-stage.open .daily-box-lid {
-  transform: translate(-16px, -30px) rotate(-26deg);
+  transform: translate(-66px, 30px) rotate(-36deg);
+}
+
+.daily-box-inner-light,
+.daily-box-beam {
+  opacity: 0;
+  transition: opacity 0.45s 0.15s;
+}
+
+.daily-box-inner-light {
+  filter: blur(3px);
+}
+
+.daily-box-stage.open .daily-box-inner-light {
+  opacity: 0.95;
+}
+
+.daily-box-stage.open .daily-box-beam {
+  opacity: 1;
 }
 
 .daily-box-stage.shaking .daily-box-figure {
@@ -129,30 +156,30 @@
   75% { transform: rotate(7deg) translateY(-2px); }
 }
 
-/* The prize, over the open box. */
+/* The prize, in the light over the open box: the number itself, no plate
+   under it (a dark plate hung there like a sign, apart from the box). */
 .daily-box-prize {
   position: absolute;
   left: 50%;
-  top: 6px;
+  top: 0;
   transform: translateX(-50%);
-  border-radius: 12px;
-  background: rgba(10, 24, 16, 0.86);
-  border: 1px solid rgba(87, 211, 122, 0.55);
-  padding: 2px 14px;
-  color: #57d37a;
-  font-size: 30px;
+  color: #6fe890;
+  font-size: 42px;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.15;
   white-space: nowrap;
-  text-shadow: 0 0 18px rgba(87, 211, 122, 0.45);
+  text-shadow:
+    0 2px 0 rgba(6, 40, 20, 0.9),
+    0 0 14px rgba(20, 60, 34, 0.9),
+    0 0 26px rgba(87, 211, 122, 0.55);
 }
 
 .daily-box-prize.fresh {
-  animation: daily-box-rise 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  animation: daily-box-rise 0.65s cubic-bezier(0.2, 0.9, 0.3, 1.35);
 }
 
 @keyframes daily-box-rise {
-  0% { opacity: 0; transform: translate(-50%, 46px) scale(0.5); }
+  0% { opacity: 0; transform: translate(-50%, 70px) scale(0.35); }
   100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
 }
 

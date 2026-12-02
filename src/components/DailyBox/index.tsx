@@ -160,26 +160,50 @@ export default function DailyBox({ afterOpen }: DailyBoxProps) {
                 <stop offset="0" stopColor="#7be89c" />
                 <stop offset="1" stopColor="#3fb866" />
               </linearGradient>
+              <linearGradient id="daily-box-inside" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#4a2804" />
+                <stop offset="1" stopColor="#8a4f0c" />
+              </linearGradient>
+              <linearGradient id="daily-box-beam" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0" stopColor="#fff2c4" stopOpacity="0.75" />
+                <stop offset="1" stopColor="#fff2c4" stopOpacity="0" />
+              </linearGradient>
             </defs>
-            <ellipse cx="60" cy="108" rx="40" ry="6" fill="rgba(0,0,0,0.35)" />
+            <ellipse cx="60" cy="108" rx="42" ry="6" fill="rgba(0,0,0,0.35)" />
+            {/* The box, seen a little from above: its far wall shows over the
+                near one when the lid is off, with the light that comes out. */}
             <g className="daily-box-base">
-              <rect x="22" y="58" width="76" height="46" rx="6" fill="url(#daily-box-body)" />
-              <rect x="22" y="58" width="76" height="9" fill="rgba(0,0,0,0.16)" />
-              <rect x="54" y="58" width="12" height="46" fill="url(#daily-box-ribbon)" />
+              <rect x="25" y="50" width="70" height="20" rx="4" fill="url(#daily-box-inside)" />
+              <polygon className="daily-box-beam" points="32,62 88,62 104,-6 16,-6" fill="url(#daily-box-beam)" />
+              <ellipse className="daily-box-inner-light" cx="60" cy="61" rx="30" ry="7" fill="#fff2c4" />
+              <rect x="22" y="62" width="76" height="44" rx="5" fill="url(#daily-box-body)" />
+              <rect x="22" y="62" width="76" height="5" rx="2.5" fill="#ffdc8c" />
+              <rect x="54" y="62" width="12" height="44" fill="url(#daily-box-ribbon)" />
+              <rect x="22" y="98" width="76" height="8" rx="4" fill="rgba(0,0,0,0.1)" />
             </g>
+            {/* The lid: on the box, or - once it is open - put down beside it,
+                leaning on its side. */}
             <g className="daily-box-lid">
-              <rect x="16" y="42" width="88" height="20" rx="5" fill="url(#daily-box-lid)" />
-              <rect x="54" y="42" width="12" height="20" fill="url(#daily-box-ribbon)" />
-              <path d="M60 42 C46 22 30 28 38 40 C42 45 52 44 60 42 Z" fill="url(#daily-box-ribbon)" />
-              <path d="M60 42 C74 22 90 28 82 40 C78 45 68 44 60 42 Z" fill="url(#daily-box-ribbon)" />
-              <circle cx="60" cy="41" r="5" fill="#2f9a52" />
+              <rect x="16" y="44" width="88" height="22" rx="5" fill="url(#daily-box-lid)" />
+              <rect x="16" y="60" width="88" height="6" rx="3" fill="rgba(0,0,0,0.12)" />
+              <rect x="54" y="44" width="12" height="22" fill="url(#daily-box-ribbon)" />
+              <path d="M60 44 C46 24 30 30 38 42 C42 47 52 46 60 44 Z" fill="url(#daily-box-ribbon)" />
+              <path d="M60 44 C74 24 90 30 82 42 C78 47 68 46 60 44 Z" fill="url(#daily-box-ribbon)" />
+              <circle cx="60" cy="43" r="5" fill="#2f9a52" />
             </g>
           </svg>
           {lastPrize ? <span className={cn('daily-box-prize', phase === 'opened' && 'fresh')}>+{money(lastPrize.value)}</span> : null}
         </div>
 
         <div className="relative flex flex-col items-center gap-1 text-center">
-          <h2 id="daily-box-title" className="text-[22px] font-bold leading-tight text-white">{t('daily_box.title')}</h2>
+          <h2
+            id="daily-box-title"
+            className={lastPrize
+              ? 'text-sm font-semibold uppercase tracking-[0.06em] text-[#ffd58a]'
+              : 'text-[22px] font-bold leading-tight text-white'}
+          >
+            {t('daily_box.title')}
+          </h2>
           <p className="text-sm leading-5 text-[var(--color-text)]">
             {lastPrize
               ? (wager > 0 ? t('daily_box.prize_note', { wager: money(wager) }) : t('daily_box.prize_note_free'))
