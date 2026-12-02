@@ -293,20 +293,20 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
   const bonusNote = bonus ? (
     <div
       id="deposit-bonus"
-      className="flex flex-col gap-1 rounded-[10px] border border-[rgba(245,196,0,0.45)] bg-[rgba(245,196,0,0.08)] px-3 py-2.5"
+      className="flex flex-col gap-1 rounded-[10px] border border-[rgba(87,211,122,0.45)] bg-[rgba(87,211,122,0.08)] px-3 py-2.5"
     >
       {bonusTotal > 0 ? (
         <>
-          <span className="text-xs leading-4 text-[#f5c400]">{t('wallet.deposit.bonus.total_label')}</span>
+          <span className="text-xs leading-4 text-[#57d37a]">{t('wallet.deposit.bonus.total_label')}</span>
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-2xl font-semibold leading-8 text-white">{formatMoney(bonusTotal)} $</span>
-            <span className="text-sm leading-5 text-[#f5c400]">
+            <span className="text-sm leading-5 text-[#57d37a]">
               {t('wallet.deposit.bonus.split', { amount: formatMoney(balanceAmount), bonus: formatMoney(bonus.amount) })}
             </span>
           </div>
         </>
       ) : (
-        <span className="text-sm font-semibold leading-5 text-[#f5c400]">
+        <span className="text-sm font-semibold leading-5 text-[#57d37a]">
           {t('wallet.deposit.bonus.title', { percent: bonus.percent, max: formatMoney(bonus.max) })}
         </span>
       )}

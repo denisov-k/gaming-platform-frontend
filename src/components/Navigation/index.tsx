@@ -60,7 +60,7 @@ const Navigation = () => {
           {route.path === '/wallet' && depositBonus ? (
             <span
               id="wallet-bonus-mark"
-              className="absolute -top-1.5 right-1 rounded-[6px] bg-[#f5c400] px-1 text-[11px] font-bold normal-case leading-4 tracking-normal text-[#412402]"
+              className="absolute -top-1.5 right-1 rounded-[6px] bg-[#57d37a] px-1 text-[11px] font-bold normal-case leading-4 tracking-normal text-[#052e16]"
             >
               +{depositBonus.percent}%
             </span>
