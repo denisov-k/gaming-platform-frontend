@@ -7,7 +7,10 @@ import { track } from "@/utils/analytics";
 import { useAuth } from "@/hooks/use-auth";
 
 import Service from '@/services/Games.ts';
-import { getTelegramWebApp } from "@/utils/telegram";
+import { getTelegramWebApp, requestWriteAccessOnce } from "@/utils/telegram";
+
+// Pause between the end of the first demo round and Telegram's question.
+const WRITE_ACCESS_DELAY_MS = 1500;
 import { SAFE_AREA_CHANGED_EVENT } from "@/utils/safeArea";
 import { setFrameKeyboardOpen } from "@/utils/keyboard";
 import { isApiError } from "@/services/ApiError";
@@ -21,7 +24,7 @@ interface GameProps {
 }
 
 type HapticEventType = 'impactOccurred' | 'notificationOccurred';
-type PlatformEventType = HapticEventType | 'openDeposit' | 'requestInsets' | 'keyboardVisibility' | 'track';
+type PlatformEventType = HapticEventType | 'openDeposit' | 'requestInsets' | 'keyboardVisibility' | 'track' | 'demoRoundFinished';
 type HapticEventData = {
   type?: PlatformEventType;
   value?: string;
@@ -230,6 +233,15 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
         // Where in the game (the bet button, the demo hint, the top bar).
         setDepositEntry(`game_${typeof request.from === 'string' ? request.from.slice(0, 24) : 'other'}`);
         setIsDepositOpen(true);
+        return;
+      }
+
+      // The first demo round is over: a good moment to ask whether the bot
+      // may write (a moment later, so the result is seen first).
+      if (data.type === 'demoRoundFinished') {
+        window.setTimeout(() => {
+          if (activeRef.current) requestWriteAccessOnce((allowed) => track('write_access', { allowed }));
+        }, WRITE_ACCESS_DELAY_MS);
         return;
       }
 

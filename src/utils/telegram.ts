@@ -2,13 +2,15 @@ export interface TelegramWebApp {
   initData?: string;
   initDataUnsafe?: {
     start_param?: string;
-    user?: { language_code?: string };
+    user?: { language_code?: string; allows_write_to_pm?: boolean };
   };
   isFullscreen?: boolean;
   onEvent?: (eventType: string, callback: () => void) => void;
   offEvent?: (eventType: string, callback: () => void) => void;
   openTelegramLink: (url: string) => void;
   openLink: (url: string) => void;
+  // Telegram's own question "let the bot write to you?" (Bot API 6.9).
+  requestWriteAccess?: (callback?: (allowed: boolean) => void) => void;
   openInvoice?: (url: string, callback?: (status: 'paid' | 'cancelled' | 'failed' | 'pending' | string) => void) => void;
   HapticFeedback?: {
     impactOccurred: (style: 'light' | 'medium' | 'heavy' | 'rigid' | 'soft') => void;
@@ -29,6 +31,30 @@ export function getTelegramWebApp(): TelegramWebApp | null {
   }
 
   return Telegram.WebApp as TelegramWebApp;
+}
+
+const WRITE_ACCESS_ASKED_KEY = 'writeAccessAsked';
+
+// Asks, once per device, to let the bot write to the player. A player who
+// opened the app from a link never started the bot, so it cannot send them
+// anything (reminders, the prize draw) until they allow it. Not asked when
+// Telegram says the bot may already write.
+export function requestWriteAccessOnce(onAnswer: (allowed: boolean) => void) {
+  const app = getTelegramWebApp();
+  if (!app?.initData || typeof app.requestWriteAccess !== 'function') return;
+  if (app.initDataUnsafe?.user?.allows_write_to_pm) return;
+  try {
+    if (window.localStorage.getItem(WRITE_ACCESS_ASKED_KEY) === '1') return;
+    window.localStorage.setItem(WRITE_ACCESS_ASKED_KEY, '1');
+  } catch {
+    // Without storage it would ask on every visit.
+    return;
+  }
+  try {
+    app.requestWriteAccess((allowed) => onAnswer(Boolean(allowed)));
+  } catch {
+    // An old Telegram without the method.
+  }
 }
 
 export function isTelegramFullscreen() {
