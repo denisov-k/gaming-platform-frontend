@@ -7,9 +7,12 @@ import { track } from "@/utils/analytics";
 import { useAuth } from "@/hooks/use-auth";
 
 import Service from '@/services/Games.ts';
-import { getTelegramWebApp, requestWriteAccessOnce } from "@/utils/telegram";
+import { getTelegramWebApp, requestWriteAccess, takeWriteAccessOffer } from "@/utils/telegram";
+import TasksService from "@/services/Tasks";
+import type { TaskDto } from "@/services/Tasks";
 
-// Pause between the end of the first demo round and Telegram's question.
+// Pause between the end of the first demo round and the offer to let the
+// bot write.
 const WRITE_ACCESS_DELAY_MS = 1500;
 import { SAFE_AREA_CHANGED_EVENT } from "@/utils/safeArea";
 import { setFrameKeyboardOpen } from "@/utils/keyboard";
@@ -24,7 +27,7 @@ interface GameProps {
 }
 
 type HapticEventType = 'impactOccurred' | 'notificationOccurred';
-type PlatformEventType = HapticEventType | 'openDeposit' | 'requestInsets' | 'keyboardVisibility' | 'track' | 'demoRoundFinished';
+type PlatformEventType = HapticEventType | 'openDeposit' | 'requestInsets' | 'keyboardVisibility' | 'track' | 'demoRoundFinished' | 'requestWriteAccess';
 type HapticEventData = {
   type?: PlatformEventType;
   value?: string;
@@ -49,6 +52,8 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
   const [depositEntry, setDepositEntry] = useState('game_other');
   const ref = useRef<HTMLIFrameElement | null>(null);
   const refreshBalanceRef = useRef<(() => Promise<void>) | null>(null);
+  // The promo task paid for letting the bot write, while its offer is up.
+  const writeAccessTaskRef = useRef<TaskDto | null>(null);
   const authStatusRef = useRef<'checking' | 'authenticated' | 'guest'>('checking');
   const userIdRef = useRef<number | null>(null);
   const { user, authStatus, refreshBalance } = useAuth();
@@ -236,12 +241,43 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
         return;
       }
 
-      // The first demo round is over: a good moment to ask whether the bot
-      // may write (a moment later, so the result is seen first).
+      // A demo round is over: the game may offer to let the bot write (a
+      // moment later, so the result is seen first). The game shows the
+      // offer; Telegram's question opens when the player accepts it.
       if (data.type === 'demoRoundFinished') {
         window.setTimeout(() => {
-          if (activeRef.current) requestWriteAccessOnce((allowed) => track('write_access', { allowed }));
+          if (!activeRef.current || !takeWriteAccessOffer()) return;
+          // With the reward of the promo task for it, while that task is open.
+          TasksService.getList()
+            .then((tasks) => tasks.find((task) => task.type === 'bot_messages' && !task.completed) ?? null)
+            .catch(() => null)
+            .then((task) => {
+              writeAccessTaskRef.current = task;
+              ref.current?.contentWindow?.postMessage(
+                { type: 'offerWriteAccess', ...(task ? { reward: Number(task.reward) } : {}) },
+                '*'
+              );
+            });
         }, WRITE_ACCESS_DELAY_MS);
+        return;
+      }
+
+      if (data.type === 'requestWriteAccess') {
+        requestWriteAccess((allowed) => {
+          track('write_access', { allowed });
+          const task = writeAccessTaskRef.current;
+          if (!allowed || !task) return;
+          // The server asks Telegram itself before it pays. If it does not
+          // pay, the task stays open in the promo section.
+          TasksService.complete(task.id)
+            .then(() => {
+              writeAccessTaskRef.current = null;
+              ref.current?.contentWindow?.postMessage({ type: 'writeAccessRewarded', reward: Number(task.reward) }, '*');
+              getTelegramWebApp()?.HapticFeedback?.notificationOccurred('success');
+              void refreshBalanceRef.current?.();
+            })
+            .catch(() => undefined);
+        });
         return;
       }
 

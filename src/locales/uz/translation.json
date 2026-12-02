@@ -104,7 +104,8 @@
       "telegram": "Kanalga obuna boʻlish",
       "youtube": "YouTube-kanalga obuna boʻlish",
       "instagram": "Instagramda obuna boʻlish",
-      "x": "X da obuna boʻlish"
+      "x": "X da obuna boʻlish",
+      "bot_messages": "Bot xabarlariga ruxsat berish"
     },
     "start": "Boshlash",
     "empty": "Hozircha promo-vazifalar yoʻq.",
@@ -112,6 +113,7 @@
       "not_subscribed": "Obuna topilmadi. Kanalga obuna boʻling va «Olish» tugmasini yana bosing.",
       "telegram_required": "Vazifa faqat Telegram orqali kirganda ishlaydi.",
       "verification_unavailable": "Obunani tekshirib boʻlmadi. Keyinroq urinib koʻring.",
+      "bot_not_allowed": "Bot hozircha sizga yoza olmaydi. Xabarlarga ruxsat bering va yana «Olish» tugmasini bosing.",
       "generic": "Mukofotni olib boʻlmadi. Qayta urinib koʻring."
     }
   },

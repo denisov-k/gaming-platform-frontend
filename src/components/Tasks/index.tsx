@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Check, Instagram, Send, Twitter, Youtube } from 'lucide-react';
+import { Bell, Check, Instagram, Send, Twitter, Youtube } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Service from '@/services/Tasks.ts';
 import { useTranslation } from 'react-i18next';
 import type { TaskDto } from '@/services/Tasks.ts';
 import { getTelegramWebApp } from '@/utils/telegram';
+import Config from '@/services/Config';
 import { isApiError } from '@/services/ApiError';
 import { track } from '@/utils/analytics';
 import {
@@ -22,6 +23,7 @@ const icons: Record<string, React.ComponentType<{ className?: string }>> = {
   telegram: Send,
   instagram: Instagram,
   youtube: Youtube,
+  bot_messages: Bell,
 };
 
 interface MyComponentProps {
@@ -37,19 +39,20 @@ function getTaskTitle(task: TaskDto, t: (key: string, options?: Record<string, u
     case 'youtube':
     case 'instagram':
     case 'x':
+    case 'bot_messages':
       return t(`tasks.names.${task.type}`);
     default:
       return task.name;
   }
 }
 
-// "+0.25 $", the same way amounts are written elsewhere in the app.
+// "+0.25 $", "+0.10 $", "+1 $": cents in full, whole dollars without them.
 function formatReward(reward: number) {
-  return `+${Number(reward).toFixed(2).replace(/\.?0+$/, '')} $`;
+  return `+${Number(reward).toFixed(2).replace(/\.00$/, '')} $`;
 }
 
 // Error codes the server sends for task claims (controllers/Tasks).
-const CLAIM_ERROR_CODES = ['not_subscribed', 'telegram_required', 'verification_unavailable'];
+const CLAIM_ERROR_CODES = ['not_subscribed', 'telegram_required', 'verification_unavailable', 'bot_not_allowed'];
 
 const TasksList = ({ afterComplete }: MyComponentProps) => {
   const [tasksInProgress, setTasksInProgress] = useState<number[]>([]);
@@ -78,6 +81,32 @@ const TasksList = ({ afterComplete }: MyComponentProps) => {
 
   const startTask = (index: number) => {
     track('task_start', { type: tasksList[index]?.type });
+
+    // Letting the bot write is Telegram's own question, asked right here;
+    // with the answer "yes" the reward is claimed at once.
+    if (tasksList[index]?.type === 'bot_messages') {
+      const showClaim = () => setTasksInProgress((current) => [...current, index]);
+
+      if (typeof telegramWebApp?.requestWriteAccess === 'function') {
+        try {
+          telegramWebApp.requestWriteAccess((allowed) => {
+            track('write_access', { allowed: Boolean(allowed), from: 'task' });
+            showClaim();
+            if (allowed) claimTask(index);
+          });
+          return;
+        } catch {
+          // An old Telegram without the question: the bot's chat instead.
+        }
+      }
+
+      // In the bot's chat "Start" does the same; then "Claim" here.
+      const botLink = Config.data?.api.telegram.twaURL;
+      if (botLink) telegramWebApp?.openTelegramLink(botLink);
+      setTimeout(showClaim, 1000);
+      return;
+    }
+
     setTimeout(() => {
       setTasksInProgress((current) => [...current, index]);
     }, 1000);

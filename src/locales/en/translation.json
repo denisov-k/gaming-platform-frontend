@@ -104,7 +104,8 @@
       "telegram": "Subscribe to the channel",
       "youtube": "Subscribe to the YouTube channel",
       "instagram": "Follow on Instagram",
-      "x": "Follow on X"
+      "x": "Follow on X",
+      "bot_messages": "Allow messages from the bot"
     },
     "start": "Start",
     "empty": "No promo tasks available right now.",
@@ -112,6 +113,7 @@
       "not_subscribed": "Subscription not found. Subscribe to the channel and press Claim again.",
       "telegram_required": "This task is available only when signed in through Telegram.",
       "verification_unavailable": "The subscription could not be checked. Please try again later.",
+      "bot_not_allowed": "The bot cannot write to you yet. Allow messages and press “Claim” again.",
       "generic": "Could not claim the reward. Please try again."
     }
   },

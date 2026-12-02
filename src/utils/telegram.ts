@@ -35,21 +35,28 @@ export function getTelegramWebApp(): TelegramWebApp | null {
 
 const WRITE_ACCESS_ASKED_KEY = 'writeAccessAsked';
 
-// Asks, once per device, to let the bot write to the player. A player who
-// opened the app from a link never started the bot, so it cannot send them
-// anything (reminders, the prize draw) until they allow it. Not asked when
-// Telegram says the bot may already write.
-export function requestWriteAccessOnce(onAnswer: (allowed: boolean) => void) {
+// Whether to offer, now, to let the bot write to the player: once per
+// device, and not when Telegram says the bot may already write. A player
+// who opened the app from a link never started the bot, so it cannot send
+// them anything (reminders, the prize draw) until they allow it.
+export function takeWriteAccessOffer(): boolean {
   const app = getTelegramWebApp();
-  if (!app?.initData || typeof app.requestWriteAccess !== 'function') return;
-  if (app.initDataUnsafe?.user?.allows_write_to_pm) return;
+  if (!app?.initData || typeof app.requestWriteAccess !== 'function') return false;
+  if (app.initDataUnsafe?.user?.allows_write_to_pm) return false;
   try {
-    if (window.localStorage.getItem(WRITE_ACCESS_ASKED_KEY) === '1') return;
+    if (window.localStorage.getItem(WRITE_ACCESS_ASKED_KEY) === '1') return false;
     window.localStorage.setItem(WRITE_ACCESS_ASKED_KEY, '1');
   } catch {
-    // Without storage it would ask on every visit.
-    return;
+    // Without storage it would offer on every visit.
+    return false;
   }
+  return true;
+}
+
+// Telegram's own question, after the player accepted the offer.
+export function requestWriteAccess(onAnswer: (allowed: boolean) => void) {
+  const app = getTelegramWebApp();
+  if (!app?.initData || typeof app.requestWriteAccess !== 'function') return;
   try {
     app.requestWriteAccess((allowed) => onAnswer(Boolean(allowed)));
   } catch {
