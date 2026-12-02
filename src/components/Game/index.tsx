@@ -2,6 +2,7 @@ import { FC, lazy, Suspense, useCallback } from "react";
 import { useEffect, useState, useRef } from "react";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { track } from "@/utils/analytics";
 
 import { useAuth } from "@/hooks/use-auth";
@@ -10,6 +11,7 @@ import Service from '@/services/Games.ts';
 import { getTelegramWebApp, requestWriteAccess, takeWriteAccessOffer } from "@/utils/telegram";
 import TasksService from "@/services/Tasks";
 import { refreshDepositBonus, useDepositBonus } from "@/hooks/use-deposit-bonus";
+import { useDailyBox } from "@/hooks/use-daily-box";
 import type { TaskDto } from "@/services/Tasks";
 
 // Pause between the end of the first demo round and the offer to let the
@@ -28,7 +30,7 @@ interface GameProps {
 }
 
 type HapticEventType = 'impactOccurred' | 'notificationOccurred';
-type PlatformEventType = HapticEventType | 'openDeposit' | 'requestInsets' | 'keyboardVisibility' | 'track' | 'demoRoundFinished' | 'requestWriteAccess';
+type PlatformEventType = HapticEventType | 'openDeposit' | 'requestInsets' | 'keyboardVisibility' | 'track' | 'demoRoundFinished' | 'requestWriteAccess' | 'openPromo';
 type HapticEventData = {
   type?: PlatformEventType;
   value?: string;
@@ -63,6 +65,13 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
   const depositBonus = useDepositBonus(user?.id);
   const depositBonusRef = useRef(depositBonus);
   depositBonusRef.current = depositBonus;
+  // The box of the day (the promo section): while today's is closed the game
+  // says so after a demo round, once a visit.
+  const navigate = useNavigate();
+  const dailyBox = useDailyBox(user?.id);
+  const dailyBoxRef = useRef(dailyBox);
+  dailyBoxRef.current = dailyBox;
+  const boxHintShownRef = useRef(false);
   const sendDepositBonus = useCallback(() => {
     const bonus = depositBonusRef.current;
     ref.current?.contentWindow?.postMessage(
@@ -274,7 +283,16 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
       // offer; Telegram's question opens when the player accepts it.
       if (data.type === 'demoRoundFinished') {
         window.setTimeout(() => {
-          if (!activeRef.current || !takeWriteAccessOffer()) return;
+          if (!activeRef.current) return;
+          // Nothing to ask about the bot (it may write already, or was
+          // asked): the box of the day instead, if it is still closed.
+          if (!takeWriteAccessOffer()) {
+            if (dailyBoxRef.current?.available && !boxHintShownRef.current) {
+              boxHintShownRef.current = true;
+              ref.current?.contentWindow?.postMessage({ type: 'offerDailyBox' }, '*');
+            }
+            return;
+          }
           // With the reward of the promo task for it, while that task is open.
           // A player who has done the task already let the bot write (in
           // this visit: Telegram's data here is from the app's start and
@@ -291,6 +309,11 @@ const Game: FC<GameProps> = ({ id, active = true }) => {
               );
             });
         }, WRITE_ACCESS_DELAY_MS);
+        return;
+      }
+
+      if (data.type === 'openPromo') {
+        navigate('/promo');
         return;
       }
 

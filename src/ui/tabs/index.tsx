@@ -40,6 +40,8 @@ const Tabs: FC<TabsProps> = ({ items, defaultIndex = 0, onClick }) => {
                className={cn(
                  appShellButtonClass,
                  appShellButtonIdleClass,
+                 // For a mark on a tab (the promo section's box).
+                 'relative',
                  '[&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0',
                  activeIndex === index && appShellButtonActiveClass
                )}>

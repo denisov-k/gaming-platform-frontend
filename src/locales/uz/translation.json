@@ -151,6 +151,7 @@
         "pay_amount_fee": "Toʻlov summasi · komissiya {{fee}}%"
       },
       "info": {
+        "stars_by_card": "Yulduzlar yetmayaptimi? Telegram toʻlov paytida ularni karta orqali sotib olishni taklif qiladi.",
         "stars_unavailable": "Yulduzlar bilan toʻlash uchun mini-ilovani Telegramda oching.",
         "wallet_connected": "Ulangan hamyon: {{address}}",
         "wallet_disconnected": "Toʻgʻridan-toʻgʻri toʻlash uchun TON-hamyonni ulang."
@@ -298,6 +299,7 @@
         "transfer_in": "Oʻyinchidan oʻtkazma",
         "transfer_out": "Oʻyinchiga oʻtkazma",
         "task": "Vazifa mukofoti",
+        "daily_box": "Kun qutisi",
         "deposit": "Yulduzlar bilan toʻldirish",
         "deposit_wallet": "TON bilan toʻldirish",
         "deposit_cryptobot": "Crypto Bot orqali toʻldirish",
@@ -409,7 +411,34 @@
     "kicker": "Kolleksiya",
     "your_collection": "Kolleksiyangiz"
   },
+  "daily_box": {
+    "kicker": "Har kuni",
+    "up_to": "{{amount}} gacha",
+    "chances": "Imkoniyatlar va shartlar",
+    "title": "Kun qutisi",
+    "subtitle": "Kuniga bir marta — oʻyin uchun sovgʻa. Oching va ichida nima borligini bilib oling.",
+    "open": "Qutini ochish",
+    "opening": "Ochilmoqda…",
+    "next": "Keyingi quti {{time}} dan keyin",
+    "prize_note": "Balansga tushdi. Yechib olish uchun yana {{wager}} tiking.",
+    "prize_note_free": "Balansga tushdi.",
+    "inside": "Ichida nima bor",
+    "chance": "{{chance}}%",
+    "terms": "Sovgʻa darhol balansga tushadi. Yechib olishdan oldin uni {{multiplier}} marta tikish kerak.",
+    "mark": "sovgʻa",
+    "errors": {
+      "bot_not_allowed": "Kun qutisi botga yozishga ruxsat berganlar uchun. Xabarlarga ruxsat bering va yana oching.",
+      "telegram_required": "Quti faqat Telegramda ochiladi.",
+      "verification_unavailable": "Hozir tekshirib boʻlmayapti. Birozdan keyin urinib koʻring.",
+      "failed": "Ochib boʻlmadi. Yana urinib koʻring."
+    }
+  },
   "promo": {
+    "tabs": {
+      "box": "Quti",
+      "raffle": "Oʻyin",
+      "tasks": "Vazifalar"
+    },
     "kicker": "Kampaniyalar",
     "title": "Vazifalar",
     "subtitle": "Vazifalarni bajaring va balansga bonus oling."

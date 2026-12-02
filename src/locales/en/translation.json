@@ -151,6 +151,7 @@
         "pay_amount_fee": "To pay · {{fee}}% fee"
       },
       "info": {
+        "stars_by_card": "Short on Stars? Telegram will offer to buy them by card right at payment.",
         "stars_unavailable": "Open the mini app in Telegram to pay with Stars.",
         "wallet_connected": "Connected wallet: {{address}}",
         "wallet_disconnected": "Connect a TON wallet to pay directly from your wallet."
@@ -298,6 +299,7 @@
         "transfer_in": "Transfer from player",
         "transfer_out": "Transfer to player",
         "task": "Task reward",
+        "daily_box": "Box of the day",
         "deposit": "Stars deposit",
         "deposit_wallet": "TON deposit",
         "deposit_cryptobot": "Crypto Bot deposit",
@@ -409,7 +411,34 @@
     "kicker": "Collection",
     "your_collection": "Your collection"
   },
+  "daily_box": {
+    "kicker": "Every day",
+    "up_to": "up to {{amount}}",
+    "chances": "Chances and terms",
+    "title": "Box of the day",
+    "subtitle": "Once a day, a prize to play with. Open it and see what is inside.",
+    "open": "Open the box",
+    "opening": "Opening…",
+    "next": "Next box in {{time}}",
+    "prize_note": "Already on your balance. To withdraw, bet {{wager}} more.",
+    "prize_note_free": "Already on your balance.",
+    "inside": "What is inside",
+    "chance": "{{chance}}%",
+    "terms": "The prize is credited to the balance at once. Before a withdrawal it has to be bet {{multiplier}} times.",
+    "mark": "gift",
+    "errors": {
+      "bot_not_allowed": "The box of the day is for players who let the bot write to them. Allow messages and open it again.",
+      "telegram_required": "The box opens only in Telegram.",
+      "verification_unavailable": "This cannot be checked right now. Try a little later.",
+      "failed": "Could not open it. Try again."
+    }
+  },
   "promo": {
+    "tabs": {
+      "box": "Box",
+      "raffle": "Draw",
+      "tasks": "Tasks"
+    },
     "kicker": "Campaigns",
     "title": "Tasks",
     "subtitle": "Complete tasks and get a bonus on your balance."

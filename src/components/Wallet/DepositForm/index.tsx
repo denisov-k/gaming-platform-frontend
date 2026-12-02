@@ -112,8 +112,15 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
   // invoice with one tap and left it unpaid. No one-tap
   // amounts: players took them for fixed prices.
   const [balanceAmount, setBalanceAmount] = useState(suggestedAmount && suggestedAmount > 0 ? suggestedAmount : DEFAULT_DEPOSIT_AMOUNT);
-  // Crypto Bot is the main way to top up: first in the list and open by default.
-  const [method, setMethod] = useState<DepositMethod>('cryptobot');
+  // Stars are the main way to top up: first in the list and open by default.
+  // They are the one way a player with no crypto can pay - Telegram sells the
+  // Stars that are missing, by card, in the payment sheet itself. Crypto Bot
+  // used to be open by default: every invoice of the first days was made
+  // there (a tap on what is open) and none was paid - it takes crypto already
+  // lying in Crypto Bot. Outside Telegram there are no Stars invoices: there
+  // the form opens on Crypto Bot as before.
+  const [startsWithStars] = useState(() => Boolean(getTelegramWebApp()?.openInvoice));
+  const [method, setMethod] = useState<DepositMethod>(startsWithStars ? 'stars' : 'cryptobot');
   const [cryptoAsset, setCryptoAsset] = useState<CryptoAsset>('USDT');
   // The wallet tab: TON through TON Connect, or USDT to the player's own
   // address in a network (only the networks the server offers).
@@ -125,7 +132,7 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
   // The tabs: first the currency the player has, then where it is.
   type Currency = 'USDT' | 'TON' | 'stars' | 'gift';
   type UsdtSource = 'cryptobot' | ChainDepositNetwork['network'];
-  const [currency, setCurrency] = useState<Currency>('USDT');
+  const [currency, setCurrency] = useState<Currency>(startsWithStars ? 'stars' : 'USDT');
   const [usdtSource, setUsdtSource] = useState<UsdtSource>('cryptobot');
   const [tonSource, setTonSource] = useState<'cryptobot' | 'wallet'>('cryptobot');
 
@@ -240,7 +247,7 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
   const canUseTonWallet = Boolean(tonWallet);
   const paymentPreview = getPaymentPreview(method, balanceAmount, cryptoAsset, quote, t);
   const infoText = method === 'stars'
-    ? (canUseInvoice ? '' : t('wallet.deposit.info.stars_unavailable'))
+    ? t(canUseInvoice ? 'wallet.deposit.info.stars_by_card' : 'wallet.deposit.info.stars_unavailable')
     : method === 'wallet' && walletAsset === 'TON'
       ? (canUseTonWallet
         ? t('wallet.deposit.info.wallet_connected', { address: shortenAddress(tonAddress || user?.wallet?.address || '') })
@@ -492,10 +499,10 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
       <div id="deposit-form" className={appSectionClass}>
         <span className={appTitleClass}>{t('wallet.deposit.title')}</span>
         <div className={`${appSegmentedClass} grid-cols-4`}>
+          <button className={appSegmentButtonClassName(currency === 'stars')} type="button" onClick={() => chooseCurrency('stars')}>{t('wallet.deposit.currencies.stars')}</button>
           <button className={appSegmentButtonClassName(currency === 'USDT')} type="button" onClick={() => chooseCurrency('USDT')}>{t('wallet.deposit.currencies.usdt')}</button>
           <button className={appSegmentButtonClassName(currency === 'TON')} type="button" onClick={() => chooseCurrency('TON')}>{t('wallet.deposit.currencies.ton')}</button>
           <button className={appSegmentButtonClassName(currency === 'gift')} type="button" onClick={() => chooseCurrency('gift')}>{t('wallet.deposit.currencies.gift')}</button>
-          <button className={appSegmentButtonClassName(currency === 'stars')} type="button" onClick={() => chooseCurrency('stars')}>{t('wallet.deposit.currencies.stars')}</button>
         </div>
         {method === 'gift' && !canDepositGift ? (
           // Always a tab, as the other methods; says so when it cannot be used.

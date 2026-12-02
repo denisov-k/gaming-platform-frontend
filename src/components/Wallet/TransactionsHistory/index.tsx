@@ -15,7 +15,7 @@ import {
 // example ones an admin typed by hand) are shown as they are.
 const KNOWN_REASONS = new Set([
   'registration', 'purchase', 'win', 'return', 'rake', 'rakeback', 'agency',
-  'transfer', 'task', 'deposit', 'deposit_wallet', 'deposit_cryptobot', 'deposit_gift', 'deposit_chain',
+  'transfer', 'task', 'daily_box', 'deposit', 'deposit_wallet', 'deposit_cryptobot', 'deposit_gift', 'deposit_chain',
   'withdraw', 'withdraw_refund', 'deposit_refund',
 ]);
 

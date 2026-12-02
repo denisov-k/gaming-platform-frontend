@@ -29,6 +29,34 @@ export interface RaffleOverview {
 const getRaffle = async (): Promise<RaffleOverview> =>
   transport.request('/promo/raffle').then((res) => res.data);
 
-const promoService = { getRaffle };
+// The box of the day (backend controllers/DailyBox).
+export interface DailyBoxPrize {
+  // "money": value in balance units, credited at once.
+  type: string;
+  value: number;
+}
+
+export interface DailyBoxState {
+  enabled: boolean;
+  // Today's box is still closed.
+  available: boolean;
+  // When the next day begins.
+  next_at: string;
+  // Only for players the bot may write to.
+  require_bot: boolean;
+  // A money prize has to be bet this many times before a withdrawal.
+  wager_multiplier: number;
+  last: (DailyBoxPrize & { day: string }) | null;
+  // What may be inside, with the chance of each in percent.
+  prizes: Array<DailyBoxPrize & { chance: number }>;
+}
+
+const getDailyBox = async (): Promise<DailyBoxState> =>
+  transport.request('/promo/daily-box').then((res) => res.data);
+
+const openDailyBox = async (): Promise<DailyBoxState & { prize: DailyBoxPrize }> =>
+  transport.request('/promo/daily-box/open', {}, 'post').then((res) => res.data);
+
+const promoService = { getRaffle, getDailyBox, openDailyBox };
 
 export default promoService;

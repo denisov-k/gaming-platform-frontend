@@ -1,0 +1,292 @@
+/* The box of the day: a warm gold card, apart from the blue of the weekly
+   draw under it. Green is the colour of what the player gets (the bonus
+   marks). The box stands on a stage with light behind it; opened, its lid
+   lifts off and the prize rises out. */
+.daily-box-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 16px;
+  background:
+    radial-gradient(90% 60% at 50% 30%, rgba(255, 190, 92, 0.26) 0%, rgba(255, 190, 92, 0) 70%),
+    linear-gradient(170deg, #4a3210 0%, #2a2118 48%, #15171a 100%);
+  border: 1px solid rgba(255, 196, 102, 0.3);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+}
+
+.daily-box-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: rgba(255, 196, 102, 0.16);
+  padding: 4px 10px;
+  color: #ffd58a;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.daily-box-top {
+  border-radius: 999px;
+  background: #57d37a;
+  padding: 3px 10px;
+  color: #052e16;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* ---- the stage ---------------------------------------------------------- */
+
+.daily-box-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 150px;
+}
+
+/* Light fanning out behind the box, turning slowly. */
+.daily-box-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 260px;
+  height: 260px;
+  margin: -130px 0 0 -130px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 210, 130, 0.22) 0deg 9deg, rgba(255, 210, 130, 0) 9deg 22deg);
+  -webkit-mask-image: radial-gradient(circle, #000 12%, transparent 66%);
+  mask-image: radial-gradient(circle, #000 12%, transparent 66%);
+  opacity: 0.55;
+  animation: daily-box-turn 22s linear infinite;
+  transition: opacity 0.4s;
+}
+
+.daily-box-stage.open .daily-box-rays {
+  opacity: 1;
+}
+
+@keyframes daily-box-turn {
+  to { transform: rotate(360deg); }
+}
+
+.daily-box-spark {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff3cf;
+  box-shadow: 0 0 8px 2px rgba(255, 220, 150, 0.8);
+  animation: daily-box-twinkle 2.6s ease-in-out infinite;
+}
+
+.daily-box-spark.s1 { left: 22%; top: 22%; }
+.daily-box-spark.s2 { right: 20%; top: 36%; width: 5px; height: 5px; animation-delay: 0.9s; }
+.daily-box-spark.s3 { left: 30%; bottom: 20%; width: 4px; height: 4px; animation-delay: 1.7s; }
+
+@keyframes daily-box-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.daily-box-figure {
+  position: relative;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+  animation: daily-box-bob 2.8s ease-in-out infinite;
+}
+
+@keyframes daily-box-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.daily-box-lid {
+  transform-box: fill-box;
+  transform-origin: 15% 100%;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3), opacity 0.45s;
+}
+
+.daily-box-stage.open .daily-box-figure {
+  animation: none;
+}
+
+.daily-box-stage.open .daily-box-lid {
+  transform: translate(-16px, -30px) rotate(-26deg);
+}
+
+.daily-box-stage.shaking .daily-box-figure {
+  animation: daily-box-shake 0.28s linear infinite;
+}
+
+@keyframes daily-box-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-7deg) translateY(-2px); }
+  75% { transform: rotate(7deg) translateY(-2px); }
+}
+
+/* The prize, over the open box. */
+.daily-box-prize {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: rgba(10, 24, 16, 0.86);
+  border: 1px solid rgba(87, 211, 122, 0.55);
+  padding: 2px 14px;
+  color: #57d37a;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-shadow: 0 0 18px rgba(87, 211, 122, 0.45);
+}
+
+.daily-box-prize.fresh {
+  animation: daily-box-rise 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+}
+
+@keyframes daily-box-rise {
+  0% { opacity: 0; transform: translate(-50%, 46px) scale(0.5); }
+  100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* ---- what may be inside ------------------------------------------------- */
+
+.daily-box-chips {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daily-box-chips li {
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  color: var(--color-text);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-box-chips li.top {
+  border-color: rgba(255, 196, 102, 0.5);
+  color: #ffd58a;
+}
+
+.daily-box-chips li.won {
+  border-color: #57d37a;
+  background: rgba(87, 211, 122, 0.16);
+  color: #57d37a;
+}
+
+/* ---- the action --------------------------------------------------------- */
+
+.daily-box-open {
+  position: relative;
+  height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #6fe090 0%, #45c069 100%);
+  box-shadow: 0 6px 18px rgba(87, 211, 122, 0.28);
+  color: #052e16;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.daily-box-open:disabled {
+  opacity: 0.75;
+  cursor: default;
+}
+
+.daily-box-next {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-box-error {
+  position: relative;
+  margin: 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 92, 116, 0.32);
+  background: rgba(255, 92, 116, 0.07);
+  padding: 8px 12px;
+  color: var(--color-text);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.daily-box-inside-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--color-text);
+  font-size: 13px;
+  opacity: 0.75;
+  cursor: pointer;
+}
+
+.daily-box-inside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.daily-box-inside li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.daily-box-inside li span:first-child {
+  color: #fff;
+  font-weight: 600;
+}
+
+.daily-box-inside .daily-box-terms {
+  margin-top: 4px;
+  opacity: 0.8;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .daily-box-rays,
+  .daily-box-spark,
+  .daily-box-figure,
+  .daily-box-stage.shaking .daily-box-figure,
+  .daily-box-prize.fresh {
+    animation: none;
+  }
+}

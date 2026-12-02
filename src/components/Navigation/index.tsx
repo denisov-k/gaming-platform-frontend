@@ -13,6 +13,7 @@ import {
 import { triggerTelegramImpact } from "@/utils/telegram";
 import { useAuth } from "@/hooks/use-auth";
 import { useDepositBonus } from "@/hooks/use-deposit-bonus";
+import { useDailyBox } from "@/hooks/use-daily-box";
 
 
 const Navigation = () => {
@@ -25,6 +26,8 @@ const Navigation = () => {
   // seen from every section.
   const { user } = useAuth();
   const depositBonus = useDepositBonus(user?.id);
+  // Today's box of the day is not opened yet: a mark on the promo tab.
+  const dailyBox = useDailyBox(user?.id);
 
   const routes: Array<{ path: string; title: string; icon: ComponentType<{ className?: string }> | null; disabled?: boolean }> = [
     { path: '/', title: t('navigation.play'), icon: Gamepad2 },
@@ -63,6 +66,14 @@ const Navigation = () => {
               className="absolute -top-1.5 right-1 rounded-[6px] bg-[#57d37a] px-1 text-[11px] font-bold normal-case leading-4 tracking-normal text-[#052e16]"
             >
               +{depositBonus.percent}%
+            </span>
+          ) : null}
+          {route.path === '/promo' && dailyBox?.available ? (
+            <span
+              id="promo-box-mark"
+              className="absolute -top-1.5 right-1 rounded-[6px] bg-[#57d37a] px-1 text-[11px] font-bold normal-case leading-4 tracking-normal text-[#052e16]"
+            >
+              {t('daily_box.mark')}
             </span>
           ) : null}
         </button>
