@@ -136,8 +136,8 @@
       "bonus": {
         "title": "Bonus +{{percent}}% on your first deposit, up to {{max}} $",
         "total_label": "Your balance gets",
-        "split": "{{amount}} + {{bonus}} bonus",
-        "terms_link": "Wagering terms",
+        "split": "{{amount}} $ yours + {{bonus}} $ bonus",
+        "terms_link": "Bonus terms",
         "submit": "Deposit and get {{total}} $",
         "terms": "Before a withdrawal the bonus has to be wagered: bet {{times}} times its amount. Bets that are lost or cashed out at {{min}}x or higher count."
       },

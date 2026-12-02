@@ -136,8 +136,8 @@
       "bonus": {
         "title": "Birinchi toʻldirishga +{{percent}}% bonus, {{max}} $ gacha",
         "total_label": "Balansga tushadi",
-        "split": "{{amount}} + {{bonus}} bonus",
-        "terms_link": "Oʻynab chiqish shartlari",
+        "split": "{{amount}} $ sizniki + {{bonus}} $ bonus",
+        "terms_link": "Bonus shartlari",
         "submit": "Toʻldirish va {{total}} $ olish",
         "terms": "Yechishdan oldin bonusni oʻynab chiqish kerak: bonusdan {{times}} baravar koʻp summaga tikish qiling. Yutqazilgan yoki {{min}}x va undan yuqori koeffitsiyentda olingan tikishlar hisobga olinadi."
       },

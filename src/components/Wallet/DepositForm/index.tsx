@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { beginCell } from '@ton/core';
 import { useTonAddress, useTonConnectUI, useTonWallet } from '@tonconnect/ui-react';
-import { Star } from 'lucide-react';
+import { ChevronDown, Star } from 'lucide-react';
 import { track } from '@/utils/analytics';
 import AuthService from '@/services/Auth';
 
@@ -304,13 +304,20 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
     >
       {bonusTotal > 0 ? (
         <>
-          <span className="text-xs leading-4 text-[#57d37a]">{t('wallet.deposit.bonus.total_label')}</span>
-          <div className="flex items-baseline justify-between gap-3">
-            <span className="text-2xl font-semibold leading-8 text-white">{formatMoney(bonusTotal)} $</span>
-            <span className="text-sm leading-5 text-[#57d37a]">
-              {t('wallet.deposit.bonus.split', { amount: formatMoney(balanceAmount), bonus: formatMoney(bonus.amount) })}
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs leading-4 text-[#57d37a]">{t('wallet.deposit.bonus.total_label')}</span>
+            {/* What the bonus adds: the percent while the whole deposit is
+                matched, the sum once it is over the bonus's ceiling. */}
+            <span className="rounded-[6px] bg-[#57d37a] px-1.5 text-xs font-bold leading-5 text-[#052e16]">
+              {bonus.amount >= (balanceAmount * bonus.percent) / 100 - 0.005
+                ? `+${bonus.percent}%`
+                : `+${formatMoney(bonus.amount)} $`}
             </span>
           </div>
+          <span className="text-[28px] font-bold leading-8 text-white">{formatMoney(bonusTotal)} $</span>
+          <span className="text-sm leading-5 text-[var(--color-text)]">
+            {t('wallet.deposit.bonus.split', { amount: formatMoney(balanceAmount), bonus: formatMoney(bonus.amount) })}
+          </span>
         </>
       ) : (
         <span className="text-sm font-semibold leading-5 text-[#57d37a]">
@@ -319,11 +326,12 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
       )}
       <button
         type="button"
-        className="self-start text-xs leading-5 text-[rgba(148,154,162,0.95)] underline decoration-dotted underline-offset-2"
+        className="mt-0.5 inline-flex items-center gap-1 self-start text-xs leading-5 text-[rgba(148,154,162,0.95)]"
         aria-expanded={isBonusTermsOpen}
         onClick={() => setIsBonusTermsOpen((open) => !open)}
       >
         {t('wallet.deposit.bonus.terms_link')}
+        <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isBonusTermsOpen ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {isBonusTermsOpen ? (
         <span className="text-xs leading-5 text-[rgba(148,154,162,0.95)]">
