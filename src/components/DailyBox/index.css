@@ -100,6 +100,7 @@
   /* The lid, put aside, goes beyond the drawing's own frame: without this
      it was cut off along that frame's edge. */
   overflow: visible;
+  flex: none;
   filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
   animation: daily-box-bob 2.8s ease-in-out infinite;
 }

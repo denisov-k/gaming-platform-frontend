@@ -146,7 +146,8 @@ export default function DailyBox({ afterOpen }: DailyBoxProps) {
           <span className="daily-box-spark s1" />
           <span className="daily-box-spark s2" />
           <span className="daily-box-spark s3" />
-          <svg className="daily-box-figure" viewBox="0 0 120 120" width="128" height="128">
+          {/* Wide enough for the lid put down beside the box: Safari cuts an SVG at its frame (and at the frame of its shadow filter) whatever the overflow says. */}
+          <svg className="daily-box-figure" viewBox="-60 0 240 120" width="256" height="128">
             <defs>
               <linearGradient id="daily-box-body" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#ffbe4d" />
@@ -173,9 +174,9 @@ export default function DailyBox({ afterOpen }: DailyBoxProps) {
             {/* The box, seen a little from above: its far wall shows over the
                 near one when the lid is off, with the light that comes out. */}
             <g className="daily-box-base">
-              <rect x="25" y="50" width="70" height="20" rx="4" fill="url(#daily-box-inside)" />
+              <rect x="25" y="53" width="70" height="17" rx="4" fill="url(#daily-box-inside)" />
               <polygon className="daily-box-beam" points="32,62 88,62 104,-6 16,-6" fill="url(#daily-box-beam)" />
-              <ellipse className="daily-box-inner-light" cx="60" cy="61" rx="30" ry="7" fill="#fff2c4" />
+              <ellipse className="daily-box-inner-light" cx="60" cy="61" rx="36" ry="8" fill="#fff2c4" />
               <rect x="22" y="62" width="76" height="44" rx="5" fill="url(#daily-box-body)" />
               <rect x="22" y="62" width="76" height="5" rx="2.5" fill="#ffdc8c" />
               <rect x="54" y="62" width="12" height="44" fill="url(#daily-box-ribbon)" />
