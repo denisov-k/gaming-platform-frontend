@@ -334,7 +334,22 @@
       "copied": "Nusxalandi",
       "referral_label": "Referal havola",
       "telegram_only": "Ulashish Telegram ichida eng yaxshi ishlaydi",
-      "description": "Doʻstlarni taklif qiling va ularning yutuqlaridan 10% oling. Havolani xonangizda hali oʻynamagan odamga yuboring"
+      "description": "Doʻstlarni taklif qiling va ularning har bir tikishidan foiz oling.",
+      "kicker": "Doʻstlarni taklif qiling",
+      "headline": "Doʻstlarning har bir tikishidan {{percent}}% — umrbod",
+      "example": "Doʻstingiz {{bet}} tikdi — sizga {{earned}}. U yutdimi yoki yutqazdimi, farqi yoʻq.",
+      "step_1": "Doʻstingizga havolangizni yuboring.",
+      "step_2": "Doʻstingiz Podarix-ni ochib, haqiqiy balansda oʻynaydi.",
+      "step_3": "Uning har bir tikishidan sizga {{percent}}% tushadi — «Mukofotlar» boʻlimida oling.",
+      "share_text": "Podarix-ga kir: raketa uchadi, koeffitsiyent oʻsadi — vaqtida yechib ol. Demo bepul, birinchi toʻldirishga +100%.",
+      "friends": "Doʻstlar",
+      "earned": "Ishlab topildi",
+      "title_line": "doʻstlaringizning har bir tikishidan",
+      "forever": "umrbod",
+      "friend_bets": "Doʻst {{bet}} tikadi",
+      "you_get": "sizga {{earned}}",
+      "invite": "Doʻstni taklif qilish",
+      "how": "Bu qanday ishlaydi"
     },
     "invite_players": {
       "description": "Havola orqali kelgan oʻyinchi sizga biriktiriladi, siz esa uning yutuqlaridan foiz olasiz.",
@@ -364,7 +379,7 @@
     },
     "rewards": {
       "kicker": "Mukofotlar",
-      "subtitle": "Referallardan daromadni kuzating va mavjud mukofotlarni yigʻib oling",
+      "subtitle": "Bu yerda doʻstlaringiz tikishlaridan foizingiz yigʻiladi. Balansga oʻtkazish uchun «Yigʻish» tugmasini bosing.",
       "collect": "Yigʻish",
       "date": "Yangilandi:",
       "last_collect": "Oxirgi yigʻish:",

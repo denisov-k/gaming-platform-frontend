@@ -1,0 +1,217 @@
+/* Inviting friends: a deep blue card in the app's accent colour (as the
+   weekly draw's), the share in large figures, money in green. */
+.invite-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 20px 16px 14px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(127, 211, 245, 0.22) 0%, rgba(127, 211, 245, 0) 55%),
+    linear-gradient(160deg, #1d4f69 0%, #163a4f 45%, #10202b 100%);
+  border: 1px solid rgba(127, 211, 245, 0.22);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  color: #fff;
+}
+
+.invite-glow {
+  position: absolute;
+  top: -60px;
+  left: -40px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(87, 211, 122, 0.28) 0%, rgba(87, 211, 122, 0) 70%);
+  pointer-events: none;
+}
+
+.invite-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.invite-percent {
+  flex: none;
+  color: #6fe890;
+  font-size: 64px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-shadow: 0 0 24px rgba(87, 211, 122, 0.45);
+}
+
+.invite-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.invite-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.invite-forever {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8fd8f5;
+}
+
+.invite-example {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.invite-example-chip {
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d8e6ef;
+}
+
+.invite-example-chip.won {
+  background: rgba(87, 211, 122, 0.16);
+  color: #6fe890;
+}
+
+.invite-stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.invite-stats > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 8px;
+}
+
+.invite-stats > div + div {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.invite-stat-value {
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.invite-stat-value.green {
+  color: #6fe890;
+}
+
+.invite-stat-label {
+  font-size: 12px;
+  color: #9fb4c2;
+}
+
+.invite-actions {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 52px;
+  gap: 8px;
+}
+
+.invite-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 50px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #6fe090 0%, #45c069 100%);
+  box-shadow: 0 6px 18px rgba(87, 211, 122, 0.28);
+  color: #052e16;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.invite-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  border: 1px solid rgba(127, 211, 245, 0.35);
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  color: #8fd8f5;
+  cursor: pointer;
+}
+
+.invite-copy.done {
+  border-color: rgba(87, 211, 122, 0.6);
+  color: #6fe890;
+}
+
+.invite-copied {
+  position: relative;
+  margin-top: -8px;
+  font-size: 12px;
+  color: #6fe890;
+  text-align: center;
+}
+
+.invite-how-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #9fb4c2;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.invite-how {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #d8e6ef;
+}
+
+.invite-how li {
+  display: flex;
+  gap: 10px;
+}
+
+.invite-how-n {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(127, 211, 245, 0.16);
+  color: #8fd8f5;
+  font-size: 12px;
+  font-weight: 700;
+}

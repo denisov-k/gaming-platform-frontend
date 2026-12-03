@@ -334,7 +334,22 @@
       "copied": "Copied",
       "referral_label": "Referral link",
       "telegram_only": "Sharing works best inside Telegram.",
-      "description": "Invite friends and earn 10% of their winnings. Send the invitation link to someone who has not played in your room yet."
+      "description": "Invite friends and earn a percentage of every bet they place.",
+      "kicker": "Invite friends",
+      "headline": "{{percent}}% of every bet your friends place — forever",
+      "example": "A friend bets {{bet}} — you get {{earned}}. Whether they win or lose.",
+      "step_1": "Send a friend your link.",
+      "step_2": "Your friend opens Podarix and plays with real balance.",
+      "step_3": "You get {{percent}}% of every bet they place — collect it in the Rewards tab.",
+      "share_text": "Jump into Podarix: the rocket takes off, the multiplier grows — cash out in time. Demo is free, +100% on your first deposit.",
+      "friends": "Friends",
+      "earned": "Earned",
+      "title_line": "of every bet your friends place",
+      "forever": "forever",
+      "friend_bets": "A friend bets {{bet}}",
+      "you_get": "you get {{earned}}",
+      "invite": "Invite a friend",
+      "how": "How it works"
     },
     "invite_players": {
       "description": "A player who joins by the link is yours, and you get a share of their winnings.",
@@ -364,7 +379,7 @@
     },
     "rewards": {
       "kicker": "Rewards",
-      "subtitle": "Track referral earnings and collect the amount available to you.",
+      "subtitle": "Your share of your friends' bets builds up here. Press Collect to move it to your balance.",
       "collect": "Collect",
       "date": "Updated:",
       "last_collect": "Last collection:",
