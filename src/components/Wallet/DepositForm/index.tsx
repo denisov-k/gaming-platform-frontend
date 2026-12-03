@@ -367,8 +367,15 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
 
       const invoice = await TransactionsService.createDepositInvoice(paymentPreview.requestAmount);
 
+      // Telegram's own sheet. It refuses (throws) when the app runs without
+      // Telegram's launch data - the page was reloaded and lost it, and the
+      // script then takes Telegram for a version too old to pay. The invoice
+      // link opens the same sheet through Telegram itself, so it is the way
+      // out; the refusal is counted, to see how often it happens.
+      let sheetOpened = false;
       if (telegramWebApp?.openInvoice) {
-        telegramWebApp.openInvoice(invoice.invoiceUrl, (status) => {
+        try {
+          telegramWebApp.openInvoice(invoice.invoiceUrl, (status) => {
           if (status === 'paid' || status === 'pending') {
             setMessage(t('wallet.deposit.messages.payment_received'), 'success');
             scheduleWalletRefresh(checkAuth, user?.balance);
@@ -386,9 +393,17 @@ export function DepositForm({ suggestedAmount = null, entry = 'wallet' }: Deposi
           }
 
           setMessage(t('wallet.deposit.messages.invoice_status', { status }));
-        });
-        return;
+          });
+          sheetOpened = true;
+        } catch (error) {
+          track('deposit_error', {
+            method: 'stars',
+            error: error instanceof Error ? error.message.slice(0, 40) : 'unknown',
+            telegram: Boolean(telegramWebApp?.initData),
+          });
+        }
       }
+      if (sheetOpened) return;
 
       if (telegramWebApp?.openTelegramLink) {
         telegramWebApp.openTelegramLink(invoice.invoiceUrl);
